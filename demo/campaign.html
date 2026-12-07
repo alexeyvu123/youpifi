@@ -126,6 +126,8 @@
   .list-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
   .list-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
   .list-head p { font-size: 14px; color: var(--graphite); }
+  .list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .list-tools .btn { min-height: 46px; }
   .seg { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--mist); border-radius: 12px; background: var(--white); }
   .seg button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--graphite); }
   .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -250,7 +252,6 @@
         </button>
         <div class="menu" id="more-menu" role="menu" hidden>
           <button role="menuitem" data-toast="Report link copied">Share report link</button>
-          <button role="menuitem" data-toast="holiday-launch.csv downloaded">Download CSV</button>
           <button role="menuitem" data-toast="Deal editing opens here">Edit deal</button>
           <hr>
           <button role="menuitem" data-toast="Campaign paused. Views still count.">Pause campaign</button>
@@ -266,9 +267,15 @@
           <h2 id="creators-title">Creators</h2>
           <p>Views from Nov 30 to Dec 6. Open anyone to see their videos and the math.</p>
         </div>
-        <div class="seg" role="group" aria-label="Filter creators">
-          <button aria-pressed="true" data-filter="all">All <span class="count" id="count-all"></span></button>
-          <button aria-pressed="false" data-filter="needs">Needs you <span class="count" id="count-needs"></span></button>
+        <div class="list-tools">
+          <div class="seg" role="group" aria-label="Filter creators">
+            <button aria-pressed="true" data-filter="all">All <span class="count" id="count-all"></span></button>
+            <button aria-pressed="false" data-filter="needs">Needs you <span class="count" id="count-needs"></span></button>
+          </div>
+          <button class="btn btn-line" id="excel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m9 8.5 6 7M15 8.5l-6 7"/></svg>
+            Download Excel
+          </button>
         </div>
       </div>
       <div class="rows" id="rows"></div>
@@ -502,6 +509,102 @@
       </div>`).join('')}`;
   }
 
+  // ---- Excel export: a real .xlsx built in the browser, no library ----
+  const STATUS = { ready: 'Ready to pay', paidNow: 'Paid', details: 'No payout details', reminded: 'No payout details, reminder sent',
+                   spike: 'Check views', next: 'Next payout', none: 'No new views' };
+
+  function xlsx(sheets) {
+    const enc = new TextEncoder();
+    const x = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const col = i => String.fromCharCode(65 + i);
+    // style ids: 0 text, 1 bold, 2 money, 3 integer, 4 bold money, 5 bold integer
+    const sheetXml = ({ cols, rows, total }) => {
+      const cell = (v, c, r, bold) => {
+        const ref = col(c) + r;
+        if (typeof v === 'number') return `<c r="${ref}" s="${(cols[c].money ? 2 : 3) + (bold ? 2 : 0)}"><v>${v}</v></c>`;
+        return v === '' || v == null ? '' : `<c r="${ref}" t="inlineStr"${bold ? ' s="1"' : ''}><is><t>${x(v)}</t></is></c>`;
+      };
+      const all = [cols.map(c => c.title), ...rows, ...(total ? [total] : [])];
+      const data = all.map((row, i) => `<row r="${i + 1}">${row.map((v, c) => cell(v, c, i + 1, i === 0 || (total && i === all.length - 1))).join('')}</row>`).join('');
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` +
+        `<cols>${cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c.w}" customWidth="1"/>`).join('')}</cols>` +
+        `<sheetData>${data}</sheetData></worksheet>`;
+    };
+    const ns = 'http://schemas.openxmlformats.org';
+    const files = [
+      ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${ns}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${ns}/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)]),
+    ].map(([name, text]) => ({ name: enc.encode(name), data: enc.encode(text) }));
+
+    // Uncompressed ZIP container
+    const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+    const crc32 = d => { let c = 0xFFFFFFFF; for (const b of d) c = crcTable[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    const parts = [], central = [];
+    let offset = 0;
+    const header = (size, fill) => { const b = new Uint8Array(size), v = new DataView(b.buffer); fill(v); return b; };
+    for (const f of files) {
+      const crc = crc32(f.data), n = f.data.length;
+      const common = (v, o) => { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x0800, true); v.setUint16(o + 4, 0, true); v.setUint16(o + 6, 0, true); v.setUint16(o + 8, 0x21, true);
+        v.setUint32(o + 10, crc, true); v.setUint32(o + 14, n, true); v.setUint32(o + 18, n, true); v.setUint16(o + 22, f.name.length, true); v.setUint16(o + 24, 0, true); };
+      const local = header(30, v => { v.setUint32(0, 0x04034b50, true); common(v, 4); });
+      central.push(header(46, v => { v.setUint32(0, 0x02014b50, true); v.setUint16(4, 20, true); common(v, 6); v.setUint32(42, offset, true); }), f.name);
+      parts.push(local, f.name, f.data);
+      offset += 30 + f.name.length + n;
+    }
+    const cdSize = central.reduce((s, b) => s + b.length, 0);
+    const end = header(22, v => { v.setUint32(0, 0x06054b50, true); v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, cdSize, true); v.setUint32(16, offset, true); });
+    return new Blob([...parts, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+
+  function buildExport() {
+    const rank = c => isNeeds(c) ? 0 : c.state === 'none' ? 2 : 1;
+    const list = (filter === 'needs' ? needs() : creators.slice()).sort((a, b) => rank(a) - rank(b) || b.earned - a.earned);
+    const creatorsSheet = {
+      name: 'Creators',
+      cols: [{ title: 'Creator', w: 20 }, { title: 'Handle', w: 16 }, { title: 'Country', w: 15 }, { title: 'Platforms', w: 22 },
+             { title: 'Videos', w: 9 }, { title: 'Views, Nov 30 – Dec 6', w: 21 }, { title: 'Earned', w: 12, money: true },
+             { title: 'Status', w: 30 }, { title: 'Paid before', w: 13, money: true }],
+      rows: list.map(c => [c.n, '@' + c.h, c.c, plats(c).join(', '), c.posts.length, c.v, c.earned, STATUS[c.state] || '', c.paid]),
+      total: ['Total', '', '', '', list.reduce((s, c) => s + c.posts.length, 0), list.reduce((s, c) => s + c.v, 0), list.reduce((s, c) => s + c.earned, 0), '', list.reduce((s, c) => s + c.paid, 0)],
+    };
+    const videosSheet = {
+      name: 'Videos',
+      cols: [{ title: 'Creator', w: 20 }, { title: 'Handle', w: 16 }, { title: 'Platforms', w: 18 }, { title: 'Video', w: 46 },
+             { title: 'Views', w: 11 }, { title: 'Cross-post', w: 16 }],
+      rows: list.flatMap(c => c.posts.map(([p, title, v]) => [c.n, '@' + c.h, p.replace('+', ' + '), title, v, p.includes('+') ? 'Counted once' : ''])),
+    };
+    return xlsx([creatorsSheet, videosSheet]);
+  }
+
+  async function downloadExcel() {
+    const filename = `holiday-launch-nov30-dec6${filter === 'needs' ? '-needs-you' : ''}.xlsx`;
+    const blob = buildExport();
+    const downloads = window.claude ? await window.claude.use('downloads') : null;
+    if (downloads) {
+      try {
+        await downloads.save({ filename, data: blob });
+        toast(`${filename} saved`);
+      } catch (err) {
+        if (err && err.code === 'declined') return;
+        toast(err && err.code === 'rate_limited' ? 'One moment, then try again' : 'Excel download isn’t available here');
+      }
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(`${filename} downloaded`);
+  }
+
   function render() { renderPayout(); renderRows(); }
 
   function setFilter(f) {
@@ -559,6 +662,7 @@
       return t.setAttribute('aria-expanded', String(!menu.hidden));
     }
     if (t.dataset.toast) { menu.hidden = true; return toast(t.dataset.toast); }
+    if (t.id === 'excel') return downloadExcel();
     if (t.id === 'add-posts') return $('#add-dlg').showModal();
     if (t.id === 'review') return openPay();
   });

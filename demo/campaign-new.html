@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New campaign · youpifi</title>
+<meta name="description" content="Describe the deal in one sentence. youpifi turns it into rules and launches the campaign.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<style>
+  /* New campaign: one sentence in, rules out. Everything else waits in "More rules". */
+  .intro { margin-top: 10px; max-width: 560px; font-size: 17px; color: var(--graphite); }
+  .setup { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 900px) { .setup { grid-template-columns: minmax(0,1fr) 340px; gap: 36px; } }
+
+  .card { padding: 24px; border: 1px solid var(--mist); border-radius: 20px; background: var(--white); }
+  .field + .field { margin-top: 22px; }
+  .label { display: block; font-size: 14px; font-weight: 600; }
+  .label small { font-weight: 400; color: var(--graphite); }
+  .input { width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid var(--mist); border-radius: 12px; font: inherit; font-size: 16px; background: var(--white); color: var(--ink); outline: none; }
+  .input:focus, .deal-box:focus { border-color: var(--ink); box-shadow: 0 0 0 4px var(--matcha); }
+  .name-input { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .deal-box { min-height: 112px; margin-top: 8px; font-size: 18px; line-height: 1.55; }
+  .starts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--graphite); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 13px; border: 1px solid var(--mist); border-radius: 999px;
+          background: var(--white); font-size: 14px; font-weight: 500; color: var(--ink); transition: border-color .15s, background .15s; }
+  .chip:hover { border-color: #cfcfc6; background: #FCFCFA; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .asks { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+  .ask { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #FFF8E1; animation: pop .25s ease-out; }
+  .ask img { width: 52px; height: 52px; object-fit: contain; flex: none; }
+  .ask .hand { display: block; font-size: 22px; line-height: 1; color: var(--butter-text); }
+  .ask p { margin-top: 4px; font-weight: 600; }
+  .ask .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .ask .chip { border-color: #F1DD9C; }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } }
+
+  details.more { margin-top: 22px; border-top: 1px solid var(--mist); padding-top: 16px; }
+  details.more summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary svg { transition: transform .2s; color: #a3a39c; }
+  details.more[open] summary svg { transform: rotate(90deg); }
+  details.more summary small { font-weight: 400; color: var(--graphite); }
+  .more-grid { display: grid; gap: 18px; margin-top: 16px; }
+  @media (min-width: 560px) { .more-grid { grid-template-columns: 1fr 1fr; } .more-grid .wide { grid-column: 1 / -1; } }
+  .more-grid .seg { margin-top: 8px; width: max-content; }
+
+  /* Preview */
+  .preview { display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 900px) { .preview { position: sticky; top: 32px; } }
+  .preview h2 { font-size: 13px; font-weight: 600; color: var(--graphite); text-transform: uppercase; letter-spacing: .06em; }
+  .terms { margin-top: 10px; }
+  .term { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--mist); font-size: 14px; }
+  .term:last-child { border-bottom: 0; }
+  .term span:first-child { color: var(--graphite); flex: none; }
+  .term .tv { text-align: right; font-weight: 600; }
+  .term .tv b { font-weight: 500; }
+  .term .missing { font-weight: 500; color: var(--butter-text); background: var(--butter); padding: 1px 8px; border-radius: 999px; font-size: 12px; }
+  .term .plats { display: flex; gap: 4px; }
+
+  .calc { padding: 20px; border-radius: 20px; background: var(--matcha); }
+  .calc label { font-size: 14px; color: var(--green-text); font-weight: 500; }
+  .calc .views { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; font-size: 15px; }
+  .calc .views b { font-size: 20px; }
+  .calc input[type=range] { width: 100%; margin: 12px 0 6px; accent-color: var(--green); }
+  .calc .earn { font-size: 40px; line-height: 1.05; letter-spacing: -0.06em; }
+  .calc .how { margin-top: 6px; font-size: 13px; color: var(--green-text); }
+  .calc .note { margin-top: 8px; font-family: var(--hand); font-weight: 700; font-size: 21px; line-height: 1.1; color: var(--green-text); transform: rotate(-2deg); transform-origin: left; }
+  .calc .note.warn { color: var(--butter-text); }
+
+  .go { display: flex; flex-direction: column; gap: 10px; }
+  .go .btn { width: 100%; min-height: 52px; font-size: 16px; }
+  .go .hint { font-size: 13px; color: var(--graphite); text-align: center; }
+  .go .draft { align-self: center; font-size: 14px; }
+
+  /* Launched */
+  .live { display: grid; gap: 24px; align-items: center; padding: 32px; border-radius: 24px; background: var(--matcha); }
+  @media (min-width: 760px) { .live { grid-template-columns: 1fr 200px; padding: 40px; } }
+  .live h1 { font-size: 36px; line-height: 1.1; letter-spacing: -0.035em; }
+  .live .copy-row { background: var(--white); border-color: transparent; margin-top: 18px; max-width: 460px; }
+  .live .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .live img { width: 180px; justify-self: center; }
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="side-top">
+      <a href="overview.html" class="logo">youpifi</a>
+      <a href="login.html" class="logout">Log out</a>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="overview.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>Overview</a>
+      <a href="campaign.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg>Campaigns</a>
+      <div class="subnav">
+        <a href="campaign.html"><span class="dot-live" aria-hidden="true"></span>Holiday launch</a>
+        <a href="campaign-new.html" aria-current="page">+ New campaign</a>
+      </div>
+      <a href="people.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.8" cy="9.6" r="2.4"/><path d="M16 14.4c2.3 0 4 1.3 4.5 3.6"/></svg>People</a>
+      <a href="balance.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10h17M7.5 14.5h3"/></svg>Balance</a>
+      <a href="company.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V6.5L12 4l7 2.5V20"/><path d="M9 9h.01M12 9h.01M15 9h.01M9 12.5h.01M12 12.5h.01M15 12.5h.01M10 20v-3.5h4V20"/></svg>Company</a>
+    </nav>
+    <div class="me">
+      <div class="me-card">
+        <span style="display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--matcha);color:var(--green-text);font-size:13px;font-weight:600">AV</span>
+        <span><b>Alexey Vu</b><small>Calm Studio GmbH</small></span>
+      </div>
+      <a href="login.html" class="logout">Log out</a>
+    </div>
+  </aside>
+
+  <main class="page" id="page">
+    <header>
+      <h1 style="font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-0.035em">New campaign</h1>
+      <p class="intro">Write the deal the way you'd tell a creator. Pifi turns it into rules, shows the math and asks if something is missing.</p>
+    </header>
+
+    <div class="setup">
+      <section class="card" aria-label="Campaign setup">
+        <div class="field">
+          <label class="label" for="name">Name</label>
+          <input class="input name-input" id="name" value="Spring launch" autocomplete="off" maxlength="60">
+        </div>
+
+        <div class="field">
+          <label class="label" for="deal">The deal <small>in plain words</small></label>
+          <textarea class="input deal-box" id="deal" spellcheck="false">Pay $25 per 1,000 views on videos about our app. Up to $800 per creator a week.</textarea>
+          <div class="starts" role="group" aria-label="Start from a template">
+            <span>Start from</span>
+            <button class="chip" data-tpl="views">Per 1,000 views</button>
+            <button class="chip" data-tpl="video">Per video + bonus</button>
+            <button class="chip" data-tpl="hybrid">Per post + views</button>
+            <button class="chip" data-tpl="retainer">Monthly fee</button>
+          </div>
+          <div class="asks" id="asks" aria-live="polite"></div>
+        </div>
+
+        <details class="more">
+          <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>More rules <small>optional</small></summary>
+          <div class="more-grid">
+            <div class="wide">
+              <label class="label" for="tag">Only count videos with <small>a hashtag or mention</small></label>
+              <input class="input" id="tag" placeholder="#calmapp or @calmstudio" autocomplete="off">
+            </div>
+            <div>
+              <label class="label" for="start">Starts</label>
+              <input class="input" id="start" type="date">
+            </div>
+            <div>
+              <label class="label" for="end">Ends <small>leave empty to run until you stop it</small></label>
+              <input class="input" id="end" type="date">
+            </div>
+            <div class="wide">
+              <span class="label" id="who-label">Who can join</span>
+              <div class="seg" role="group" aria-labelledby="who-label">
+                <button aria-pressed="true" data-who="link">Anyone with the link</button>
+                <button aria-pressed="false" data-who="invite">Only people I invite</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <aside class="preview" aria-label="Preview">
+        <div class="card">
+          <h2>The rules</h2>
+          <div class="terms" id="terms"></div>
+        </div>
+
+        <div class="calc" id="calc"></div>
+
+        <div class="go">
+          <button class="btn btn-ink" id="launch">Launch campaign</button>
+          <p class="hint" id="hint"></p>
+          <button class="link draft" id="draft">Save as draft</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<dialog id="launch-dlg" aria-labelledby="launch-title">
+  <form method="dialog" class="dlg">
+    <h3 id="launch-title"></h3>
+    <p class="sub">Creators can join as soon as it's live. You approve every payout before money moves.</p>
+    <div class="lines" id="launch-lines"></div>
+    <p class="dlg-note" id="launch-note"></p>
+    <div class="dlg-actions">
+      <button class="btn btn-line" value="cancel">Not yet</button>
+      <button class="btn btn-green" value="go">Launch</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+
+<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview, nothing is saved</div>
+
+<script>
+{
+  const FEE = 0.05, BALANCE = 12400;
+  const $ = s => document.querySelector(s);
+  const ICON = {
+    TikTok: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c.4 2.4 2 4 4.5 4.3"/>',
+    Reels: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/>',
+    Shorts: '<rect x="3.5" y="6" width="17" height="12" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+  };
+  const plat = p => `<span class="plat" title="${p}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[p]}</svg></span>`;
+  const TEMPLATES = {
+    views: 'Pay $25 per 1,000 views on videos about our app. Up to $800 per creator a week.',
+    video: 'Pay $150 per video about our app, plus a $100 bonus when a video hits 100k views.',
+    hybrid: 'Pay $50 per post plus $10 per 1,000 views, from 5k views.',
+    retainer: 'Pay $1,500 a month for 4 videos about our app.',
+  };
+  const STOPS = [1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+
+  const money = (n, cents) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+  const cash = n => money(n, Math.round(n) !== n);
+  const short = n => n >= 1e6 ? (n / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'M' : n >= 1000 ? (n / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'k' : String(n);
+  const num = s => {
+    const m = String(s).toLowerCase().replace(/,/g, '').match(/([\d.]+)\s*(k|m|thousand|million)?/);
+    if (!m) return null;
+    const mult = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6 }[m[2]] || 1;
+    return Math.round(parseFloat(m[1]) * mult);
+  };
+
+  // Plain words in, rules out. Runs on every keystroke, nothing leaves the page.
+  function parse(text) {
+    const t = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' ';
+    const d = {};
+    const AMT = '\\$\\s?([\\d.,]+\\s*k?)';
+    let m;
+
+    if ((m = t.match(new RegExp(AMT + '\\s*(?:per|for every|for each|a|/)\\s*(?:1,?000|1k|one thousand|thousand)\\s*views'))))
+      d.rate = num(m[1]);
+    const bonusClause = (t.match(/[^.]*bonus[^.]*/) || [''])[0];
+    if (bonusClause) {
+      const a = bonusClause.match(new RegExp(AMT + '\\s*bonus')) || bonusClause.match(new RegExp('bonus(?: of)?\\s*' + AMT)) || bonusClause.match(new RegExp('\\+\\s*' + AMT));
+      const v = bonusClause.match(/([\d.,]+\s*(?:k|m|thousand|million)?)\s*views/);
+      if (a && v) d.bonus = { amount: num(a[1]), at: num(v[1]) };
+    }
+    if ((m = t.match(new RegExp(AMT + '\\s*(?:per|for each|for every|a|an|/)\\s*(video|post|reel|short)s?\\b'))))
+      d.fee = num(m[1]);
+    if ((m = t.match(new RegExp(AMT + '\\s*(?:a|per|each|every|/)\\s*month\\b(?:\\s*for\\s*(\\d+)\\s*(?:videos|posts))?'))) && !/up to \$\s?[\d.,]+\s*k?\s*(?:per creator\s*)?(?:a|per)\s*month/.test(t.slice(Math.max(0, m.index - 10), m.index + m[0].length))) {
+      d.retainer = num(m[1]);
+      if (m[2]) d.perMonth = +m[2];
+    }
+    if (/\bno (?:cap|limit)\b/.test(t)) d.cap = { none: true };
+    else if ((m = t.match(new RegExp('(?:up to|max(?:imum)?|capped at|no more than|cap of|at most)\\s*' + AMT + '([^.]*)')))) {
+      const tail = m[2];
+      const per = /video|post/.test(tail) ? 'video' : /month/.test(tail) ? 'month' : /week/.test(tail) ? 'week' : 'week';
+      d.cap = { amount: num(m[1]), per };
+    }
+    const rest = t.replace(bonusClause, ' ');
+    if ((m = rest.match(/(?:from|above|over|after|at least|min(?:imum)?(?: of)?)\s*([\d.,]+\s*(?:k|m|thousand|million)?)\s*views/)))
+      d.minViews = num(m[1]);
+
+    const plats = [];
+    if (/tiktok/.test(t)) plats.push('TikTok');
+    if (/reels|instagram/.test(t)) plats.push('Reels');
+    if (/shorts|youtube/.test(t)) plats.push('Shorts');
+    if (/(?:any|every|all) platforms?|anywhere/.test(t)) plats.push('TikTok', 'Reels', 'Shorts');
+    if (plats.length) d.plats = [...new Set(plats)];
+
+    d.crossOnce = !/(each|every) (copy|cross-?post|repost) (counts|is paid)|count(?:s|ed)? separately/.test(t);
+
+    const DAYS = 'monday|tuesday|wednesday|thursday|friday';
+    if ((m = t.match(new RegExp('every (' + DAYS + ')')))) d.payday = 'every ' + m[1][0].toUpperCase() + m[1].slice(1);
+    else if (/every (?:two|2) weeks|biweekly|fortnight/.test(t)) d.payday = 'every two weeks';
+    else if (/paid (?:weekly|every week)|weekly payouts?|pay(?:out)? weekly/.test(t)) d.payday = 'every week';
+    else if (/paid monthly|monthly payouts?|end of (?:the|each) month|on the (?:1st|first)|paid every month/.test(t)) d.payday = 'monthly';
+
+    d.model = d.retainer ? 'retainer' : d.fee && d.rate ? 'hybrid' : d.fee ? 'video' : d.rate ? 'views' : null;
+    return d;
+  }
+
+  // What creators earn for one video with v views.
+  function earn(d, v) {
+    if (!d.model) return null;
+    if (d.model === 'retainer') return { sum: d.retainer, how: `${cash(d.retainer)} a month${d.perMonth ? ' for ' + d.perMonth + ' videos' : ''}, views don't change it` };
+    if (d.minViews && v < d.minViews) return { sum: 0, how: `under the ${short(d.minViews)} views minimum`, below: true };
+    let sum = 0, parts = [];
+    if (d.fee) { sum += d.fee; parts.push(cash(d.fee) + ' for the video'); }
+    if (d.rate) { const s = v / 1000 * d.rate; sum += s; parts.push(`${short(v)} ÷ 1,000 × ${cash(d.rate)}`); }
+    if (d.bonus && v >= d.bonus.at) { sum += d.bonus.amount; parts.push(cash(d.bonus.amount) + ' bonus'); }
+    let capped = false;
+    if (d.cap && !d.cap.none && sum > d.cap.amount) { sum = d.cap.amount; capped = true; }
+    return { sum: Math.round(sum * 100) / 100, how: parts.join(' + '), capped };
+  }
+
+  function questions(d, name) {
+    const q = [];
+    if (!name.trim()) q.push({ id: 'name', ask: 'What should we call it?', chips: [['Spring launch', 'name:Spring launch'], ['App review drive', 'name:App review drive']] });
+    if (!d.model) q.push({ id: 'model', ask: 'What do creators get paid for?', chips: [['$25 per 1,000 views', 'tpl:views'], ['$150 per video', 'tpl:video'], ['$1,500 a month', 'tpl:retainer']] });
+    if (!d.plats) q.push({ id: 'plats', ask: 'Where do they post?', chips: [['TikTok, Reels and Shorts', ' On TikTok, Reels and Shorts.'], ['Only TikTok', ' On TikTok only.'], ['TikTok and Reels', ' On TikTok and Reels.']] });
+    if ((d.model === 'views' || d.model === 'hybrid') && !d.cap) q.push({ id: 'cap', ask: 'Views can spike. Cap what one creator earns?', chips: [['Up to $800 a week', ' Up to $800 per creator a week.'], ['Up to $500 per video', ' Up to $500 per video.'], ['No cap', ' No cap.']] });
+    if (!d.payday && d.model !== 'retainer') q.push({ id: 'payday', ask: 'When do you pay?', chips: [['Every Monday', ' Paid every Monday.'], ['Every two weeks', ' Paid every two weeks.'], ['Monthly', ' Paid monthly.']] });
+    if (!d.payday && d.model === 'retainer') q.push({ id: 'payday', ask: 'When do you pay the monthly fee?', chips: [['On the 1st', ' Paid on the 1st.'], ['End of the month', ' Paid at the end of each month.']] });
+    return q;
+  }
+
+  const S = { d: {}, views: 2, q: [] };
+  const deal = $('#deal'), nameEl = $('#name');
+
+  function render() {
+    const d = S.d = parse(deal.value);
+    S.q = questions(d, nameEl.value);
+
+    $('#asks').innerHTML = S.q.map((q, i) => `
+      <div class="ask">
+        <img src="${i ? 'pifi-detective.png' : 'pifi-support.png'}" alt="">
+        <div>
+          <span class="hand">Quick question</span>
+          <p>${q.ask}</p>
+          <div class="chips">${q.chips.map(([label, act]) => `<button class="chip" data-act="${act.replace(/"/g, '&quot;')}">${label}</button>`).join('')}</div>
+        </div>
+      </div>`).join('');
+
+    const miss = '<span class="missing">Pifi will ask</span>';
+    const rows = [];
+    if (d.model === 'retainer') rows.push(['Pays', `<b class="mono">${cash(d.retainer)}</b> a month${d.perMonth ? ' for ' + d.perMonth + ' videos' : ''}`]);
+    else {
+      const pays = [d.fee && `<b class="mono">${cash(d.fee)}</b> per video`, d.rate && `<b class="mono">${cash(d.rate)}</b> per 1k views`].filter(Boolean).join(' + ');
+      rows.push(['Pays', pays || miss]);
+      if (d.bonus) rows.push(['Bonus', `<b class="mono">+${cash(d.bonus.amount)}</b> at ${short(d.bonus.at)} views`]);
+      if (d.minViews) rows.push(['Counts from', `${short(d.minViews)} views`]);
+      if (d.model === 'views' || d.model === 'hybrid' || d.cap) rows.push(['Cap', d.cap ? (d.cap.none ? 'no cap' : `<b class="mono">${cash(d.cap.amount)}</b> per creator a ${d.cap.per}`.replace('per creator a video', 'per video')) : miss]);
+    }
+    rows.push(['Platforms', d.plats ? `<span class="plats">${d.plats.map(plat).join('')}</span>` : miss]);
+    if (d.model !== 'retainer') rows.push(['Cross-posts', d.crossOnce ? 'count once' : 'each copy counts']);
+    rows.push(['Payday', d.payday || miss]);
+    rows.push(['youpifi fee', '5% on top of payouts']);
+    $('#terms').innerHTML = rows.map(([k, v]) => `<div class="term"><span>${k}</span><span class="tv">${v}</span></div>`).join('');
+
+    renderCalc();
+
+    const n = S.q.length;
+    $('#launch').disabled = n > 0;
+    $('#hint').textContent = n ? `Answer ${n === 1 ? 'one question' : n + ' questions'} to launch` : 'Takes effect the moment you launch';
+  }
+
+  function renderCalc() {
+    const d = S.d, v = STOPS[S.views], e = earn(d, v);
+    const calc = $('#calc');
+    if (!e) { calc.innerHTML = '<label>The math</label><p class="how" style="font-size:15px">Say what you pay for and Pifi shows what a video earns.</p>'; return; }
+    if (d.model === 'retainer') {
+      calc.innerHTML = `<label>Each creator earns</label><div class="earn mono" style="margin-top:4px">${cash(e.sum)}</div><p class="how">${e.how}</p><p class="note">You pay ${money(e.sum * (1 + FEE), true)} with the fee</p>`;
+      return;
+    }
+    const note = e.below ? '<p class="note warn">Below the minimum, nothing paid</p>'
+      : e.capped ? `<p class="note warn">Capped at ${cash(d.cap.amount)}, that's the cap working</p>`
+      : `<p class="note">You pay ${money(e.sum * (1 + FEE), true)} with the fee</p>`;
+    const old = calc.querySelector('input');
+    if (old) {
+      calc.querySelector('.views b').textContent = short(v);
+      calc.querySelector('.earn').textContent = cash(e.sum);
+      calc.querySelector('.how').textContent = e.how;
+      calc.querySelector('.note').outerHTML = note;
+      return;
+    }
+    calc.innerHTML = `
+      <label for="views">A video with</label>
+      <div class="views"><b class="mono">${short(v)}</b> views</div>
+      <input type="range" id="views" min="0" max="${STOPS.length - 1}" step="1" value="${S.views}" aria-valuetext="${short(v)} views">
+      <label>earns the creator</label>
+      <div class="earn mono">${cash(e.sum)}</div>
+      <p class="how">${e.how}</p>
+      ${note}`;
+  }
+
+  deal.addEventListener('input', render);
+  nameEl.addEventListener('input', render);
+  $('#calc').addEventListener('input', e => {
+    if (e.target.id !== 'views') return;
+    S.views = +e.target.value;
+    e.target.setAttribute('aria-valuetext', short(STOPS[S.views]) + ' views');
+    renderCalc();
+  });
+
+  function setDeal(text) {
+    deal.value = text;
+    render();
+  }
+  document.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', () => setDeal(TEMPLATES[b.dataset.tpl])));
+  $('#asks').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act.startsWith('name:')) { nameEl.value = act.slice(5); render(); return; }
+    if (act.startsWith('tpl:')) { setDeal(TEMPLATES[act.slice(4)]); return; }
+    // The answer goes into the sentence, so the sentence stays the one source of truth.
+    setDeal(deal.value.trim().replace(/([^.!?])$/, '$1.') + act);
+  });
+
+  document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  const today = new Date();
+  $('#start').value = today.toISOString().slice(0, 10);
+  $('#end').min = $('#start').value;
+
+  function toast(text) {
+    const t = $('#toast');
+    t.querySelector('span').textContent = text;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  $('#draft').addEventListener('click', () => toast('Draft saved. Pick it up from Campaigns.'));
+
+  // Launch is a promise to pay, so it gets a confirmation with the worst case spelled out.
+  const dlg = $('#launch-dlg');
+  $('#launch').addEventListener('click', () => {
+    const d = S.d, name = nameEl.value.trim();
+    $('#launch-title').textContent = `Launch ${name}?`;
+    const lines = [];
+    const pays = d.model === 'retainer' ? `${cash(d.retainer)} a month` : [d.fee && cash(d.fee) + ' per video', d.rate && cash(d.rate) + ' per 1k views'].filter(Boolean).join(' + ');
+    lines.push(['Pays', pays]);
+    if (d.cap && !d.cap.none) lines.push(['Most one creator can earn', `${cash(d.cap.amount)} a ${d.cap.per}`]);
+    lines.push(['Payday', d.payday]);
+    lines.push(['Your balance', money(BALANCE)]);
+    $('#launch-lines').innerHTML = lines.map(([k, v]) => `<div class="line"><span class="muted">${k}</span><b style="font-weight:600;text-align:right">${v}</b></div>`).join('');
+    $('#launch-note').textContent = d.cap && d.cap.none
+      ? 'No cap: a viral video gets paid in full. You still approve each payout.'
+      : 'You can pause or change the deal any time. Views already counted stay counted.';
+    dlg.showModal();
+  });
+  dlg.addEventListener('close', () => { if (dlg.returnValue === 'go') launched(); });
+
+  function launched() {
+    const name = nameEl.value.trim();
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'campaign';
+    const link = 'youpifi.com/j/' + slug;
+    $('#page').innerHTML = `
+      <section class="live" aria-live="polite">
+        <div>
+          <span class="pill pill-live">Live</span>
+          <h1 style="margin-top:14px">${name.replace(/</g, '&lt;')} is live</h1>
+          <p class="muted" style="margin-top:8px;max-width:460px">Send this link to creators. They join in a minute, connect their accounts, and every video they post starts counting.</p>
+          <div class="copy-row"><span class="mono">${link}</span><button class="btn btn-sm btn-ink" id="copy">Copy</button></div>
+          <div class="row-btns"><a class="btn btn-line" href="campaign.html">Open campaign</a><a class="btn btn-line" href="campaign-new.html">Set up another</a></div>
+        </div>
+        <img src="pifi-walk.png" alt="Pifi walking off with the news">
+      </section>`;
+    $('#copy').addEventListener('click', () => {
+      navigator.clipboard?.writeText('https://' + link).catch(() => {});
+      toast('Link copied');
+    });
+    // The new campaign joins the sub-nav right away.
+    const cur = $('.subnav [aria-current]');
+    cur.removeAttribute('aria-current');
+    cur.insertAdjacentHTML('beforebegin', `<a href="campaign.html" aria-current="page"><span class="dot-live" aria-hidden="true"></span>${name.replace(/</g, '&lt;')}</a>`);
+    window.scrollTo(0, 0);
+  }
+
+  render();
+}
+</script>
+</body>
+</html>

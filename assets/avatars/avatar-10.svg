@@ -1,0 +1,30 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#av10clip_2_14)">
+<path d="M128 246C193.17 246 246 193.17 246 128C246 62.8304 193.17 10 128 10C62.8304 10 10 62.8304 10 128C10 193.17 62.8304 246 128 246Z" fill="#FFE8A3"/>
+<path d="M128 42C106 33 80 45 71 68C62 90 68 115 65 137C63 154 72 173 88 180H167C185 165 189 151 185 132C181 113 190 89 181 68C173 46 150 34 128 42Z" fill="#191919" stroke-width="2.5" stroke-linejoin="round" stroke="#191919"/>
+<path d="M105 165C91 170 72 175 61 185C51 194 47 208 45 222C66 237 94 245 128 245C161 245 190 237 211 222C209 206 204 192 194 184C183 175 164 170 151 165H105Z" fill="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+<path d="M70 207C68 215 67 224 68 234M186 207C189 215 189 225 188 234" stroke-width="2.3" stroke-linecap="round" stroke="#191919"/>
+<path d="M108 143L107 165C105 171 100 173 97 175C103 188 115 193 128 193C142 193 154 186 159 175C153 172 149 170 148 165V143H108Z" fill="white" stroke-width="2.8" stroke-linejoin="round" stroke="#191919"/>
+<path d="M95 181C103 193 114 198 128 198C143 198 155 191 162 181" stroke-width="2" stroke-linecap="round" stroke="#191919"/>
+<path d="M80 104C69 98 65 108 69 118C71 124 76 127 82 124M175 104C186 98 191 108 187 118C185 124 180 127 174 124" fill="white" stroke-width="2.7" stroke-linejoin="round" stroke="#191919"/>
+<path d="M128 54C116 73 99 80 81 84L80 115C80 141 99 162 127 165C153 164 176 144 176 116L175 84C156 80 139 71 128 54Z" fill="white" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+<path d="M74 110L79 115M182 110L177 115" stroke-width="1.8" stroke-linecap="round" stroke="#191919"/>
+<path d="M96 133C102.075 133 107 129.866 107 126C107 122.134 102.075 119 96 119C89.9249 119 85 122.134 85 126C85 129.866 89.9249 133 96 133Z" fill="#F8D8C9"/>
+<path d="M159 133C165.075 133 170 129.866 170 126C170 122.134 165.075 119 159 119C152.925 119 148 122.134 148 126C148 129.866 152.925 133 159 133Z" fill="#F8D8C9"/>
+<path d="M91 98C97 95 103 95 108 97M147 97C153 95 159 95 164 98" stroke-width="2.2" stroke-linecap="round" stroke="#191919"/>
+<path d="M91 114C95 105 104 105 109 113M147 113C151 105 160 105 165 114" stroke-width="3" stroke-linecap="round" stroke="#191919"/>
+<path d="M127 115L124 127C126 129 128.333 129 131 127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+<path d="M115 138C121 146 134 147 142 138" stroke-width="2.6" stroke-linecap="round" stroke="#191919"/>
+<path d="M76 130C64 135 63 147 68 154C59 161 61 171 68 177C61 184 65 196 75 199C69 207 73 218 80 225C87 219 94 208 88 200C99 195 98 184 92 178C100 170 97 159 90 154C96 143 89 134 84 131L76 130Z" fill="#191919" stroke-width="2.5" stroke-linejoin="round" stroke="#191919"/>
+<path d="M72 153C77 155 81 158 83 162M71 177C76 179 81 182 83 186" stroke-width="1.6" stroke-linecap="round" stroke="white"/>
+<path d="M75 200C79 201.333 83.3333 201.333 88 200" stroke-width="3.6" stroke-linecap="round" stroke="#FFE8A3"/>
+<path d="M172 131C165 136 160 146 166 154C158 160 156 171 164 178C157 185 159 196 169 200C163 208 170 220 177 225C185 218 188 208 182 199C192 195 195 184 188 177C196 170 196 160 188 154C193 145 190 135 180 130L172 131Z" fill="#191919" stroke-width="2.5" stroke-linejoin="round" stroke="#191919"/>
+<path d="M184 153C179 155 175 158 173 162M185 177C180 179 175 182 173 186" stroke-width="1.6" stroke-linecap="round" stroke="white"/>
+<path d="M169 200C173.667 201.333 178 201.333 182 200" stroke-width="3.6" stroke-linecap="round" stroke="#FFE8A3"/>
+</g>
+<defs>
+<clipPath id="av10clip_2_14">
+<rect width="256" height="256" rx="128" fill="white"/>
+</clipPath>
+</defs>
+</svg>

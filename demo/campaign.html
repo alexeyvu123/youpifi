@@ -104,10 +104,10 @@
   .payout-sum { margin-top: 4px; font-size: clamp(40px, 7vw, 56px); line-height: 1.05; letter-spacing: -0.06em; }
   .who-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 500; }
   .faces { display: flex; flex: none; }
-  .faces svg, .faces span { width: 36px; height: 36px; margin-left: -10px; border-radius: 50%; border: 2px solid var(--matcha); }
+  .faces img, .faces span { width: 36px; height: 36px; margin-left: -10px; border-radius: 50%; border: 2px solid var(--matcha); }
   .faces > :first-child { margin-left: 0; }
   .faces span { display: grid; place-items: center; background: var(--white); font-size: 12px; font-weight: 600; }
-  .payout.done .faces svg, .payout.done .faces span { border-color: var(--white); }
+  .payout.done .faces img, .payout.done .faces span { border-color: var(--white); }
   .payout-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   @media (min-width: 760px) { .payout-side { align-items: flex-end; } }
   .pifi-coins { position: absolute; right: 28px; top: -58px; width: 100px; pointer-events: none; }
@@ -145,7 +145,7 @@
   .row.needs .row-main { background: linear-gradient(90deg, rgba(255,232,163,.4), transparent 45%); }
   .who { display: flex; align-items: center; gap: 14px; }
   .ava { position: relative; flex-shrink: 0; width: 44px; height: 44px; }
-  .ava > svg { width: 44px; height: 44px; border-radius: 50%; }
+  .ava > img:first-child { width: 44px; height: 44px; border-radius: 50%; }
   .ava .flag { position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--white); object-fit: cover; }
   .who b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .who small { display: block; font-size: 13px; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -318,67 +318,15 @@
     Shorts: '<rect x="3.5" y="6" width="17" height="12" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
   };
 
-  // Drawn avatars: ink line, pastel ground, Pifi's closed happy eyes. Same handle, same face.
-  const AV = {
-    bg: ['#D6E6FF', '#FFD9C7', '#FFE8A3', '#E3F5E8', '#EADCFB', '#FBD3E0'],
-    skin: ['#FFFFFF', '#FBE7D6', '#F1CDB0', '#D9A47E', '#A86F4C', '#7A4E36'],
-    hairc: ['#191919', '#191919', '#191919', '#5A3A22', '#F2C94C', '#C2582F'],
-    shirt: ['#FFFFFF', '#191919', '#1FAA59', '#7FA7F5', '#F4A582', '#F2C94C', '#B79CEB'],
-    hair: ['crop', 'quiff', 'bun', 'long', 'bob', 'curly', 'beanie', 'buzz', 'long', 'curly'],
-  };
-  const HAIR = {
-    crop:  ['', 'M19.5 30C18 20 24 15.5 32 15.5S46 20 44.5 30C43 25 40 22.5 36 22C31 24.5 25 24.5 21.5 25Z'],
-    quiff: ['', 'M20 29C18.5 19 24 12.5 33 13.5C40 13.5 46 18 44.5 29C43 24 40 21 35 20.5C30 21 24 23 20 29Z'],
-    buzz:  ['', 'M20.5 26C21 18.5 26 16.8 32 16.8S43 18.5 43.5 26C40 22.6 24 22.6 20.5 26Z'],
-    bun:   ['', 'M20 28C20.5 19 26 15.5 32.5 15.5S44 19.5 44 28C40 23 33 20.5 26 22.5C23.5 23.5 21.5 25.5 20 28Z'],
-    long:  ['M19 30C17 17 25 14 32 14S47 17 45 30L46.5 50C41 52 37 50 36 47H28C27 50 23 52 17.5 50Z',
-            'M20 28C20.5 19 26 15.5 32.5 15.5S44 19.5 44 28C40 23 33 20 26 22.5C23.5 23.5 21.5 25.5 20 28Z'],
-    bob:   ['M18.5 31C17 18 25 14 32 14S47 18 45.5 31L46 41C42 42.5 22 42.5 18 41Z',
-            'M20 29C19.5 19 26 15 33 15S44.5 20 44 29C41 23 37 20.5 32 21C30 25 25 27 20 29Z'],
-  };
-  // Hand-picked looks for a few demo creators, so the sample reads varied
-  const FACE_LOOKS = { 'mei.t': { hair: 'bob', glasses: false }, 'arjun.m': { hair: 'quiff' }, 'rafa.c': { hair: 'crop', glasses: false }, 'lucas.vlogs': { glasses: false, hair: 'quiff' }, 'kofi.films': { hair: 'buzz' } };
-  let faceN = 0;
-  function drawFace(seed) {
-    let h = 2166136261;
-    for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-    const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
-    const pick = a => a[Math.floor(rnd() * a.length)];
-    const o = { bg: pick(AV.bg), skin: pick(AV.skin), hairc: pick(AV.hairc), shirt: pick(AV.shirt), hair: pick(AV.hair),
-                eyes: pick(['smile', 'smile', 'dot', 'wink']), mouth: pick(['smile', 'open', 'small']),
-                glasses: rnd() < 0.2, blush: rnd() < 0.7, earring: rnd() < 0.3, ...(FACE_LOOKS[seed] || {}) };
-    const id = 'av' + (faceN++);
-    const L = 'stroke="#191919" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-    const [back, front] = HAIR[o.hair] || ['', ''];
-    let hair = '';
-    if (o.hair === 'curly') {
-      for (let i = 0; i < 9; i++) {
-        const a = Math.PI * (1.08 - i * 0.145);
-        hair += `<circle cx="${(32 + 13.5 * Math.cos(a)).toFixed(1)}" cy="${(28.5 - 13 * Math.sin(a)).toFixed(1)}" r="4.8" fill="${o.hairc}" ${L}/>`;
-      }
-    } else if (o.hair === 'beanie') {
-      hair = `<circle cx="32" cy="11.5" r="3.2" fill="#fff" ${L}/><path d="M19 26C19 13.5 45 13.5 45 26Z" fill="${o.shirt === '#191919' ? '#F4A582' : o.shirt}" ${L}/><rect x="17.5" y="22.5" width="29" height="6" rx="3" fill="#fff" ${L}/>`;
-    } else {
-      hair = (o.hair === 'bun' ? `<circle cx="32" cy="12" r="5" fill="${o.hairc}" ${L}/>` : '') + `<path d="${front}" fill="${o.hairc}" ${L}/>`;
-    }
-    const eye = (x, kind) => kind === 'dot' ? `<circle cx="${x}" cy="31.5" r="1.5" fill="#191919"/>` : `<path d="M${x - 2.3} 32.2q2.3-2.6 4.6 0" fill="none" ${L}/>`;
-    const eyes = o.eyes === 'wink' ? eye(27, 'smile') + eye(37, 'dot') : eye(27, o.eyes) + eye(37, o.eyes);
-    const mouth = { smile: `<path d="M28.6 37.4q3.4 3.2 6.8 0" fill="none" ${L}/>`,
-                    open: `<path d="M28.4 37q3.6 5 7.2 0Z" fill="#fff" ${L}/>`,
-                    small: `<path d="M30.2 38q1.8 1.4 3.6 0" fill="none" ${L}/>` }[o.mouth];
-    return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${id})">
-      <rect width="64" height="64" fill="${o.bg}"/>
-      ${back ? `<path d="${back}" fill="${o.hairc}" ${L}/>` : ''}
-      <path d="M9 68C10 55 19 49.5 32 49.5S54 55 55 68Z" fill="${o.shirt}" ${L}/>
-      <path d="M27.5 42V50Q32 53 36.5 50V42" fill="${o.skin}" ${L}/>
-      <ellipse cx="20.3" cy="33" rx="2.4" ry="3.4" fill="${o.skin}" ${L}/><ellipse cx="43.7" cy="33" rx="2.4" ry="3.4" fill="${o.skin}" ${L}/>
-      <ellipse cx="32" cy="31" rx="12" ry="13" fill="${o.skin}" ${L}/>
-      ${hair}${eyes}
-      ${o.blush ? '<ellipse cx="24.6" cy="35.6" rx="2.2" ry="1.3" fill="#FF9F8C" opacity=".55"/><ellipse cx="39.4" cy="35.6" rx="2.2" ry="1.3" fill="#FF9F8C" opacity=".55"/>' : ''}
-      ${mouth}
-      ${o.glasses ? `<circle cx="27" cy="31.5" r="3.8" fill="none" stroke="#191919" stroke-width="1.4"/><circle cx="37" cy="31.5" r="3.8" fill="none" stroke="#191919" stroke-width="1.4"/><path d="M30.8 31.2q1.2-.9 2.4 0" fill="none" stroke="#191919" stroke-width="1.4"/>` : ''}
-      ${o.earring ? `<circle cx="20.3" cy="38.6" r="1.3" fill="#F2C94C" ${L}/>` : ''}
-    </g></svg>`;
+  // Avatars drawn in Figma ("youpifi — creator avatars"). Same handle, same avatar.
+  const AVATAR = '../assets/avatars/';
+  const AV_PICK = { 'olena.k': 10, 'mateo.makes': 6, 'mei.t': 1, 'priya.n': 8, 'tomasz.w': 11, 'lucas.vlogs': 2, 'ana.s': 4, 'kofi.films': 3,
+    'linh.p': 7, 'sofia.r': 12, 'jonas.b': 9, 'amara.w': 5, 'rafa.c': 6, 'chen.w': 2, 'nina.ugc': 7, 'arjun.m': 11, 'lea.s': 4,
+    'kwame.a': 3, 'marta.n': 12, 'hiro.s': 9, 'isa.g': 8, 'dmytro.b': 5, 'grace.l': 1, 'dan.hughes': 2 };
+  function drawFace(handle) {
+    let n = AV_PICK[handle];
+    if (!n) { let h = 0; for (const ch of handle) h = (h * 31 + ch.charCodeAt(0)) >>> 0; n = h % 12 + 1; }
+    return `<img src="${AVATAR}avatar-${String(n).padStart(2, '0')}.svg" alt="">`;
   }
 
   // v: views this payout week. posts: [platforms, title, views]. state: ready | details | spike | none

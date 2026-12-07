@@ -83,7 +83,7 @@
   .head h1 { display: flex; align-items: center; gap: 12px; font-size: 36px; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
   .deal { margin-top: 12px; max-width: 620px; font-size: 17px; line-height: 1.6; }
   .deal mark { background: linear-gradient(transparent 58%, var(--matcha) 58%); color: inherit; padding: 0 2px; font-weight: 600; }
-  .facts { margin-top: 8px; font-size: 14px; color: var(--graphite); }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 14px; color: var(--graphite); }
   .facts b { color: var(--ink); font-weight: 500; }
   .head-actions { display: flex; gap: 8px; position: relative; }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
@@ -104,10 +104,10 @@
   .payout-sum { margin-top: 4px; font-size: clamp(40px, 7vw, 56px); line-height: 1.05; letter-spacing: -0.06em; }
   .who-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 500; }
   .faces { display: flex; flex: none; }
-  .faces img, .faces span { width: 34px; height: 34px; margin-left: -10px; border-radius: 50%; border: 2px solid var(--matcha); object-fit: cover; }
-  .faces img:first-child { margin-left: 0; }
+  .faces svg, .faces span { width: 36px; height: 36px; margin-left: -10px; border-radius: 50%; border: 2px solid var(--matcha); }
+  .faces > :first-child { margin-left: 0; }
   .faces span { display: grid; place-items: center; background: var(--white); font-size: 12px; font-weight: 600; }
-  .payout.done .faces img, .payout.done .faces span { border-color: var(--white); }
+  .payout.done .faces svg, .payout.done .faces span { border-color: var(--white); }
   .payout-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   @media (min-width: 760px) { .payout-side { align-items: flex-end; } }
   .pifi-coins { position: absolute; right: 28px; top: -58px; width: 100px; pointer-events: none; }
@@ -145,8 +145,7 @@
   .row.needs .row-main { background: linear-gradient(90deg, rgba(255,232,163,.4), transparent 45%); }
   .who { display: flex; align-items: center; gap: 14px; }
   .ava { position: relative; flex-shrink: 0; width: 44px; height: 44px; }
-  .ava > img:first-child, .ava > span { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-  .ava > span { display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  .ava > svg { width: 44px; height: 44px; border-radius: 50%; }
   .ava .flag { position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--white); object-fit: cover; }
   .who b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .who small { display: block; font-size: 13px; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -242,7 +241,7 @@
       <div>
         <h1>Holiday launch <span class="pill pill-live">Live</span></h1>
         <p class="deal"><mark>$25 per 1,000 views</mark> on videos about our app. A cross-post <mark>counts once</mark>. Up to <mark>$800</mark> per creator a week. Paid <mark>every Monday</mark>.</p>
-        <p class="facts">Since Nov 2 · <b class="mono">842.3k</b> views · <b class="mono">214</b> videos · <b class="mono">$7.69</b> per 1k views · updated 12 min ago</p>
+        <p class="facts"><span><b class="mono">842.3k</b> views</span><span><b class="mono">214</b> videos</span><span><b class="mono">$7.69</b> per 1k views</span><span>since Nov 2, updated 12 min ago</span></p>
       </div>
       <div class="head-actions">
         <button class="btn btn-line" id="add-posts">Add posts</button>
@@ -306,13 +305,12 @@
 
 <div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
 
-<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview · nothing is saved</div>
+<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview, nothing is saved</div>
 
 <script>
 {
   const RATE = 25, CAP = 800, FEE = 0.05, BALANCE = 12400;
-  const IMG = '../assets/img/', FLAG = '../assets/flags/';
-  const PASTEL = ['var(--sky)', 'var(--peach)', 'var(--butter)', 'var(--matcha)'];
+  const FLAG = '../assets/flags/';
   const COVERS = [['#F6B99A', '#E2725B'], ['#9EC5FE', '#5B7FE2'], ['#B9E4C6', '#3E9C6B'], ['#FFE08A', '#D99A00'], ['#D7C2F5', '#8C6BD6'], ['#F5C2D7', '#D6608F']];
   const ICON = {
     TikTok: '<path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c.4 2.4 2 4 4.5 4.3"/>',
@@ -320,18 +318,81 @@
     Shorts: '<rect x="3.5" y="6" width="17" height="12" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
   };
 
+  // Drawn avatars: ink line, pastel ground, Pifi's closed happy eyes. Same handle, same face.
+  const AV = {
+    bg: ['#D6E6FF', '#FFD9C7', '#FFE8A3', '#E3F5E8', '#EADCFB', '#FBD3E0'],
+    skin: ['#FFFFFF', '#FBE7D6', '#F1CDB0', '#D9A47E', '#A86F4C', '#7A4E36'],
+    hairc: ['#191919', '#191919', '#191919', '#5A3A22', '#F2C94C', '#C2582F'],
+    shirt: ['#FFFFFF', '#191919', '#1FAA59', '#7FA7F5', '#F4A582', '#F2C94C', '#B79CEB'],
+    hair: ['crop', 'quiff', 'bun', 'long', 'bob', 'curly', 'beanie', 'buzz', 'long', 'curly'],
+  };
+  const HAIR = {
+    crop:  ['', 'M19.5 30C18 20 24 15.5 32 15.5S46 20 44.5 30C43 25 40 22.5 36 22C31 24.5 25 24.5 21.5 25Z'],
+    quiff: ['', 'M20 29C18.5 19 24 12.5 33 13.5C40 13.5 46 18 44.5 29C43 24 40 21 35 20.5C30 21 24 23 20 29Z'],
+    buzz:  ['', 'M20.5 26C21 18.5 26 16.8 32 16.8S43 18.5 43.5 26C40 22.6 24 22.6 20.5 26Z'],
+    bun:   ['', 'M20 28C20.5 19 26 15.5 32.5 15.5S44 19.5 44 28C40 23 33 20.5 26 22.5C23.5 23.5 21.5 25.5 20 28Z'],
+    long:  ['M19 30C17 17 25 14 32 14S47 17 45 30L46.5 50C41 52 37 50 36 47H28C27 50 23 52 17.5 50Z',
+            'M20 28C20.5 19 26 15.5 32.5 15.5S44 19.5 44 28C40 23 33 20 26 22.5C23.5 23.5 21.5 25.5 20 28Z'],
+    bob:   ['M18.5 31C17 18 25 14 32 14S47 18 45.5 31L46 41C42 42.5 22 42.5 18 41Z',
+            'M20 29C19.5 19 26 15 33 15S44.5 20 44 29C41 23 37 20.5 32 21C30 25 25 27 20 29Z'],
+  };
+  // Hand-picked looks for a few demo creators, so the sample reads varied
+  const FACE_LOOKS = { 'mei.t': { hair: 'bob', glasses: false }, 'arjun.m': { hair: 'quiff' }, 'rafa.c': { hair: 'crop', glasses: false }, 'lucas.vlogs': { glasses: false, hair: 'quiff' }, 'kofi.films': { hair: 'buzz' } };
+  let faceN = 0;
+  function drawFace(seed) {
+    let h = 2166136261;
+    for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+    const pick = a => a[Math.floor(rnd() * a.length)];
+    const o = { bg: pick(AV.bg), skin: pick(AV.skin), hairc: pick(AV.hairc), shirt: pick(AV.shirt), hair: pick(AV.hair),
+                eyes: pick(['smile', 'smile', 'dot', 'wink']), mouth: pick(['smile', 'open', 'small']),
+                glasses: rnd() < 0.2, blush: rnd() < 0.7, earring: rnd() < 0.3, ...(FACE_LOOKS[seed] || {}) };
+    const id = 'av' + (faceN++);
+    const L = 'stroke="#191919" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+    const [back, front] = HAIR[o.hair] || ['', ''];
+    let hair = '';
+    if (o.hair === 'curly') {
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI * (1.08 - i * 0.145);
+        hair += `<circle cx="${(32 + 13.5 * Math.cos(a)).toFixed(1)}" cy="${(28.5 - 13 * Math.sin(a)).toFixed(1)}" r="4.8" fill="${o.hairc}" ${L}/>`;
+      }
+    } else if (o.hair === 'beanie') {
+      hair = `<circle cx="32" cy="11.5" r="3.2" fill="#fff" ${L}/><path d="M19 26C19 13.5 45 13.5 45 26Z" fill="${o.shirt === '#191919' ? '#F4A582' : o.shirt}" ${L}/><rect x="17.5" y="22.5" width="29" height="6" rx="3" fill="#fff" ${L}/>`;
+    } else {
+      hair = (o.hair === 'bun' ? `<circle cx="32" cy="12" r="5" fill="${o.hairc}" ${L}/>` : '') + `<path d="${front}" fill="${o.hairc}" ${L}/>`;
+    }
+    const eye = (x, kind) => kind === 'dot' ? `<circle cx="${x}" cy="31.5" r="1.5" fill="#191919"/>` : `<path d="M${x - 2.3} 32.2q2.3-2.6 4.6 0" fill="none" ${L}/>`;
+    const eyes = o.eyes === 'wink' ? eye(27, 'smile') + eye(37, 'dot') : eye(27, o.eyes) + eye(37, o.eyes);
+    const mouth = { smile: `<path d="M28.6 37.4q3.4 3.2 6.8 0" fill="none" ${L}/>`,
+                    open: `<path d="M28.4 37q3.6 5 7.2 0Z" fill="#fff" ${L}/>`,
+                    small: `<path d="M30.2 38q1.8 1.4 3.6 0" fill="none" ${L}/>` }[o.mouth];
+    return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${id})">
+      <rect width="64" height="64" fill="${o.bg}"/>
+      ${back ? `<path d="${back}" fill="${o.hairc}" ${L}/>` : ''}
+      <path d="M9 68C10 55 19 49.5 32 49.5S54 55 55 68Z" fill="${o.shirt}" ${L}/>
+      <path d="M27.5 42V50Q32 53 36.5 50V42" fill="${o.skin}" ${L}/>
+      <ellipse cx="20.3" cy="33" rx="2.4" ry="3.4" fill="${o.skin}" ${L}/><ellipse cx="43.7" cy="33" rx="2.4" ry="3.4" fill="${o.skin}" ${L}/>
+      <ellipse cx="32" cy="31" rx="12" ry="13" fill="${o.skin}" ${L}/>
+      ${hair}${eyes}
+      ${o.blush ? '<ellipse cx="24.6" cy="35.6" rx="2.2" ry="1.3" fill="#FF9F8C" opacity=".55"/><ellipse cx="39.4" cy="35.6" rx="2.2" ry="1.3" fill="#FF9F8C" opacity=".55"/>' : ''}
+      ${mouth}
+      ${o.glasses ? `<circle cx="27" cy="31.5" r="3.8" fill="none" stroke="#191919" stroke-width="1.4"/><circle cx="37" cy="31.5" r="3.8" fill="none" stroke="#191919" stroke-width="1.4"/><path d="M30.8 31.2q1.2-.9 2.4 0" fill="none" stroke="#191919" stroke-width="1.4"/>` : ''}
+      ${o.earring ? `<circle cx="20.3" cy="38.6" r="1.3" fill="#F2C94C" ${L}/>` : ''}
+    </g></svg>`;
+  }
+
   // v: views this payout week. posts: [platforms, title, views]. state: ready | details | spike | none
   const creators = [
-    { n: 'Mei Tanaka', h: 'mei.t', c: 'Japan', f: 'jp', img: 'face-02.jpg', v: 41200, paid: 2400, posts: [['TikTok+Reels', 'Unboxing the app in 30 seconds', 26800], ['TikTok', 'Morning routine, but organised', 14400]] },
-    { n: 'Priya Nair', h: 'priya.n', c: 'India', f: 'in', img: 'face-11.jpg', v: 31200, paid: 1560, posts: [['TikTok+Reels', 'I tried planning a week in 5 minutes', 18400], ['TikTok', 'Day 2 of using the app', 8100], ['Shorts', 'Quick tip: shared lists', 4700]] },
-    { n: 'Tomasz Wójcik', h: 'tomasz.w', c: 'Poland', f: 'pl', img: 'face-10.jpg', v: 29600, paid: 1320, posts: [['TikTok', 'POV: your flatmate finally pays rent on time', 29600]] },
-    { n: 'Lucas Almeida', h: 'lucas.vlogs', c: 'Brazil', f: 'br', img: 'face-12.jpg', v: 24800, paid: 980, posts: [['Reels', 'Three apps I actually kept', 16200], ['TikTok', 'Honest review after a month', 8600]] },
-    { n: 'Ana Silva', h: 'ana.s', c: 'Portugal', f: 'pt', img: 'face-00.jpg', v: 22400, paid: 1110, posts: [['TikTok+Shorts', 'Shared shopping list hack', 22400]] },
-    { n: 'Kofi Mensah', h: 'kofi.films', c: 'Ghana', f: 'gh', img: 'face-01.jpg', v: 18900, paid: 640, posts: [['TikTok+Shorts', 'Filming a week with the app', 12300], ['TikTok', 'Behind the scenes', 6600]] },
-    { n: 'Linh Pham', h: 'linh.p', c: 'Singapore', f: 'sg', img: 'face-22.jpg', v: 16000, paid: 520, posts: [['Reels', 'Study planner setup', 16000]] },
+    { n: 'Mei Tanaka', h: 'mei.t', c: 'Japan', f: 'jp', v: 41200, paid: 2400, posts: [['TikTok+Reels', 'Unboxing the app in 30 seconds', 26800], ['TikTok', 'Morning routine, but organised', 14400]] },
+    { n: 'Priya Nair', h: 'priya.n', c: 'India', f: 'in', v: 31200, paid: 1560, posts: [['TikTok+Reels', 'I tried planning a week in 5 minutes', 18400], ['TikTok', 'Day 2 of using the app', 8100], ['Shorts', 'Quick tip: shared lists', 4700]] },
+    { n: 'Tomasz Wójcik', h: 'tomasz.w', c: 'Poland', f: 'pl', v: 29600, paid: 1320, posts: [['TikTok', 'POV: your flatmate finally pays rent on time', 29600]] },
+    { n: 'Lucas Almeida', h: 'lucas.vlogs', c: 'Brazil', f: 'br', v: 24800, paid: 980, posts: [['Reels', 'Three apps I actually kept', 16200], ['TikTok', 'Honest review after a month', 8600]] },
+    { n: 'Ana Silva', h: 'ana.s', c: 'Portugal', f: 'pt', v: 22400, paid: 1110, posts: [['TikTok+Shorts', 'Shared shopping list hack', 22400]] },
+    { n: 'Kofi Mensah', h: 'kofi.films', c: 'Ghana', f: 'gh', v: 18900, paid: 640, posts: [['TikTok+Shorts', 'Filming a week with the app', 12300], ['TikTok', 'Behind the scenes', 6600]] },
+    { n: 'Linh Pham', h: 'linh.p', c: 'Singapore', f: 'sg', v: 16000, paid: 520, posts: [['Reels', 'Study planner setup', 16000]] },
     { n: 'Sofia Rossi', h: 'sofia.r', c: 'Italy', f: 'it', v: 14200, paid: 0, posts: [['TikTok', 'Planning a dinner party', 14200]] },
-    { n: 'Mateo Ruiz', h: 'mateo.makes', c: 'Mexico', f: 'mx', img: 'face-21.jpg', v: 12400, paid: 0, state: 'details', posts: [['TikTok+Reels', 'The app that ended our group chat fights', 12400]] },
-    { n: 'Olena Kovalenko', h: 'olena.k', c: 'Ukraine', f: 'ua', img: 'face-20.jpg', v: 38000, paid: 760, state: 'spike', posts: [['TikTok', 'Packing for a trip with a checklist', 31000], ['Reels', 'Small wins this week', 7000]] },
+    { n: 'Mateo Ruiz', h: 'mateo.makes', c: 'Mexico', f: 'mx', v: 12400, paid: 0, state: 'details', posts: [['TikTok+Reels', 'The app that ended our group chat fights', 12400]] },
+    { n: 'Olena Kovalenko', h: 'olena.k', c: 'Ukraine', f: 'ua', v: 38000, paid: 760, state: 'spike', posts: [['TikTok', 'Packing for a trip with a checklist', 31000], ['Reels', 'Small wins this week', 7000]] },
     { n: 'Jonas Becker', h: 'jonas.b', c: 'Germany', f: 'de', v: 11800, paid: 410, posts: [['Shorts', 'Productivity apps tier list', 11800]] },
     { n: 'Amara Wanjiru', h: 'amara.w', c: 'Kenya', f: 'ke', v: 10600, paid: 300, posts: [['TikTok', 'Family calendar reset', 10600]] },
     { n: 'Rafael Costa', h: 'rafa.c', c: 'Brazil', f: 'br', v: 9400, paid: 0, posts: [['Reels+Shorts', 'Weekend plan in one list', 9400]] },
@@ -352,7 +413,6 @@
     c.raw = c.v / 1000 * RATE;
     c.earned = Math.min(c.raw, CAP);
     c.initials = c.n.split(' ').map(w => w[0]).join('');
-    c.tint = PASTEL[i % PASTEL.length];
     c.first = c.n.split(' ')[0];
   });
 
@@ -370,7 +430,7 @@
   const sum = list => list.reduce((s, c) => s + c.earned, 0);
   const plats = c => [...new Set(c.posts.flatMap(p => p[0].split('+')))];
   const icon = p => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="${p}">${ICON[p]}</svg>`;
-  const avatar = c => `<span class="ava">${c.img ? `<img src="${IMG + c.img}" alt="">` : `<span style="background:${c.tint}">${c.initials}</span>`}<img class="flag" src="${FLAG + c.f}.svg" alt="${esc(c.c)}" title="${esc(c.c)}"></span>`;
+  const avatar = c => `<span class="ava">${drawFace(c.h)}<img class="flag" src="${FLAG + c.f}.svg" alt="${esc(c.c)}" title="${esc(c.c)}"></span>`;
 
   function toast(text) {
     const t = $('#toast');
@@ -381,9 +441,8 @@
   }
 
   function faces(list) {
-    const withPhoto = list.filter(c => c.img).slice(0, 5);
-    const rest = list.length - withPhoto.length;
-    return `<span class="faces">${withPhoto.map(c => `<img src="${IMG + c.img}" alt="">`).join('')}${rest > 0 ? `<span>+${rest}</span>` : ''}</span>`;
+    const shown = list.slice(0, 5), rest = list.length - shown.length;
+    return `<span class="faces">${shown.map(c => drawFace(c.h)).join('')}${rest > 0 ? `<span>+${rest}</span>` : ''}</span>`;
   }
 
   function renderPayout() {
@@ -399,7 +458,7 @@
         </div>
         <div class="payout-side">
           <p class="note-hand">Paid. Pifi says hi.</p>
-          <p class="muted" style="font-size:14px">Next payout Mon, Dec 14${needs().length ? ` · ${needs().length} still need you` : ''}</p>
+          <p class="muted" style="font-size:14px">Next payout Mon, Dec 14.${needs().length ? ` ${needs().length} still need you.` : ''}</p>
         </div>`;
       return;
     }
@@ -413,7 +472,7 @@
         <div class="who-row">${faces(r)}<span>to ${r.length} creators in ${new Set(r.map(c => c.f)).size} countries</span></div>
       </div>
       <div class="payout-side">
-        ${n.length ? `<button class="sticky" data-show-needs><img src="pifi-detective.png" alt=""><span><span class="hand">${n.length} need${n.length === 1 ? 's' : ''} you first</span><small>${n.map(c => c.first).join(' and ')} · not in this payout</small></span></button>` : ''}
+        ${n.length ? `<button class="sticky" data-show-needs><img src="pifi-detective.png" alt=""><span><span class="hand">${n.length} need${n.length === 1 ? 's' : ''} you first</span><small>${n.map(c => c.first).join(' and ')} ${n.length === 1 ? 'isn’t' : 'aren’t'} in this payout</small></span></button>` : ''}
         <button class="btn btn-ink" id="review" ${r.length ? '' : 'disabled'}>Review and pay</button>
       </div>`;
   }
@@ -485,7 +544,7 @@
       ${list.map(c => `
       <div class="row ${open.has(c.h) ? 'open' : ''} ${c.state === 'none' ? 'dim' : ''} ${isNeeds(c) ? 'needs' : ''}" data-h="${c.h}">
         <button class="cols row-main" aria-expanded="${open.has(c.h)}">
-          <span class="who">${avatar(c)}<span><b>${esc(c.n)}</b><small>@${esc(c.h)} · ${c.posts.length} ${c.posts.length === 1 ? 'video' : 'videos'}</small></span></span>
+          <span class="who">${avatar(c)}<span><b>${esc(c.n)}</b><small>@${esc(c.h)}</small></span></span>
           <span class="c-plat">${plats(c).map(p => `<span class="plat" title="${p}">${icon(p)}</span>`).join('')}</span>
           <span class="c-views mono">${c.v ? k(c.v) : '—'}</span>
           ${earnedCell(c)}
@@ -509,7 +568,7 @@
     $('#pay-title').textContent = `Pay ${r.length} creators`;
     $('#pay-lines').innerHTML = `
       <div class="line"><span>Creators get</span><span class="mono">${money(total)}</span></div>
-      <div class="line"><span>youpifi fee · 5%</span><span class="mono">${money(fee)}</span></div>
+      <div class="line"><span>youpifi fee, 5%</span><span class="mono">${money(fee)}</span></div>
       <div class="line total"><span>From your balance</span><span class="mono">${money(charge)}</span></div>`;
     const held = needs();
     $('#pay-note').textContent = `${money(BALANCE - charge)} stays on your balance.` +

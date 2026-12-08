@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company · youpifi</title>
+<meta name="description" content="Your company details, invoices from youpifi and the emails you get.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<style>
+  /* Company: set once, glance rarely. Three short cards, nothing to configure that doesn't matter. */
+  .co { display: flex; align-items: center; gap: 16px; }
+  .co-logo { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 18px; background: var(--ink); color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+  .co h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+  .co p { margin-top: 4px; color: var(--graphite); }
+  .grid2 { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 900px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .sec { display: flex; flex-direction: column; gap: 14px; }
+  .kv { padding: 6px 22px; }
+  .kv .line span:first-child { color: var(--graphite); font-size: 14px; flex: none; }
+  .kv .line span:last-child { text-align: right; font-weight: 500; }
+  .kv .line:last-child { border-bottom: 0; }
+  .inv a { display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+  .inv a + a { border-top: 1px solid var(--mist); }
+  .inv a:hover { background: #FCFCFA; }
+  .inv .doc { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--paper); border: 1px solid var(--mist); flex: none; }
+  .inv b { display: block; font-weight: 600; }
+  .inv small { display: block; font-size: 13px; color: var(--graphite); }
+  .inv .mono { margin-left: auto; }
+  .sw-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--mist); }
+  .sw-row:last-child { border-bottom: 0; }
+  .sw-row b { display: block; font-weight: 600; }
+  .sw-row small { display: block; font-size: 13px; color: var(--graphite); }
+  .switch { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: var(--mist); transition: background .2s; }
+  .switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+  .switch[aria-checked="true"] { background: var(--green); }
+  .switch[aria-checked="true"]::after { transform: translateX(18px); }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" data-page="company"></aside><script src="platform-nav.js"></script>
+
+  <main class="page">
+    <header class="co">
+      <span class="co-logo" aria-hidden="true">CS</span>
+      <div>
+        <h1>Calm Studio GmbH <span class="pill pill-ok"><span class="ok-tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Verified</span></h1>
+        <p>Germany. You're the owner. Verified on Oct 29, 2026.</p>
+      </div>
+    </header>
+
+    <div class="grid2">
+      <section class="sec" aria-labelledby="biz-title">
+        <div class="sec-head">
+          <h2 class="section-title" id="biz-title">Business</h2>
+          <button class="link" style="font-size:14px" data-toast="Edits go through a quick re-check, payouts keep running">Edit</button>
+        </div>
+        <div class="card kv">
+          <div class="line"><span>Legal name</span><span>Calm Studio GmbH</span></div>
+          <div class="line"><span>Address</span><span>Torstraße 140, 10119 Berlin</span></div>
+          <div class="line"><span>Company number</span><span class="mono">HRB 241873 B</span></div>
+          <div class="line"><span>VAT ID</span><span class="mono">DE 318 552 904</span></div>
+          <div class="line"><span>Billing email</span><span>finance@calmstudio.de</span></div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="inv-title">
+        <div class="sec-head">
+          <div>
+            <h2 class="section-title" id="inv-title">Invoices</h2>
+            <p class="section-sub">One a month for youpifi fees. Creator payouts aren't invoiced, you get receipts.</p>
+          </div>
+        </div>
+        <div class="card inv" style="padding:0">
+          <a href="#" data-inv="November 2026"><span class="doc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span><b>November 2026</b><small>Paid Dec 1</small></span><span class="mono">$888.50</span></a>
+          <a href="#" data-inv="October 2026"><span class="doc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span><b>October 2026</b><small>Paid Nov 1</small></span><span class="mono">$412.80</span></a>
+          <a href="#" data-inv="September 2026"><span class="doc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span><b>September 2026</b><small>Paid Oct 1</small></span><span class="mono">$540.00</span></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec" aria-labelledby="mail-title" style="max-width:640px">
+      <div>
+        <h2 class="section-title" id="mail-title">Emails to alexey@calmstudio.de</h2>
+        <p class="section-sub">Only the ones that save you a trip here.</p>
+      </div>
+      <div class="card" style="padding:4px 22px">
+        <div class="sw-row"><span><b>A payout is ready</b><small>On payday, with who needs you first</small></span><button class="switch" role="switch" aria-checked="true" aria-label="A payout is ready"></button></div>
+        <div class="sw-row"><span><b>Balance won't cover next week</b><small>Three days before payday</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Balance won't cover next week"></button></div>
+        <div class="sw-row"><span><b>Weekly summary</b><small>Views, videos and spend, Monday morning</small></span><button class="switch" role="switch" aria-checked="false" aria-label="Weekly summary"></button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview, nothing is saved</div>
+
+<script>
+{
+  document.querySelectorAll('[role=switch]').forEach(s => s.addEventListener('click', () => {
+    const on = s.getAttribute('aria-checked') !== 'true';
+    s.setAttribute('aria-checked', on);
+    yp.toast(`${s.getAttribute('aria-label')}: ${on ? 'on' : 'off'}`);
+  }));
+  document.querySelectorAll('[data-inv]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    yp.toast(`Invoice for ${a.dataset.inv} downloaded`);
+  }));
+}
+</script>
+</body>
+</html>

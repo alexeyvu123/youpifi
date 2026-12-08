@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · youpifi</title>
+<meta name="description" content="What needs you today across your creator campaigns.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<style>
+  /* Overview: today's one decision first, then what else needs you, then how the week went. */
+  .hi h1 { font-size: 36px; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+  .hi p { margin-top: 6px; color: var(--graphite); }
+  .duo { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .duo { grid-template-columns: minmax(0,1fr) 340px; } }
+  .todo { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .todo a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--mist); border-radius: 16px; background: var(--white); transition: border-color .15s; }
+  .todo a:hover { border-color: #d6d6cf; }
+  .todo .ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; }
+  .todo b { display: block; font-weight: 600; }
+  .todo small { display: block; font-size: 14px; color: var(--graphite); }
+  .todo .go { margin-left: auto; flex: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .week { margin-top: 14px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--mist); }
+  .stat:last-child { border-bottom: 0; }
+  .stat span { color: var(--graphite); font-size: 14px; }
+  .stat b { font-size: 20px; }
+  .stat small { display: block; text-align: right; font-size: 12px; color: var(--green-text); }
+  .stat small.flat { color: var(--graphite); }
+  .tops { display: grid; gap: 12px; margin-top: 14px; }
+  @media (min-width: 640px) { .tops { grid-template-columns: repeat(3, 1fr); } }
+  .top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--mist); border-radius: 16px; background: var(--white); }
+  .top .n { margin-left: auto; text-align: right; }
+  .top .n b { display: block; font-size: 17px; }
+  .top .n small { font-size: 12px; color: var(--graphite); }
+  .medal { position: absolute; left: -6px; top: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--butter); color: var(--butter-text); font-size: 11px; font-weight: 700; border: 2px solid var(--white); }
+  .row-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" data-page="overview"></aside><script src="platform-nav.js"></script>
+
+  <main class="page">
+    <header class="hi">
+      <h1>Morning, Alexey</h1>
+      <p>Monday, Dec 7. One payout is ready, the rest runs on its own.</p>
+    </header>
+
+    <section class="payout" id="payout" style="margin-top:44px">
+      <img class="pifi-coins" src="pifi-rest.png" alt="">
+      <div>
+        <p class="payout-label">Holiday launch payday</p>
+        <p class="payout-sum mono">$6,732.50</p>
+        <div class="who-row"><span class="faces" id="pay-faces"></span><span>to 21 creators in 15 countries</span></div>
+      </div>
+      <div class="payout-side">
+        <a class="sticky" href="campaign.html#payout">
+          <img src="pifi-detective.png" alt="">
+          <span><span class="hand">2 need you first</span><small>Mateo and Olena aren't in this payout</small></span>
+        </a>
+        <a class="btn btn-ink" href="campaign.html#payout">Review and pay</a>
+      </div>
+    </section>
+
+    <div class="duo">
+      <section aria-labelledby="todo-title">
+        <h2 class="section-title" id="todo-title">Also needs you</h2>
+        <div class="todo">
+          <a href="cp-balance.html#topup">
+            <span class="ic" style="background:var(--butter);color:var(--butter-text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M12 9.5v6M9 12.5h6"/></svg></span>
+            <span><b>Top up before next Monday</b><small>After today you'll have <span class="mono">$5,330.87</span>. Next week needs about <span class="mono">$10,100</span>.</small></span>
+            <span class="go">Top up</span>
+          </a>
+          <a href="campaign-new.html">
+            <span class="ic" style="background:var(--sky);color:#1F4A8A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h4L19.5 8.5a2.1 2.1 0 0 0-3-3L6 16z"/></svg></span>
+            <span><b>Spring launch is a draft</b><small>Pifi has 2 questions before it can go live.</small></span>
+            <span class="go">Finish</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="week-title">
+        <div class="row-title"><h2 class="section-title" id="week-title">Last week</h2><span class="section-sub">Nov 30 to Dec 6</span></div>
+        <div class="card week" style="padding:6px 20px">
+          <div class="stat"><span>Views</span><div><b class="mono">1.14M</b><small>up 12%</small></div></div>
+          <div class="stat"><span>New videos</span><div><b class="mono">63</b><small>up 9</small></div></div>
+          <div class="stat"><span>Creators posting</span><div><b class="mono">33</b><small>5 new</small></div></div>
+          <div class="stat"><span>Per 1k views</span><div><b class="mono">$7.42</b><small class="flat">same as before</small></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="tops-title">
+      <div class="row-title"><h2 class="section-title" id="tops-title">Top creators last week</h2><a class="link" style="font-size:14px" href="cp-people.html">All people</a></div>
+      <div class="tops" id="tops"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview, nothing is saved</div>
+
+<script>
+{
+  const { face, flag, short } = yp;
+  document.getElementById('pay-faces').innerHTML = ['mei.t', 'priya.n', 'tomasz.w', 'lucas.vlogs', 'ana.s'].map(face).join('') + '<span>+16</span>';
+  const tops = [
+    ['Mei Tanaka', 'mei.t', 'jp', 41200, 'Holiday launch'],
+    ['Olena Kovalenko', 'olena.k', 'ua', 38000, 'Holiday launch'],
+    ['Kofi Mensah', 'kofi.films', 'gh', 33600, 'App review drive'],
+  ];
+  document.getElementById('tops').innerHTML = tops.map(([n, h, f, v, c], i) => `
+    <div class="top">
+      <span class="ava">${face(h)}<img class="flag" src="${flag(f)}" alt=""><span class="medal">${i + 1}</span></span>
+      <span class="who" style="display:block"><b>${n}</b><small>${c}</small></span>
+      <span class="n"><b class="mono">${short(v)}</b><small>views</small></span>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>

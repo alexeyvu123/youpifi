@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People · youpifi</title>
+<meta name="description" content="Creators you pay and teammates who help you run payouts.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<style>
+  /* People: creators by default, team one tap away. Only rows that need you get a button. */
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .search { position: relative; flex: 1 1 240px; max-width: 360px; }
+  .search input { margin-top: 0; padding-left: 40px; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--graphite); }
+  .ppl .cols { grid-template-columns: minmax(0,1fr) auto; }
+  @media (min-width: 760px) { .ppl .cols { grid-template-columns: minmax(0,1fr) 170px 84px 100px 150px; } }
+  .ppl .row-main { display: grid; cursor: default; }
+  .ppl .row-main:hover { background: transparent; }
+  .c-camp { display: none; font-size: 14px; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-v, .c-e { display: none; justify-content: flex-end; }
+  @media (min-width: 760px) { .c-camp { display: block; } .c-v, .c-e { display: flex; } }
+  .c-st { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .ppl .th { display: none; }
+  @media (min-width: 760px) { .ppl .th { display: grid; } }
+  .role { display: flex; align-items: center; gap: 10px; }
+  .role select { margin-top: 0; width: auto; min-height: 40px; padding: 7px 36px 7px 12px; font-size: 14px; }
+  .team .cols { grid-template-columns: minmax(0,1fr) auto; }
+  .initials { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 14px; font-weight: 600; flex: none; }
+  .radio { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin-top: 8px; border: 1px solid var(--mist); border-radius: 12px; cursor: pointer; }
+  .radio:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 3px var(--matcha); }
+  .radio input { margin-top: 4px; accent-color: var(--ink); }
+  .radio b { display: block; font-weight: 600; }
+  .radio small { display: block; font-size: 13px; color: var(--graphite); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" data-page="people"></aside><script src="platform-nav.js"></script>
+
+  <main class="page">
+    <header class="head">
+      <div>
+        <h1>People</h1>
+        <p class="facts" id="facts"></p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-ink" id="invite-btn"></button>
+      </div>
+    </header>
+
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Show">
+        <button aria-pressed="true" data-tab="creators">Creators <span class="count" id="n-creators"></span></button>
+        <button aria-pressed="false" data-tab="team">Team <span class="count" id="n-team"></span></button>
+      </div>
+      <div class="search" id="search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input class="input" id="q" type="search" placeholder="Find a creator" aria-label="Find a creator" autocomplete="off">
+      </div>
+    </div>
+
+    <section class="ppl" id="creators">
+      <div class="rows" id="rows"></div>
+    </section>
+
+    <section class="team" id="team" hidden>
+      <div class="rows" id="team-rows"></div>
+      <p class="section-sub" style="margin-top:12px">Only people who can pay approve payouts and top up. Everyone else sees reports.</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="inv-dlg" aria-labelledby="inv-title">
+  <form method="dialog" class="dlg">
+    <h3 id="inv-title">Invite creators</h3>
+    <p class="sub">Send the link to creators. They join in a minute and pick how they get paid.</p>
+    <label class="label" for="inv-camp" style="margin-top:18px">Campaign</label>
+    <select class="input" id="inv-camp">
+      <option value="holiday-launch">Holiday launch</option>
+      <option value="app-review-drive">App review drive</option>
+    </select>
+    <div class="copy-row" style="margin-top:14px"><span class="mono" id="inv-link"></span><button type="button" class="btn btn-sm btn-ink" id="inv-copy">Copy</button></div>
+    <div class="dlg-actions"><button class="btn btn-line" value="cancel">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="team-dlg" aria-labelledby="team-title">
+  <form method="dialog" class="dlg" id="team-form">
+    <h3 id="team-title">Invite a teammate</h3>
+    <p class="sub">They get an email and join Calm Studio GmbH.</p>
+    <label class="label" for="t-email" style="margin-top:18px">Work email</label>
+    <input class="input" id="t-email" type="email" placeholder="name@calmstudio.de" autocomplete="off">
+    <span class="label" style="margin-top:18px">What they can do</span>
+    <label class="radio"><input type="radio" name="t-role" value="view" checked><span><b>See reports</b><small>Campaigns, creators and payouts. Can't move money.</small></span></label>
+    <label class="radio"><input type="radio" name="t-role" value="pay"><span><b>Pay creators</b><small>Approve payouts and top up the balance.</small></span></label>
+    <div class="dlg-actions"><button class="btn btn-line" value="cancel">Cancel</button><button class="btn btn-ink" value="send" id="t-send">Send invite</button></div>
+  </form>
+</dialog>
+
+<dialog id="rm-dlg" aria-labelledby="rm-title">
+  <form method="dialog" class="dlg">
+    <h3 id="rm-title"></h3>
+    <p class="sub">They lose access right away. Payouts they approved stay as they are.</p>
+    <div class="dlg-actions"><button class="btn btn-line" value="cancel">Keep</button><button class="btn btn-ink" value="rm">Remove</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview, nothing is saved</div>
+
+<script>
+{
+  const { face, flag, short, money, esc, toast } = yp;
+  const $ = s => document.querySelector(s);
+  const H = 'Holiday launch', A = 'App review drive';
+  // [name, handle, country, flag, campaigns, all-time views, all-time earned, state]
+  // state: ok | details (no payout details) | spike (views to check) | invited
+  const creators = [
+    ['Olena Kovalenko', 'olena.k', 'Ukraine', 'ua', [H], 96400, 1960, 'spike'],
+    ['Mateo Ruiz', 'mateo.makes', 'Mexico', 'mx', [H], 31800, 0, 'details'],
+    ['Mei Tanaka', 'mei.t', 'Japan', 'jp', [H, A], 168200, 5150],
+    ['Kofi Mensah', 'kofi.films', 'Ghana', 'gh', [H, A], 121500, 3890],
+    ['Priya Nair', 'priya.n', 'India', 'in', [H], 104900, 2780],
+    ['Tomasz Wójcik', 'tomasz.w', 'Poland', 'pl', [H], 88300, 2210],
+    ['Lucas Almeida', 'lucas.vlogs', 'Brazil', 'br', [H], 71200, 1600],
+    ['Ana Silva', 'ana.s', 'Portugal', 'pt', [H, A], 69800, 2340],
+    ['Linh Pham', 'linh.p', 'Singapore', 'sg', [H, A], 52600, 1720],
+    ['Sofia Rossi', 'sofia.r', 'Italy', 'it', [H], 41000, 355],
+    ['Jonas Becker', 'jonas.b', 'Germany', 'de', [H], 36900, 920],
+    ['Amara Wanjiru', 'amara.w', 'Kenya', 'ke', [H, A], 33100, 1240],
+    ['Rafael Costa', 'rafa.c', 'Brazil', 'br', [H], 27200, 235],
+    ['Chen Wei', 'chen.w', 'China', 'cn', [H], 25400, 480],
+    ['Nina Park', 'nina.ugc', 'United States', 'us', [A], 22700, 900],
+    ['Arjun Mehta', 'arjun.m', 'India', 'in', [H], 18100, 155],
+    ['Lea Schmidt', 'lea.s', 'Germany', 'de', [H], 16300, 290],
+    ['Kwame Asante', 'kwame.a', 'Ghana', 'gh', [H], 13800, 120],
+    ['Marta Nowak', 'marta.n', 'Poland', 'pl', [H], 11900, 190],
+    ['Hiro Sato', 'hiro.s', 'Japan', 'jp', [H], 9400, 90],
+    ['Isabel Gómez', 'isa.g', 'Mexico', 'mx', [H], 8200, 75],
+    ['Dmytro Bondar', 'dmytro.b', 'Ukraine', 'ua', [H], 6100, 60],
+    ['Grace Lim', 'grace.l', 'Philippines', 'ph', [H], 1800, 0],
+    ['Daniel Hughes', 'dan.hughes', 'United Kingdom', 'gb', [H], 7300, 180],
+    ['Zoe Martin', 'zoe.makes', 'United States', 'us', [A], 0, 0, 'invited'],
+    ['Tariq Hassan', 'tariq.h', 'United Kingdom', 'gb', [A], 0, 0, 'invited'],
+  ].map(([n, h, c, f, camps, v, e, st = 'ok']) => ({ n, h, c, f, camps, v, e, st }));
+
+  const team = [
+    { n: 'Alexey Vu', email: 'alexey@calmstudio.de', role: 'owner', bg: 'var(--matcha)', fg: 'var(--green-text)' },
+    { n: 'Mira Klein', email: 'mira@calmstudio.de', role: 'pay', bg: 'var(--peach)', fg: '#8A3B12' },
+    { n: 'Jonas Weber', email: 'jonas@calmstudio.de', role: 'view', bg: 'var(--sky)', fg: '#1F4A8A' },
+  ];
+
+  const NEEDS = { spike: 0, details: 1, invited: 2, ok: 3 };
+  creators.sort((a, b) => NEEDS[a.st] - NEEDS[b.st] || b.v - a.v);
+
+  function status(c) {
+    if (c.st === 'spike') return `<span class="tag-warn">Views to check</span><a class="link" style="font-size:13px" href="campaign.html#payout">Check</a>`;
+    if (c.st === 'details') return `<span class="tag-warn">No payout details</span><button class="link" style="font-size:13px" data-toast="Reminder sent to ${esc(c.n.split(' ')[0])}">Remind</button>`;
+    if (c.st === 'invited') return `<span class="pill pill-quiet">Invited</span><button class="link" style="font-size:13px" data-toast="Invite sent again to ${esc(c.n.split(' ')[0])}">Send again</button>`;
+    return `<span class="muted" style="font-size:13px">${c.e ? 'Paid up' : 'First payout soon'}</span>`;
+  }
+
+  function renderCreators() {
+    const q = $('#q').value.trim().toLowerCase();
+    const list = creators.filter(c => !q || (c.n + ' ' + c.h + ' ' + c.c).toLowerCase().includes(q));
+    $('#rows').innerHTML = '<div class="th cols"><span>Creator</span><span>Campaigns</span><span class="r">Views</span><span class="r">Earned</span><span class="r">Status</span></div>' +
+      (list.length ? list.map(c => `
+      <div class="row${c.st === 'spike' || c.st === 'details' ? ' needs' : ''}">
+        <div class="row-main cols">
+          <span class="who">
+            <span class="ava">${face(c.h)}<img class="flag" src="${flag(c.f)}" alt="${c.c}"></span>
+            <span><b>${c.n}</b><small>@${c.h} in ${c.c}</small></span>
+          </span>
+          <span class="c-camp">${c.camps.join(', ')}</span>
+          <span class="c-v mono">${c.v ? short(c.v) : '<span class="muted" style="font-family:var(--sans)">0</span>'}</span>
+          <span class="c-e mono">${c.e ? money(c.e, false) : '<span class="muted" style="font-family:var(--sans)">$0</span>'}</span>
+          <span class="c-st">${status(c)}</span>
+        </div>
+      </div>`).join('') : `<div class="empty"><img src="pifi-detective.png" alt=""><p>No one called "${esc(q)}" yet.</p></div>`);
+  }
+
+  function renderTeam() {
+    const roleSel = (m, i) => m.role === 'owner'
+      ? '<span class="pill pill-ok">Owner</span>'
+      : `<select class="input" data-i="${i}" aria-label="What ${esc(m.n)} can do"><option value="view"${m.role === 'view' ? ' selected' : ''}>Sees reports</option><option value="pay"${m.role === 'pay' ? ' selected' : ''}>Pays creators</option></select>
+         <button class="icon-btn" style="width:40px;height:40px" data-rm="${i}" aria-label="Remove ${esc(m.n)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+    $('#team-rows').innerHTML = team.map((m, i) => `
+      <div class="row">
+        <div class="row-main cols" style="cursor:default">
+          <span class="who">
+            <span class="initials" style="background:${m.bg};color:${m.fg}">${m.n.split(' ').map(w => w[0]).join('')}</span>
+            <span><b>${esc(m.n)}${i === 0 ? ' <span class="muted" style="font-weight:400">(you)</span>' : ''}</b><small>${esc(m.email)}</small></span>
+          </span>
+          <span class="role">${roleSel(m, i)}</span>
+        </div>
+      </div>`).join('');
+    $('#n-team').textContent = team.length;
+  }
+
+  function facts() {
+    const needs = creators.filter(c => c.st === 'spike' || c.st === 'details').length;
+    const countries = new Set(creators.map(c => c.c)).size;
+    $('#facts').innerHTML = `<span><b class="mono">${creators.length}</b> creators</span><span><b class="mono">${countries}</b> countries</span><span><b class="mono">${needs}</b> need you</span>`;
+    $('#n-creators').textContent = creators.length;
+  }
+
+  let tab = 'creators';
+  function setTab(t) {
+    tab = t;
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
+    $('#creators').hidden = t !== 'creators';
+    $('#team').hidden = t !== 'team';
+    $('#search-wrap').hidden = t !== 'creators';
+    $('#invite-btn').textContent = t === 'creators' ? 'Invite creators' : 'Invite a teammate';
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $('#q').addEventListener('input', renderCreators);
+
+  // Invites
+  const invLink = () => 'youpifi.com/j/' + $('#inv-camp').value;
+  $('#inv-camp').addEventListener('change', () => { $('#inv-link').textContent = invLink(); });
+  $('#inv-copy').addEventListener('click', () => { navigator.clipboard?.writeText('https://' + invLink()).catch(() => {}); toast('Link copied'); });
+  $('#invite-btn').addEventListener('click', () => {
+    if (tab === 'creators') { $('#inv-link').textContent = invLink(); $('#inv-dlg').showModal(); }
+    else { $('#team-form').reset(); $('#team-dlg').showModal(); $('#t-email').focus(); }
+  });
+  $('#t-send').addEventListener('click', e => {
+    const email = $('#t-email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { e.preventDefault(); $('#t-email').focus(); $('#t-email').style.borderColor = '#C0392B'; return; }
+  });
+  $('#t-email').addEventListener('input', e => { e.target.style.borderColor = ''; });
+  $('#team-dlg').addEventListener('close', () => {
+    if ($('#team-dlg').returnValue !== 'send') return;
+    const email = $('#t-email').value.trim(), role = document.querySelector('[name=t-role]:checked').value;
+    const n = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+    team.push({ n, email, role, bg: 'var(--butter)', fg: 'var(--butter-text)' });
+    renderTeam();
+    toast('Invite sent to ' + email);
+  });
+
+  // Role changes and removal. Removing someone always asks first.
+  let rmIndex = -1;
+  $('#team-rows').addEventListener('change', e => {
+    const i = +e.target.dataset.i;
+    team[i].role = e.target.value;
+    toast(`${team[i].n.split(' ')[0]} ${e.target.value === 'pay' ? 'can now pay creators' : 'now sees reports only'}`);
+  });
+  $('#team-rows').addEventListener('click', e => {
+    const b = e.target.closest('[data-rm]');
+    if (!b) return;
+    rmIndex = +b.dataset.rm;
+    $('#rm-title').textContent = `Remove ${team[rmIndex].n}?`;
+    $('#rm-dlg').showModal();
+  });
+  $('#rm-dlg').addEventListener('close', () => {
+    if ($('#rm-dlg').returnValue !== 'rm' || rmIndex < 0) return;
+    const [m] = team.splice(rmIndex, 1);
+    renderTeam();
+    toast(m.n + ' removed');
+  });
+
+  renderCreators();
+  renderTeam();
+  facts();
+  setTab(location.hash === '#team' ? 'team' : 'creators');
+}
+</script>
+</body>
+</html>

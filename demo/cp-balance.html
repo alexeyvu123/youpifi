@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance · youpifi</title>
+<meta name="description" content="Your youpifi balance, how to top it up and where the money went.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<style>
+  /* Balance: how much, will it last, how to add more, where it went. */
+  .bal { position: relative; display: grid; gap: 20px; padding: 28px; border-radius: 24px; background: var(--matcha); }
+  @media (min-width: 760px) { .bal { grid-template-columns: 1fr auto; align-items: end; padding: 32px 36px; } }
+  .bal .after { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px; font-size: 15px; color: var(--green-text); }
+  .bal .after b { color: var(--ink); font-weight: 500; }
+  .bal .pifi-coins { top: -54px; }
+  .how { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .how { grid-template-columns: minmax(0,1fr) 320px; } }
+  .bank { margin-top: 14px; }
+  .bank .line { align-items: center; }
+  .bank .line span:first-child { color: var(--graphite); font-size: 14px; }
+  .bank .val { display: flex; align-items: center; gap: 10px; }
+  .copy { font-size: 13px; }
+  .ref { margin: 14px 0 4px; padding: 12px 14px; border-radius: 12px; background: #FFF8E1; font-size: 14px; }
+  .ref b { color: var(--butter-text); }
+  .side-note { display: flex; flex-direction: column; gap: 12px; }
+  .side-note .advice { margin-top: 0; }
+  .hist .cols { grid-template-columns: minmax(0,1fr) auto; }
+  @media (min-width: 640px) { .hist .cols { grid-template-columns: 90px minmax(0,1fr) 140px; } }
+  .hist .row-main { display: grid; cursor: default; }
+  .hist .row-main:hover { background: transparent; }
+  .h-date { display: none; font-size: 14px; color: var(--graphite); }
+  @media (min-width: 640px) { .h-date { display: block; } }
+  .h-what b { display: block; font-weight: 600; }
+  .h-what small { display: block; font-size: 13px; color: var(--graphite); }
+  .h-amt { text-align: right; font-size: 16px; }
+  .h-amt.plus { color: var(--green-text); }
+  .hist .th { display: none; }
+  @media (min-width: 640px) { .hist .th { display: grid; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" data-page="balance"></aside><script src="platform-nav.js"></script>
+
+  <main class="page">
+    <header>
+      <h1 style="font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-0.035em">Balance</h1>
+    </header>
+
+    <section class="bal" style="margin-top:40px">
+      <img class="pifi-coins" src="pifi-rest.png" alt="">
+      <div>
+        <p class="payout-label">Available</p>
+        <p class="payout-sum mono">$12,400.00</p>
+        <p class="after"><span>Today's payout <b class="mono">−$7,069.13</b></span><span>Left after it <b class="mono">$5,330.87</b></span></p>
+      </div>
+      <div class="payout-side">
+        <span class="sticky" style="cursor:default">
+          <img src="pifi-detective.png" alt="">
+          <span><span class="hand">Short for next week</span><small>Monday needs about $10,100</small></span>
+        </span>
+        <a class="btn btn-ink" href="#topup">Top up</a>
+      </div>
+    </section>
+
+    <div class="how" id="topup">
+      <section aria-labelledby="top-title">
+        <div class="list-head">
+          <div>
+            <h2 class="section-title" id="top-title">Top up by bank transfer</h2>
+            <p class="section-sub">Send any amount. It shows up here when it lands.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Currency">
+            <button aria-pressed="true" data-cur="eur">EUR</button>
+            <button aria-pressed="false" data-cur="usd">USD</button>
+          </div>
+        </div>
+        <div class="card bank" style="padding:8px 22px 18px">
+          <div class="lines" id="bank" style="margin-top:0;border-top:0"></div>
+          <p class="ref">Always add the reference <b class="mono">YP-CALM-4821</b>, it's how we know the money is yours.</p>
+        </div>
+      </section>
+
+      <aside class="side-note" aria-label="Good to know">
+        <div class="advice">
+          <img src="pifi-support.png" alt="">
+          <p style="font-size:14px"><b style="display:block;font-weight:600">How much to send?</b>Last 4 weeks you paid <span class="mono">$7,240</span> a week on average. Two weeks ahead keeps paydays calm.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Suggested amount" style="flex-wrap:wrap;width:max-content">
+          <button aria-pressed="false" data-toast="Copied: $5,000">$5,000</button>
+          <button aria-pressed="true" data-toast="Copied: $15,000">$15,000</button>
+          <button aria-pressed="false" data-toast="Copied: $30,000">$30,000</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="hist" aria-labelledby="hist-title" style="display:flex;flex-direction:column;gap:14px">
+      <div class="list-head">
+        <div>
+          <h2 class="section-title" id="hist-title">Where the money went</h2>
+          <p class="section-sub">Payouts include the 5% youpifi fee.</p>
+        </div>
+        <button class="btn btn-line" data-toast="Statement for November downloaded">Download statement</button>
+      </div>
+      <div class="rows" id="hist"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div style="position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#191919;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)"><span style="width:8px;height:8px;border-radius:50%;background:#1FAA59"></span>Demo preview, nothing is saved</div>
+
+<script>
+{
+  const { money, toast, esc } = yp;
+  const $ = s => document.querySelector(s);
+  // Demo bank details, not a real account: the IBAN is the standard documentation example, the rest is made up.
+  const BANK = {
+    eur: [['Account name', 'youpifi Client Funds'], ['IBAN', 'DE89 3704 0044 0532 0130 00'], ['BIC', 'YPFIDEB1XXX'], ['Arrives', 'Within a day, minutes with SEPA Instant']],
+    usd: [['Account name', 'youpifi Client Funds'], ['Account number', '0000 1234 5678'], ['Routing (ACH)', '123 456 780'], ['Arrives', '1 to 2 business days']],
+  };
+  function bank(cur) {
+    document.querySelectorAll('[data-cur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cur === cur));
+    $('#bank').innerHTML = BANK[cur].map(([k, v], i) => `
+      <div class="line"><span>${k}</span><span class="val"><span class="${i && i < 3 ? 'mono' : ''}" style="font-weight:${i < 3 ? 600 : 400}">${v}</span>${i < 3 ? `<button class="link copy" data-copy="${esc(v)}">Copy</button>` : ''}</span></div>`).join('');
+  }
+  document.querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click', () => bank(b.dataset.cur)));
+  $('#bank').addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.copy).catch(() => {});
+    toast('Copied ' + b.dataset.copy);
+  });
+  document.querySelectorAll('[aria-label="Suggested amount"] button').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    navigator.clipboard?.writeText(b.textContent.replace(/[$,]/g, '')).catch(() => {});
+  }));
+
+  const hist = [
+    ['Dec 1', 'App review drive payout', '8 creators', -2362.5],
+    ['Nov 30', 'Holiday launch payout', '22 creators', -6615],
+    ['Nov 28', 'Top up', 'Bank transfer, €14,120 converted', 15000],
+    ['Nov 24', 'App review drive payout', '7 creators', -1890],
+    ['Nov 23', 'Holiday launch payout', '19 creators', -5040],
+    ['Nov 16', 'Holiday launch payout', '14 creators', -3727.5],
+    ['Nov 14', 'Top up', 'Bank transfer', 10000],
+    ['Nov 9', 'Holiday launch payout', '9 creators', -1386],
+  ];
+  $('#hist').innerHTML = '<div class="th cols"><span>Date</span><span>What</span><span class="r">Amount</span></div>' + hist.map(([d, w, s, a]) => `
+    <div class="row"><div class="row-main cols">
+      <span class="h-date">${d}</span>
+      <span class="h-what"><b>${w}</b><small>${s}<span class="h-mob"> on ${d}</span></small></span>
+      <span class="h-amt mono${a > 0 ? ' plus' : ''}">${a > 0 ? '+' : ''}${money(a)}</span>
+    </div></div>`).join('');
+  const mq = matchMedia('(min-width: 640px)');
+  const mob = () => document.querySelectorAll('.h-mob').forEach(x => { x.hidden = mq.matches; });
+  mq.addEventListener('change', mob); mob();
+
+  bank('eur');
+}
+</script>
+</body>
+</html>

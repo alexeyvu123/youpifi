@@ -95,7 +95,7 @@
     </div>
     <nav class="nav" aria-label="Main">
       <a href="overview.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>Overview</a>
-      <a href="campaign.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg>Campaigns</a>
+      <a href="campaigns.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg>Campaigns</a>
       <div class="subnav">
         <a href="campaign.html"><span class="dot-live" aria-hidden="true"></span>Holiday launch</a>
         <a href="campaign-new.html" aria-current="page">+ New campaign</a>
@@ -410,7 +410,14 @@
     clearTimeout(t._h);
     t._h = setTimeout(() => t.classList.remove('show'), 2600);
   }
-  $('#draft').addEventListener('click', () => toast('Draft saved. Pick it up from Campaigns.'));
+  // Hand the campaign to the Campaigns list for this visit, so it shows up there.
+  function remember(status) {
+    const d = S.d;
+    const pays = d.model === 'retainer' ? `${cash(d.retainer)} a month` : [d.fee && cash(d.fee) + ' per video', d.rate && cash(d.rate) + ' per 1k views'].filter(Boolean).join(' + ');
+    const cap = d.cap && !d.cap.none ? `, up to ${cash(d.cap.amount)} a ${d.cap.per}`.replace(' a video', ' per video') : '';
+    try { sessionStorage.setItem('yp-new-campaign', JSON.stringify({ name: nameEl.value.trim() || 'Untitled campaign', status, deal: (pays || 'Deal not set yet') + cap })); } catch (e) {}
+  }
+  $('#draft').addEventListener('click', () => { remember('draft'); toast('Draft saved. Pick it up from Campaigns.'); });
 
   // Launch is a promise to pay, so it gets a confirmation with the worst case spelled out.
   const dlg = $('#launch-dlg');
@@ -432,6 +439,7 @@
   dlg.addEventListener('close', () => { if (dlg.returnValue === 'go') launched(); });
 
   function launched() {
+    remember('live');
     const name = nameEl.value.trim();
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'campaign';
     const link = 'youpifi.com/j/' + slug;
@@ -442,7 +450,7 @@
           <h1 style="margin-top:14px">${name.replace(/</g, '&lt;')} is live</h1>
           <p class="muted" style="margin-top:8px;max-width:460px">Send this link to creators. They join in a minute, connect their accounts, and every video they post starts counting.</p>
           <div class="copy-row"><span class="mono">${link}</span><button class="btn btn-sm btn-ink" id="copy">Copy</button></div>
-          <div class="row-btns"><a class="btn btn-line" href="campaign.html">Open campaign</a><a class="btn btn-line" href="campaign-new.html">Set up another</a></div>
+          <div class="row-btns"><a class="btn btn-line" href="campaigns.html">All campaigns</a><a class="btn btn-line" href="campaign-new.html">Set up another</a></div>
         </div>
         <img src="pifi-walk.png" alt="Pifi walking off with the news">
       </section>`;
@@ -453,7 +461,7 @@
     // The new campaign joins the sub-nav right away.
     const cur = $('.subnav [aria-current]');
     cur.removeAttribute('aria-current');
-    cur.insertAdjacentHTML('beforebegin', `<a href="campaign.html" aria-current="page"><span class="dot-live" aria-hidden="true"></span>${name.replace(/</g, '&lt;')}</a>`);
+    cur.insertAdjacentHTML('beforebegin', `<a href="campaigns.html" aria-current="page"><span class="dot-live" aria-hidden="true"></span>${name.replace(/</g, '&lt;')}</a>`);
     window.scrollTo(0, 0);
   }
 

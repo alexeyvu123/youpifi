@@ -216,44 +216,65 @@ a{color:inherit}
 
 
 /* ---------- tour (scroll-driven walkthrough) ---------- */
-.tour{position:relative;height:420vh;margin-top:40px}
-.tour-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:330px minmax(0,1fr);gap:48px;align-items:center}
+.tour{position:relative;height:250vh;margin-top:30px;--a:#111}
+.tour[data-step="0"]{--a:#1a35b4}.tour[data-step="1"]{--a:#c8005a}.tour[data-step="2"]{--a:#1faa59}.tour[data-step="3"]{--a:#ff5a00}
+.tour-pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:center}
 .tour .stage{margin:0;width:auto}
-.tour .platform .f-perch{right:40px}
-.caps{position:relative;min-height:380px;color:var(--ink)}
-.caps .prog{display:flex;gap:6px;margin-bottom:18px}
-.caps .prog i{height:5px;flex:1;border-radius:9px;background:rgba(10,40,90,.22);transition:background .3s}
-.cap{position:absolute;inset:34px 0 auto;background:#fff;border-radius:22px;padding:24px 24px 22px;box-shadow:0 24px 60px rgba(10,40,90,.25);opacity:0;translate:0 24px;transition:opacity .45s,translate .45s;pointer-events:none}
-.cap .num{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px}
-.cap h3{font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:14px 0 10px}
-.cap p{color:var(--muted);font-size:16px;line-height:1.45}
-.cap ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.cap li{display:flex;gap:9px;font-weight:700;font-size:14px;line-height:1.3}
-.cap li::before{content:"✓";color:var(--green);font-weight:800}
+.caps{position:relative;height:440px}
+.caps .tprog{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-weight:800;font-size:13px;color:#fff;letter-spacing:-.01em}
+.caps .tprog i{height:4px;width:26px;border-radius:9px;background:rgba(255,255,255,.4);transition:width .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.caps .tprog i.on{width:56px;background:#fff}
+.caps .tprog span{margin-left:6px;font-variant-numeric:tabular-nums}
+.cap{position:absolute;top:44px;left:0;right:0;padding:10px;--r:-2deg;transform-origin:30% 90%;filter:drop-shadow(0 22px 34px rgba(10,30,80,.3));transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .45s;opacity:0;transform:translateY(90px) rotate(8deg);pointer-events:none}
+.cap::before{content:"";position:absolute;inset:0;background:#fffdf6;-webkit-mask:radial-gradient(circle,#0000 4.6px,#000 5.2px) -7px -7px/14px 14px round;mask:radial-gradient(circle,#0000 4.6px,#000 5.2px) -7px -7px/14px 14px round}
+.cap[data-i="1"],.cap[data-i="3"]{--r:2deg}
+.cap.now{opacity:1;transform:rotate(var(--r));pointer-events:auto}
+.cap.past{opacity:1;transform:translate(-26px,-30px) rotate(-8deg) scale(.9)}
+.cap.past.old{opacity:0;transform:translate(-40px,-60px) rotate(-12deg) scale(.85)}
+.cap .in{position:relative;background:var(--c);color:var(--t);padding:24px 24px 18px;min-height:360px;display:flex;flex-direction:column;overflow:hidden}
+.cap .big{position:absolute;right:-6px;top:-30px;font-size:180px;font-weight:800;letter-spacing:-.08em;line-height:1;opacity:.14}
+.cap .num{font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.cap h3{font-size:40px;font-weight:800;letter-spacing:-.055em;line-height:.92;margin:12px 0 12px;position:relative}
+.cap p{font-size:16px;line-height:1.42;font-weight:500;opacity:.85;position:relative}
+.cap ul{list-style:none;margin:18px 0 16px;display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.cap li{border:1.5px solid currentColor;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;line-height:1.1}
+.cap .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;line-height:1}
+.cap .foot .dot::after{background:var(--c)}
+.cap[data-i="0"]{--c:#fff59a;--t:#1a35b4}
+.cap[data-i="1"]{--c:#ffb5d6;--t:#82091c}
+.cap[data-i="2"]{--c:#20382a;--t:#9ee35a}
+.cap[data-i="3"]{--c:#ff5a00;--t:#fff}
 .src{display:block;margin-top:2px;font-size:11px!important;color:#137a3e!important}
-.app [data-k]{transition:opacity .4s,box-shadow .4s,background .4s}
-.app .side{transition:opacity .4s}
-.tour[data-step] .app .side,.tour[data-step] .app [data-k]{opacity:.22}
-.tour[data-step] .app [data-k].on{opacity:1}
-.tour[data-step] .app .tbl.on{opacity:1}
-.tour[data-step] .app .tbl.on [data-k]:not(.on){opacity:.22}
-.tour[data-step] .app .tbl.on .who{opacity:1}
-.app .paybar.on{box-shadow:inset 0 0 0 3px var(--green)}
-.app .deal.on,.app .stats>.on,.app .why.on .box{box-shadow:0 0 0 3px var(--green),0 10px 30px rgba(31,170,89,.25)}
-.app .stats.on>div:not(.on){opacity:.22}
-.app td.on,.app th.on{background:#f1faf4}
-.app .paybar.on{position:relative;z-index:1}
-.tour[data-step="0"] .prog i:nth-child(-n+1),.tour[data-step="1"] .prog i:nth-child(-n+2),.tour[data-step="2"] .prog i:nth-child(-n+3),.tour[data-step="3"] .prog i{background:#fff}
-.tour[data-step="0"] .cap[data-i="0"],.tour[data-step="1"] .cap[data-i="1"],.tour[data-step="2"] .cap[data-i="2"],.tour[data-step="3"] .cap[data-i="3"]{opacity:1;translate:0 0;pointer-events:auto}
-@media(max-width:1100px){.tour-pin{grid-template-columns:280px minmax(0,1fr);gap:28px}.cap h3{font-size:28px}}
+.app [data-k],.app .side{transition:opacity .45s,box-shadow .45s,background .45s,filter .45s}
+.tour[data-step] .app .side,.tour[data-step] .app [data-k]{opacity:.2;filter:grayscale(1)}
+.tour[data-step] .app [data-k].on,.tour[data-step] .app .tbl.on{opacity:1;filter:none}
+.tour[data-step] .app .tbl.on [data-k]:not(.on){opacity:.2;filter:grayscale(1)}
+.app .deal.on,.app .stats>.on,.app .why.on .box{box-shadow:0 0 0 3px var(--a),0 14px 34px color-mix(in srgb,var(--a) 30%,transparent)}
+.app .stats.on>div:not(.on){opacity:.2}
+.app td.on,.app th.on{background:color-mix(in srgb,var(--a) 7%,#fff)}
+.app .paybar.on{box-shadow:inset 0 0 0 3px var(--a);position:relative;z-index:1}
+.app .paybar button{transition:background .4s,transform .3s}
+.tour[data-step="3"] .paybar button{animation:pulse 1.6s ease-in-out infinite}
+.app .paybar button.paid{background:var(--green);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,0,.5)}50%{box-shadow:0 0 0 10px rgba(255,90,0,0)}}
+.callout{position:absolute;z-index:8;pointer-events:none;display:flex;align-items:flex-end;gap:2px;color:var(--a);font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:.9;white-space:nowrap;opacity:0;transform:translateY(8px) rotate(-3deg);transition:opacity .35s,transform .45s,left .5s cubic-bezier(.2,.9,.25,1),top .5s cubic-bezier(.2,.9,.25,1)}
+.callout.show{opacity:1;transform:rotate(-3deg)}
+.callout span{background:#fff;padding:2px 8px 4px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.callout svg{width:46px;height:40px;flex:none;margin-bottom:-26px}
+.callout.flip{flex-direction:row-reverse}.callout.flip svg{transform:scaleX(-1)}
+@media(max-width:1100px){.tour-pin{grid-template-columns:290px minmax(0,1fr);gap:32px}.cap h3{font-size:32px}}
 @media(max-width:900px){
   .tour{height:auto;margin-top:70px}
   .tour-pin{position:static;height:auto;display:flex;flex-direction:column-reverse;gap:0}
-  .caps{position:sticky;bottom:12px;min-height:0;z-index:7;margin-top:16px;width:100%}
-  .caps .prog{display:none}
-  .cap{position:absolute;inset:auto 0 0;padding:16px 18px}
-  .cap h3{font-size:22px;margin:8px 0 6px}.cap p{font-size:14px}.cap ul{display:none}
-  .caps::before{content:"";display:block;height:var(--caph,150px)}
+  .caps{position:sticky;bottom:10px;height:auto;z-index:7;margin-top:16px;width:100%}
+  .caps .tprog{display:none}
+  .caps::before{content:"";display:block;height:var(--caph,170px)}
+  .cap{top:auto;bottom:0}
+  .cap.past{opacity:0}
+  .cap .in{min-height:0;padding:16px 18px 14px}
+  .cap .big{font-size:110px;top:-18px}
+  .cap h3{font-size:26px;margin:6px 0 6px}.cap p{font-size:14px}.cap ul,.cap .foot{display:none}
+  .callout{display:none}
 }
 
 /* ---------- programs (compact) ---------- */
@@ -420,14 +441,15 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
     <div class="tour" id="tour" data-step="0">
       <div class="tour-pin">
         <div class="caps">
-          <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <article class="cap" data-i="0"><span class="num">Step 1</span><h3>Describe the deal</h3><p>Write it in one sentence, the way you’d say it to a teammate. We turn it into rules, and if something is unclear, we ask before it goes live.</p><ul><li>$25 per 1,000 views</li><li>Cross-posts count once</li><li>Cap $800 per creator</li><li>Pays every Friday</li></ul></article>
-          <article class="cap" data-i="1"><span class="num">Step 2</span><h3>We count the views</h3><p>Connect TikTok, Instagram, YouTube or your own API, or just upload a file. Views sync on their own, so nobody exports a CSV again.</p><ul><li>1.24M views this run</li><li>Synced 2 hours ago</li><li>Same video on two platforms is matched</li></ul></article>
-          <article class="cap" data-i="2"><span class="num">Step 3</span><h3>We check every dollar</h3><p>Each payout shows the math behind it. Caps, minimums and duplicates are handled before you see the total.</p><ul><li>Why $780.00? 31,200 ÷ 1,000 × $25</li><li>Olena hit the $800 cap</li><li>Diego is under the minimum, so no payout</li></ul></article>
-          <article class="cap" data-i="3"><span class="num">Step 4</span><h3>You press pay</h3><p>One button pays everyone in their own currency, with tax forms collected. You get one invoice and one fee.</p><ul><li>24 creators in 9 countries</li><li>Fee $324.00 (5%)</li><li>One invoice for your books</li></ul></article>
+          <div class="tprog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><span>01 / 04</span></div>
+          <article class="cap" data-i="0"><div class="in"><span class="big">01</span><span class="num">Step 1 of 4</span><h3>Describe the deal</h3><p>Write it in one sentence, the way you’d text a teammate. We turn it into rules, and if something is unclear, we ask before it goes live.</p><ul><li>$25 / 1k views</li><li>Cross-posts once</li><li>Cap $800</li><li>Fridays</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
+          <article class="cap" data-i="1"><div class="in"><span class="big">02</span><span class="num">Step 2 of 4</span><h3>We count the views</h3><p>Connect TikTok, Instagram, YouTube or your own API, or just drop a file. Views sync on their own. Nobody exports a CSV again.</p><ul><li>1.24M views</li><li>Synced 2h ago</li><li>Duplicates matched</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
+          <article class="cap" data-i="2"><div class="in"><span class="big">03</span><span class="num">Step 3 of 4</span><h3>We check every dollar</h3><p>Every payout shows its math. Caps, minimums and cross-posts are sorted before you ever see the total.</p><ul><li>31,200 ÷ 1,000 × $25</li><li>Cap hit: Olena</li><li>Under min: Diego</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
+          <article class="cap" data-i="3"><div class="in"><span class="big">04</span><span class="num">Step 4 of 4</span><h3>You press pay</h3><p>One button pays everyone in their own currency, tax forms included. You get one invoice and one fee.</p><ul><li>24 creators</li><li>9 countries</li><li>Fee $324 · 5%</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
         </div>
         <div class="stage">
           <img class="float f-perch" src="img/pigeon.png" alt="">
+          <div class="callout" aria-hidden="true"><svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M42 4C30 6 14 14 8 34"/><path d="M3 26l5 9 8-6"/></svg><span></span></div>
         <div class="app" role="img" aria-label="youpifi platform: a creator program payout run">
           <div class="chrome"><i></i><i></i><i></i><span>app.youpifi.com/programs/spring-launch</span></div>
           <div class="app-body">
@@ -542,16 +564,29 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
 <script>
 (()=>{const tour=document.getElementById('tour');if(!tour)return;
 const app=tour.querySelector('.app'),stage=tour.querySelector('.stage'),caps=tour.querySelector('.caps');
+const cards=[...tour.querySelectorAll('.cap')],bars=[...tour.querySelectorAll('.tprog i')],count=tour.querySelector('.tprog span');
+const call=tour.querySelector('.callout'),callTxt=call.querySelector('span'),btn=app.querySelector('.paybar button'),btnTxt=btn.textContent;
 const MAP=[['title','deal'],['stats','views','tbl','cv'],['tbl','why','cs','cm'],['stats','topay','tbl','cm','pay']];
-const mq=matchMedia('(max-width:900px)');let cur=-1;
+const NOTE=[['deal','just type it like a DM','above'],['views','synced on its own','right'],['why','the math for every dollar','above'],['pay','one click, 24 people paid','aboveR']];
+const mq=matchMedia('(max-width:900px)');let cur=-1,t;
+function off(el){let x=0,y=0;while(el&&el!==stage){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}}
+function place(i){const [k,txt,where]=NOTE[i];const el=app.querySelector('[data-k="'+k+'"]');const target=k==='pay'?btn:el;
+  callTxt.textContent=txt;call.classList.remove('show','flip');const o=off(target),w=target.offsetWidth,h=target.offsetHeight,cw=call.offsetWidth;
+  let x,y;if(where==='right'){x=o.x+w+6;y=o.y-34}else if(where==='aboveR'){x=o.x-cw+30;y=o.y-58;call.classList.add('flip')}else{x=o.x+w-cw-30;y=o.y-50}
+  call.style.left=x+'px';call.style.top=y+'px';requestAnimationFrame(()=>call.classList.add('show'))}
 function set(i){if(i===cur)return;cur=i;tour.dataset.step=i;
   app.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('on',MAP[i].includes(el.dataset.k)));
-  if(mq.matches){const c=tour.querySelector('.cap[data-i="'+i+'"]');caps.style.setProperty('--caph',c.offsetHeight+'px')}}
-function fit(){stage.style.zoom='';if(mq.matches)return;const h=stage.offsetHeight;const avail=innerHeight-60;stage.style.zoom=h>avail?(avail/h).toFixed(3):''}
+  cards.forEach((c,j)=>{c.classList.toggle('now',j===i);c.classList.toggle('past',j<i);c.classList.toggle('old',j<i-1)});
+  bars.forEach((b,j)=>b.classList.toggle('on',j<=i));count.textContent='0'+(i+1)+' / 04';
+  clearTimeout(t);btn.classList.remove('paid');btn.textContent=btnTxt;
+  if(i===3)t=setTimeout(()=>{btn.classList.add('paid');btn.textContent='✓ Paid · 24 creators'},1400);
+  if(mq.matches)caps.style.setProperty('--caph',cards[i].offsetHeight+'px');else place(i)}
+function fit(){stage.style.zoom='';if(mq.matches)return;const h=stage.offsetHeight,avail=innerHeight-70;stage.style.zoom=h>avail?(avail/h).toFixed(3):''}
 function onScroll(){if(mq.matches){const line=innerHeight*.5;let best=0;
     ['deal','stats','why','pay'].forEach((k,i)=>{if(app.querySelector('[data-k="'+k+'"]').getBoundingClientRect().top<line)best=i});set(best);return}
   const r=tour.getBoundingClientRect();const p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));set(Math.floor(p*4))}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{fit();cur=-1;onScroll()});
+document.fonts&&document.fonts.ready.then(()=>{cur=-1;onScroll()});
 fit();onScroll();})();
 </script>
 </body>

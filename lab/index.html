@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>youpifi for creators — pay a thousand creators like one</title>
+<meta name="description" content="Write the deal in one sentence. youpifi counts every view, explains every dollar and pays every creator in one click, as the merchant of record.">
+<link rel="icon" href="img/pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161513; --paper:#fff; --muted:#5c5a55;
+  --yellow:#fff200; --sky:#3d8fe0; --green:#1faa59;
+  --ugc:#ffb5d6; --ugc-ink:#c8005a;
+  --clip:#1a35b4; --clip-ink:#fff59a;
+  --infl:#82091c; --infl-ink:#f6a6ec;
+  --amb:#20382a; --amb-ink:#9ee35a;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1440px,100%);margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.display{font-weight:800;letter-spacing:-.055em;line-height:.88}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,3vw,40px)}
+.mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.06em;color:#fff;text-decoration:none}
+.mark img{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px}
+.top nav{display:flex;gap:6px;align-items:center}
+.top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
+.top nav a:hover{background:rgba(255,255,255,.18)}
+.top nav a.pill{background:#fff;color:var(--ink)}
+.top nav a.pill:hover{background:var(--yellow)}
+@media(max-width:760px){.top nav a:not(.pill){display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(760px,100svh);background:url(img/hero.jpg) center 62%/cover;overflow:hidden;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,60,120,.18),transparent 40%)}
+.hero-copy{position:relative;z-index:5;padding-top:clamp(110px,14vh,150px)}
+.hero h1{font-size:clamp(64px,10.2vw,164px)}
+.hero .lead{margin-top:28px;max-width:470px;font-size:clamp(18px,1.5vw,21px);line-height:1.35;font-weight:600;text-shadow:0 1px 12px rgba(10,40,90,.25)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
+
+.float{position:absolute;z-index:4;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22));animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+.hero .f-pigeon{width:clamp(150px,15vw,230px);right:8%;top:13%;animation-delay:-1s}
+.hero .f-phone{width:clamp(110px,10vw,160px);right:27%;top:16%;rotate:-9deg;animation-delay:-3s}
+.hero .f-receipt{width:clamp(120px,11vw,180px);right:3%;top:44%;rotate:12deg;animation-delay:-5s}
+.hero .f-coin{width:clamp(64px,6vw,96px);right:41%;top:24%;rotate:-12deg;animation-delay:-2s}
+.hero .f-star{width:clamp(70px,7vw,110px);right:2%;top:27%;rotate:14deg;animation-delay:-4s}
+.hero .stamp-badge{position:absolute;left:clamp(16px,3vw,40px);bottom:28px;z-index:5}
+@media(max-width:900px){
+  .hero{background-position:58% 100%;min-height:860px}
+  .hero::after{background:linear-gradient(180deg,rgba(20,60,120,.35),rgba(20,60,120,.1) 55%,transparent 70%)}
+  .hero .f-phone,.hero .f-star,.hero .f-coin,.hero .f-receipt{display:none}
+  .hero .f-pigeon{top:auto;bottom:4%;right:2%;width:110px}
+}
+
+/* ---------- stamps ---------- */
+.stamp{--e:#e8ff3c;--c:#111;--t:#fff;--hole:var(--yellow);display:inline-block;padding:7px;background:radial-gradient(circle at 6px 6px,var(--hole) 3.4px,var(--e) 4px) -1px -1px/12px 12px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12));transition:rotate .25s,scale .25s}
+.stamp:hover{scale:1.06}
+.stamp>span{display:flex;flex-direction:column;gap:8px;background:var(--c);color:var(--t);border:3px solid var(--e);padding:12px 16px 10px;min-width:150px}
+.stamp b{font-weight:800;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.05em;line-height:.9}
+.stamp small{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:9px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.stamp small i{font-style:normal;text-align:right}
+.dot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:currentColor}
+.dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+.wall{background:var(--yellow);position:relative;overflow:hidden}
+.wall-grid{display:grid;grid-template-columns:1.1fr 1fr;min-height:880px}
+.wall-photo{background:url(img/p-ugc.jpg) center/cover;position:relative}
+.wall-right{position:relative;padding:60px clamp(20px,3vw,48px) 70px;display:flex;flex-direction:column;justify-content:flex-end}
+.stamps{position:absolute;inset:40px 20px 330px}
+.stamps .stamp{position:absolute}
+.wall h2{font-size:clamp(34px,3.6vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1.02;position:relative;z-index:2}
+.wall h2+p{font-size:clamp(28px,2.8vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.04;margin-top:26px;position:relative;z-index:2}
+.fine{font-size:12px;font-weight:700;margin-top:28px}
+.fine a{text-underline-offset:3px}
+@media(max-width:1000px){
+  .wall-grid{grid-template-columns:1fr}
+  .wall-photo{min-height:420px}
+  .stamps{position:relative;inset:auto;display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+  .stamps .stamp{position:relative;left:auto!important;top:auto!important}
+}
+
+/* ---------- how it works ---------- */
+.sky{position:relative;background:url(img/meadow.jpg) center bottom/cover;color:#fff;overflow:hidden;padding:120px 0 140px}
+.how{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+.how h2{font-size:clamp(56px,7vw,112px);position:relative;z-index:3}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative;z-index:3}
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:28px 26px;box-shadow:0 20px 50px rgba(10,40,90,.16)}
+.card:nth-child(2){margin-top:90px}
+.card:nth-child(3){grid-column:1}
+.card h3{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:.95}
+.card p{margin-top:12px;font-size:15px;line-height:1.38;color:var(--muted)}
+.card .n{font-size:13px;font-weight:800;color:var(--green);margin-bottom:10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.chip svg{width:12px;height:12px}
+.quote-box{margin-top:18px;background:#f5f4f0;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.rows{margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;background:#f5f4f0;font-weight:700}
+.rows span{color:var(--muted);font-weight:600}
+.pay-btn{margin-top:16px;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:999px;padding:12px 18px;font-weight:800}
+.sky .f-strip{width:clamp(100px,9vw,140px);left:4%;bottom:6%;rotate:-14deg}
+.sky .f-handset{width:clamp(110px,10vw,160px);left:34%;bottom:4%;rotate:18deg;animation-delay:-3s}
+.sky .f-star2{width:90px;left:38%;top:9%;rotate:-10deg;animation-delay:-5s}
+@media(max-width:1000px){
+  .how{grid-template-columns:1fr}
+  .card:nth-child(2){margin-top:0}
+  .sky .f-handset,.sky .f-star2,.sky .f-strip{display:none}
+}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+
+/* ---------- program index ---------- */
+.index{padding:110px 0 70px}
+.index-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.index-head h2{font-size:clamp(48px,6vw,92px)}
+.index-head p{max-width:420px;font-size:18px;line-height:1.4;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.tile .bar{border-radius:10px;padding:7px 10px}
+.tile .ph{aspect-ratio:4/5;border-radius:14px;overflow:hidden}
+.tile .ph img{width:100%;height:100%;object-fit:cover;transition:scale .5s}
+.tile:hover .ph img{scale:1.05}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* name bar like a label */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);color:var(--fg)}
+.bar .name{display:flex;align-items:center;gap:.12em;font-weight:800;letter-spacing:-.05em;line-height:1}
+.bar .name .dot{width:.86em;height:.86em}
+.bar .name .dot::after{width:.38em;height:.38em;background:var(--bg)}
+.tag{font-weight:800;font-size:10px;line-height:.95;letter-spacing:-.02em;text-align:right}
+.tile .bar .name{font-size:18px}
+.tile .bar .tag{font-size:7px}
+
+.t-ugc{--bg:var(--ugc);--fg:var(--ugc-ink)}
+.t-clip{--bg:var(--clip);--fg:var(--clip-ink)}
+.t-infl{--bg:var(--infl);--fg:var(--infl-ink)}
+.t-amb{--bg:var(--amb);--fg:var(--amb-ink)}
+
+/* ---------- spreads ---------- */
+.spread{padding:20px 0}
+.spread .wrap>*{min-width:0}
+.spread .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:stretch}
+.left{display:flex;flex-direction:column;gap:14px}
+.left .ph{border-radius:var(--r);overflow:hidden;flex:1;min-height:560px}
+.left .ph img{width:100%;height:100%;object-fit:cover}
+.big{border-radius:var(--r);padding:20px 24px}
+.big .name{font-size:clamp(44px,5.4vw,82px)}
+.big .tag{font-size:clamp(14px,1.4vw,20px)}
+.left.side{flex-direction:row}
+.left.side .big{writing-mode:vertical-rl;rotate:180deg;padding:24px 18px;flex-direction:row-reverse}
+.left.side .big .name .dot{rotate:90deg}
+.right{display:grid;grid-template-rows:auto 1fr auto;padding:10px 0 20px}
+.searching{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.searching h4{font-size:13px;font-weight:800;margin-bottom:4px}
+.searching .chip{background:var(--bg);color:var(--fg);font-size:15px;padding:9px 15px}
+.t-ugc .searching .chip{color:#3a0d22}
+.collage{width:min(460px,82%);margin:-30px auto 20px 6%;rotate:-4deg;align-self:center}
+.right .cat{font-size:13px;font-weight:800;margin-bottom:12px}
+.right .story{font-size:clamp(22px,2.05vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1.2}
+.right .src{font-size:11px;color:var(--muted);margin-top:18px;max-width:620px}
+@media(max-width:1000px){
+  .spread .wrap{grid-template-columns:1fr}
+  .left .ph{min-height:0;aspect-ratio:4/5}
+  .left.side{flex-direction:column-reverse}
+  .left.side .big{writing-mode:horizontal-tb;rotate:0deg;flex-direction:row}
+  .left.side .big .name .dot{rotate:0deg}
+  .big .name{font-size:clamp(34px,10vw,64px)}
+  .collage{margin:10px auto}
+  .searching{justify-self:start;align-items:flex-start}
+}
+
+/* ---------- rails ---------- */
+.rails{padding:120px 0 100px}
+.rails h2{font-size:clamp(48px,6vw,92px);max-width:900px}
+.rails .sub{margin-top:18px;font-size:20px;color:var(--muted);max-width:560px;line-height:1.4}
+.rail-cloud{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.rail-cloud .chip{font-size:clamp(16px,1.5vw,22px);padding:12px 20px;background:var(--c,#f1f0ec);color:var(--ink)}
+.rail-cloud .chip em{font-style:normal;opacity:.6;font-weight:600}
+
+/* ---------- postcard ---------- */
+.finale{position:relative;background:url(img/meadow.jpg) center/cover;padding:120px 0 160px;overflow:hidden}
+.postcard{position:relative;z-index:3;margin:0 auto;width:min(860px,94%);aspect-ratio:1.55;background:#fdfbe8;rotate:-6deg;box-shadow:0 30px 70px rgba(0,0,0,.28);padding:clamp(22px,4vw,52px);display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.postcard .hand{font-family:Caveat,cursive;font-size:clamp(32px,4vw,56px);line-height:1;color:#2a2722;font-weight:500}
+.postcard .hand b{font-weight:700;background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+.postcard .msg{display:flex;flex-direction:column;justify-content:space-between;gap:22px;border-right:2px solid rgba(200,20,40,.25);padding-right:26px}
+.postcard .price{font-size:14px;line-height:1.45;color:var(--muted);font-weight:600}
+.postcard .price strong{display:block;font-size:clamp(52px,7vw,96px);letter-spacing:-.06em;color:var(--ink);font-weight:800;line-height:.9;margin-bottom:6px}
+.postcard .addr{display:flex;flex-direction:column;justify-content:space-between}
+.postcard .lines{display:flex;flex-direction:column;gap:clamp(22px,3.4vw,40px);margin-top:auto}
+.postcard .lines span{height:2px;background:#d61f37;opacity:.7}
+.postcard .lines a{font-weight:800;color:#d61f37;font-size:15px;letter-spacing:-.02em}
+.post-stamp{position:absolute;right:clamp(18px,3.5vw,44px);top:clamp(18px,3.5vw,44px);rotate:8deg;--hole:#fdfbe8}
+.post-stamp>span{min-width:0;align-items:center;padding:8px}
+.post-stamp img{width:clamp(60px,8vw,96px)}
+.clip{position:absolute;left:22%;top:-26px;width:24px;height:70px;border:4px solid #b9bcc2;border-radius:14px;rotate:6deg;z-index:4}
+.finale .f-coin2{width:110px;left:6%;top:10%;animation-delay:-2s}
+.finale .f-receipt2{width:150px;right:5%;top:8%;rotate:16deg;animation-delay:-4s}
+.finale .f-pigeon2{width:190px;right:9%;bottom:4%;rotate:-4deg;animation-delay:-1s}
+.finale .f-strip2{width:110px;left:8%;bottom:6%;rotate:-20deg;animation-delay:-5s}
+.finale .cta{position:relative;z-index:5;display:flex;justify-content:center;gap:10px;margin-top:70px;flex-wrap:wrap}
+@media(max-width:760px){
+  .postcard{grid-template-columns:1fr;aspect-ratio:auto;rotate:-3deg}
+  .postcard .msg{border-right:0;padding-right:0}
+  .finale .f-receipt2,.finale .f-strip2,.finale .f-coin2{display:none}
+  .postcard .hand{padding-right:84px}
+  .post-stamp img{width:52px}
+  .finale .f-pigeon2{width:120px;bottom:1%}
+}
+
+footer{background:var(--ink);color:#fff;padding:60px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+footer .big-word{font-size:clamp(80px,16vw,240px);font-weight:800;letter-spacing:-.07em;line-height:.8}
+footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#"><img src="img/pifi-icon.png" alt="">youpifi</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#programs">Programs</a>
+    <a href="#pricing">Pricing</a>
+    <a class="pill" href="#book">Book a demo</a>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-copy">
+    <h1 class="display">Pay a<br>thousand<br>creators<br>like one.</h1>
+    <p class="lead">Write the deal in one sentence. youpifi counts every view, explains every dollar and pays everyone in one click.</p>
+    <div class="btns">
+      <a class="btn light" href="#book">Book a demo</a>
+      <a class="btn dark" href="#how">See how it works</a>
+    </div>
+  </div>
+  <img class="float f-star" src="img/obj-3.png" alt="">
+  <img class="float f-phone" src="img/obj-0.png" alt="">
+  <img class="float f-pigeon" src="img/pigeon.png" alt="A pigeon carrying a rolled-up payout note">
+  <img class="float f-coin" src="img/obj-4.png" alt="">
+  <img class="float f-receipt" src="img/obj-2.png" alt="A receipt reading Paid +$780.00">
+</section>
+
+<!-- ===================== STAMP WALL ===================== -->
+<section class="wall">
+  <div class="wall-grid">
+    <div class="wall-photo" role="img" aria-label="A creator filming an unboxing at a table in a meadow"></div>
+    <div class="wall-right">
+      <div class="stamps" aria-hidden="true">
+        <span class="stamp" style="left:2%;top:2%;rotate:-8deg;--e:#ff4fa3;--c:#82091c;--t:#ffc6f0"><span><b>UGC<br>Drops</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:30%;top:0;rotate:5deg;--e:#1a35b4;--c:#fff59a;--t:#1a35b4"><span><b>$25 / 1k<br>views</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:62%;top:4%;rotate:-4deg;--e:#9ee35a;--c:#20382a;--t:#9ee35a"><span><b>Cap<br>$800</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:8%;top:30%;rotate:7deg;--e:#ff7a00;--c:#fff;--t:#ff4f00"><span><b>Cross-posts<br>paid once</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:48%;top:26%;rotate:-11deg;--e:#2fd1c5;--c:#ff2d8a;--t:#c6fff8"><span><b>Clip<br>Farm</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:76%;top:30%;rotate:9deg;--e:#b48cff;--c:#f3e9ff;--t:#5b21b6"><span><b>Pay<br>Fridays</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:0;top:58%;rotate:-3deg;--e:#c8005a;--c:#ffb5d6;--t:#c8005a"><span><b>Reel Deal</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:36%;top:56%;rotate:6deg;--e:#20382a;--c:#9ee35a;--t:#20382a"><span><b>Ambassador<br>Era</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+        <span class="stamp" style="left:70%;top:60%;rotate:-7deg;--e:#ffe100;--c:#161513;--t:#ffe100"><span><b>≤5%</b><small><span class="dot"></span><i>youpifi<br>for creators</i></small></span></span>
+      </div>
+      <h2>Creator deals people actually get paid for.</h2>
+      <p>Views, videos, posts, retainers. Every rule goes on the stamp, every creator gets the money, every Friday.</p>
+      <p class="fine">One sentence to set up. Zero spreadsheets. <a href="#how">See how it works</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="sky" id="how">
+  <div class="wrap how">
+    <h2 class="display">How youpifi pays your creators</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="n">01</span>
+        <h3>Describe<br>the deal</h3>
+        <p>In plain words. If something’s unclear, we ask before anything goes live.</p>
+        <div class="quote-box">“Pay creators $2 per 1,000 views on clips of our podcast. Cap $500 each.”</div>
+        <div class="chips"><span class="chip">count YouTube Shorts too?</span><span class="chip">TikTok + Shorts</span></div>
+      </article>
+      <article class="card">
+        <span class="n">02</span>
+        <h3>Track the<br>results</h3>
+        <p>Upload a file with views, or connect TikTok, Instagram, YouTube or your API. We match every post to its creator.</p>
+        <div class="rows">
+          <div>Mei T. <span>212k views</span></div>
+          <div>Tomasz W. <span>154k views</span></div>
+          <div>Ana S. <span>113k views</span></div>
+        </div>
+        <div class="chips"><span class="chip"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9V3M3.5 5.5 6 3l2.5 2.5"/></svg>results_march.csv</span></div>
+      </article>
+      <article class="card">
+        <span class="n">03</span>
+        <h3>Approve<br>and pay</h3>
+        <p>Review the run, press pay. Everyone gets paid in their currency, to the method they chose. You get one invoice.</p>
+        <div class="pay-btn"><span>Pay 24 creators</span><span>$6,480.00</span></div>
+      </article>
+    </div>
+  </div>
+  <img class="float f-star2" src="img/obj-3.png" alt="">
+  <img class="float f-strip" src="img/obj-1.png" alt="">
+  <img class="float f-handset" src="img/obj-5.png" alt="">
+</section>
+
+<!-- ===================== PROGRAM INDEX ===================== -->
+<section class="index" id="programs">
+  <div class="wrap">
+    <div class="index-head">
+      <h2 class="display">Four programs.<br>One payout run.</h2>
+      <p>Pay for views, for videos, for posts or for loyalty. Mix them in one program, set caps and let youpifi do the math.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile t-ugc" href="#ugc"><span class="bar"><span class="name"><span class="dot"></span>UGC Drops</span><span class="tag">youpifi<br>program</span></span><span class="ph"><img src="img/p-ugc.jpg" alt="UGC creator unboxing a product in a meadow" loading="lazy"></span></a>
+      <a class="tile t-clip" href="#clip"><span class="bar"><span class="name"><span class="dot"></span>Clip Farm</span><span class="tag">youpifi<br>program</span></span><span class="ph"><img src="img/p-clip.jpg" alt="A podcast recorded in a field while an editor clips it" loading="lazy"></span></a>
+      <a class="tile t-infl" href="#infl"><span class="bar"><span class="name"><span class="dot"></span>Reel Deal</span><span class="tag">youpifi<br>program</span></span><span class="ph"><img src="img/p-infl.jpg" alt="An influencer in a pink fur coat posing in a gold mirror" loading="lazy"></span></a>
+      <a class="tile t-amb" href="#amb"><span class="bar"><span class="name"><span class="dot"></span>Ambassador Era</span><span class="tag">youpifi<br>program</span></span><span class="ph"><img src="img/p-amb.jpg" alt="A crew of ambassadors in matching green tracksuits" loading="lazy"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPREADS ===================== -->
+<section class="spread t-ugc" id="ugc">
+  <div class="wrap">
+    <div class="left">
+      <div class="ph"><img src="img/p-ugc.jpg" alt="" loading="lazy"></div>
+      <div class="bar big"><span class="name"><span class="dot"></span>UGC Drops</span><span class="tag">youpifi<br>creator<br>program</span></div>
+    </div>
+    <div class="right">
+      <div class="searching"><h4>What you pay for</h4><span class="chip">$150 per video</span><span class="chip">+$100 at 100k views</span><span class="chip">max 4 videos a month</span><span class="chip">approve before pay</span></div>
+      <img class="collage" src="img/c-ugc.png" alt="" loading="lazy">
+      <div>
+        <p class="cat">For brands and apps working with UGC creators</p>
+        <p class="story">Unbox it, film it, get paid for it. Set a fee per approved video, add a bonus when one takes off and stop at four a month. Creators upload, you tap approve, Friday pays everyone. No invoices chasing you through the DMs.</p>
+        <p class="src">Example program. You choose the amounts, bonuses and limits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spread t-clip" id="clip">
+  <div class="wrap">
+    <div class="left">
+      <div class="bar big"><span class="name"><span class="dot"></span>Clip Farm</span><span class="tag">youpifi<br>creator<br>program</span></div>
+      <div class="ph"><img src="img/p-clip.jpg" alt="" loading="lazy"></div>
+    </div>
+    <div class="right">
+      <div class="searching"><h4>What you pay for</h4><span class="chip">$1 per 1,000 views</span><span class="chip">counts from 10k views</span><span class="chip">cap $1,000 per clip</span><span class="chip">cross-posts paid once</span></div>
+      <img class="collage" src="img/c-clip.png" alt="" loading="lazy">
+      <div>
+        <p class="cat">For podcasts, founders and apps running clipping programs</p>
+        <p class="story">Your podcast, sliced into a thousand tiny trailers. Pay for every 1,000 views from the first 10k, cap each clip so viral stays on budget, and let the clippers go wild. Same clip on three platforms? It counts once.</p>
+        <p class="src">Example program. Views come from TikTok, Instagram, YouTube, your API or a file.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spread t-infl" id="infl">
+  <div class="wrap">
+    <div class="left side">
+      <div class="bar big"><span class="name"><span class="dot"></span>Reel Deal</span><span class="tag">youpifi<br>creator<br>program</span></div>
+      <div class="ph"><img src="img/p-infl.jpg" alt="" loading="lazy"></div>
+    </div>
+    <div class="right">
+      <div class="searching"><h4>What you pay for</h4><span class="chip">$500 per post</span><span class="chip">30% up front</span><span class="chip">+$10 per 1k views over 50k</span><span class="chip">caps per week</span></div>
+      <img class="collage" src="img/c-infl.png" alt="" loading="lazy">
+      <div>
+        <p class="cat">For marketing teams paying influencers per Reel or video</p>
+        <p class="story">Main character energy, priced per post. Pay a fee for the Reel, part of it up front, then a little more for every thousand views past 50k. If it goes viral, the budget doesn’t. Every dollar links back to the post that earned it.</p>
+        <p class="src">Example program. Caps per post, per creator or per week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spread t-amb" id="amb">
+  <div class="wrap">
+    <div class="left">
+      <div class="ph"><img src="img/p-amb.jpg" alt="" loading="lazy"></div>
+      <div class="bar big"><span class="name"><span class="dot"></span>Ambassador Era</span><span class="tag">youpifi<br>creator<br>program</span></div>
+    </div>
+    <div class="right">
+      <div class="searching"><h4>What you pay for</h4><span class="chip">$400 a month</span><span class="chip">minimum 8 posts</span><span class="chip">+$500 at 1M views</span><span class="chip">same crew, every month</span></div>
+      <img class="collage" src="img/c-amb.png" alt="" loading="lazy">
+      <div>
+        <p class="cat">For consumer brands with long-term ambassadors</p>
+        <p class="story">The long game, matching tracksuits optional. A monthly retainer for a minimum number of posts, plus a bonus when someone crosses a million views. Ambassadors set up once, verify once, and get paid on the same day every month.</p>
+        <p class="src">Example program. Creators verify and add a tax form one time, then any brand can pay them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RAILS ===================== -->
+<section class="rails">
+  <div class="wrap">
+    <h2 class="display">Creators pick how they get paid.</h2>
+    <p class="sub">Bank, card or the local app they already use. We check identities and collect tax forms as the merchant of record.</p>
+    <div class="rail-cloud">
+      <span class="chip" style="--c:#fff59a">SEPA <em>Europe</em></span>
+      <span class="chip" style="--c:#ffb5d6">ACH <em>US</em></span>
+      <span class="chip" style="--c:#c9f2c0">Pix <em>Brazil</em></span>
+      <span class="chip" style="--c:#cfe0ff">UPI <em>India</em></span>
+      <span class="chip" style="--c:#ffd8b8">SPEI <em>Mexico</em></span>
+      <span class="chip" style="--c:#e8dcff">GCash <em>Philippines</em></span>
+      <span class="chip" style="--c:#c7f3ee">M-Pesa <em>Kenya</em></span>
+      <span class="chip" style="--c:#fff59a">Faster Payments <em>UK</em></span>
+      <span class="chip" style="--c:#ffb5d6">Visa &amp; Mastercard <em>cards</em></span>
+      <span class="chip" style="--c:#c9f2c0">SWIFT <em>everywhere else</em></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POSTCARD / PRICING ===================== -->
+<section class="finale" id="pricing">
+  <div class="postcard" id="book">
+    <span class="clip" aria-hidden="true"></span>
+    <div class="msg">
+      <p class="hand">Pay creators<br>on results.<br><b>Not on spreadsheets.</b></p>
+      <p class="price"><strong>≤5%</strong>of each payout, lower as your volume grows. 24 creators, $6,480 paid, fee up to $324. One invoice.</p>
+    </div>
+    <div class="addr">
+      <span class="stamp post-stamp" style="--e:#d61f37;--c:#fff"><span><img src="img/pigeon.png" alt=""></span></span>
+      <div class="lines">
+        <a href="#book">Book a 20-minute demo →</a>
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn yellow" href="#book">Book a demo</a>
+    <a class="btn light" href="#programs">See programs</a>
+  </div>
+  <img class="float f-coin2" src="img/obj-4.png" alt="">
+  <img class="float f-receipt2" src="img/obj-2.png" alt="">
+  <img class="float f-strip2" src="img/obj-1.png" alt="">
+  <img class="float f-pigeon2" src="img/pigeon.png" alt="">
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big-word">youpifi</div>
+    <p>Creator payouts as the merchant of record. Experimental page. Images are AI-generated illustrations; programs and amounts are examples.</p>
+  </div>
+</footer>
+
+</body>
+</html>

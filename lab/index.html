@@ -250,8 +250,11 @@ a{color:inherit}
 .tour[data-step] .app .tbl.on [data-k]:not(.on){opacity:.2;filter:grayscale(1)}
 .app .deal.on,.app .stats>.on,.app .why.on .box{box-shadow:0 0 0 3px var(--a),0 14px 34px color-mix(in srgb,var(--a) 30%,transparent)}
 .app .stats.on>div:not(.on){opacity:.2}
-.app td.on,.app th.on{background:color-mix(in srgb,var(--a) 7%,#fff)}
-.app .paybar.on{box-shadow:inset 0 0 0 3px var(--a);position:relative;z-index:1}
+.main{position:relative}.tbl{position:relative;z-index:1}
+.colhl{position:absolute;z-index:0;border-radius:14px;background:color-mix(in srgb,var(--a) 8%,#fff);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a) 35%,transparent);opacity:0;transition:opacity .35s,left .45s,top .45s,width .45s,height .45s;pointer-events:none}
+.colhl.show{opacity:1}
+.app .paybar.on{position:relative;z-index:1}
+.app .paybar.on::after{content:"";position:absolute;inset:7px 9px;border-radius:16px;box-shadow:inset 0 0 0 3px var(--a);pointer-events:none}
 .app .paybar button{transition:background .4s,transform .3s}
 .tour[data-step="3"] .paybar button{animation:pulse 1.6s ease-in-out infinite}
 .app .paybar button.paid{background:var(--green);animation:none}
@@ -434,73 +437,120 @@ a{color:inherit}
 }
 
 /* ---------- merchant of record ---------- */
-.mor{background:var(--clip);color:#fff;padding:120px 0 130px;position:relative;overflow:clip}
-.mor-head{display:grid;grid-template-columns:1.2fr 1fr;gap:30px 60px;align-items:end;margin-bottom:64px}
+.mor{background:var(--clip);color:#fff;padding:120px 0 120px;position:relative;overflow:clip}
+.mor-head{display:grid;grid-template-columns:1.15fr 1fr;gap:30px 60px;align-items:end;margin-bottom:56px}
 .mor-head .label{background:var(--clip-ink);color:var(--clip);margin-bottom:20px}
 .mor-head h2{font-size:clamp(44px,5.4vw,84px)}
-.mor-head h2 em{font-style:normal;background:var(--clip-ink);color:var(--clip);padding:0 .08em;border-radius:.08em}
-.mor-head p{font-size:18px;line-height:1.45;font-weight:600;color:#dfe5ff;max-width:470px}
-.mor-head p b{color:#fff}
-/* comparison */
-.mcomp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.mpanel{border-radius:28px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
-.mpanel.off{background:#f6f4ee;color:var(--ink)}
-.mpanel.on{background:var(--clip-ink);color:var(--ink)}
-.mpanel figcaption span{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1.5px solid currentColor}
-.mpanel.on figcaption span{background:var(--ink);color:var(--clip-ink);border-color:var(--ink)}
-.mdia{width:100%;height:auto;display:block;margin:8px 0 10px;font-family:"Inter Tight",sans-serif}
-.mdia .wl{stroke:#c9c4b6;stroke-width:1.6;stroke-dasharray:4 5}
-.mdia .wd{fill:#fff;stroke:#d61f37;stroke-width:1.4}
-.mdia .wt{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;fill:#d61f37}
-.mdia .yl{fill:none;stroke:#161513;stroke-width:1.6}
-.mdia .ml{stroke:#161513;stroke-width:5;stroke-linecap:round}
-.mdia .mt{font-size:11.5px;font-weight:800;fill:#fff59a}
-.mdia .ci{font-size:13px;font-weight:800;letter-spacing:-.03em}
-.mdia .bn{font-size:20px;font-weight:800;fill:#fff;letter-spacing:-.04em}.mdia .bn.s{font-size:18px}
-.mdia .yn{font-size:21px;font-weight:800;fill:#fff59a;letter-spacing:-.05em}
-.mdia .ys{font-family:"JetBrains Mono",monospace;font-size:6.6px;font-weight:700;fill:#fff59a;letter-spacing:.06em}
-.tally{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid rgba(22,21,19,.14);margin:0 -26px;padding:0 26px}
-.tally div{padding:16px 0 20px;border-right:1.5px solid rgba(22,21,19,.14);padding-left:14px}
-.tally div:first-child{padding-left:0}.tally div:last-child{border-right:0}
-.tally b{display:block;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1}
-.off .tally b{color:#d61f37}
-.tally span{font-size:13px;font-weight:600;color:var(--muted)}
-/* paper trail */
-.paper-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:110px 0 34px}
-.paper-head h3{font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.05em;line-height:.95}
-.paper-head p{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:var(--clip-ink);rotate:-3deg}
-.papers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}
-.pdoc{background:#fff;color:var(--ink);padding:22px 22px 72px;font-family:inherit;width:auto;left:auto;top:auto;position:relative;rotate:var(--r,0deg);box-shadow:0 18px 34px rgba(5,14,70,.35);
- -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x;
- mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x}
-.pdoc .form{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;display:flex;justify-content:space-between;color:var(--muted);border-bottom:1.5px dashed #d8d5cc;padding-bottom:10px}
-.pdoc h4{font-size:30px;font-weight:800;letter-spacing:-.05em;line-height:.95;margin:16px 0 8px}
-.pdoc p{font-size:15px;line-height:1.4;color:#3d3b37;max-width:330px}
-.pdoc dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
-.pdoc dt{color:var(--muted)}.pdoc dd{font-weight:700}
-.pdoc .pok{position:absolute;right:18px;bottom:24px;rotate:-10deg;background:#fff;border:2.5px solid var(--sc,#1faa59);color:var(--sc,#1faa59);border-radius:8px;padding:4px 8px 3px;font-weight:800;font-size:15px;letter-spacing:.04em;line-height:1;text-align:center;opacity:.92}
-.pdoc .pok small{display:block;font-size:7.5px;letter-spacing:.12em;margin-top:2px}
-.pdoc.pd1{--r:-1.2deg;background:#fffdf0}
-.pdoc.pd1 h4 mark{background:var(--yellow);padding:0 4px}
-.pd2{--r:1deg}.pd3{--r:-.6deg}.pd4{--r:.8deg}.pd5{--r:-1deg}.pd6{--r:.5deg}
-/* calendar */
-.ycal{margin-top:56px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:180px repeat(4,1fr);gap:18px;align-items:center}
-.ycal .t{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#aab6ff;line-height:1.5}
-.ycal .ev{border-left:2px solid var(--clip-ink);padding-left:14px}
-.ycal .ev b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--clip-ink)}
-.ycal .ev span{font-size:14px;font-weight:600;color:#dfe5ff;line-height:1.35}
-.mor-fine{margin-top:22px;font-size:13px;color:#aab6ff;max-width:760px}
-@media(max-width:1100px){
-  .mcomp{grid-template-columns:1fr}
-  .papers{grid-template-columns:1fr 1fr}
-  .ycal{grid-template-columns:1fr 1fr}.ycal .t{grid-column:1/-1}
+.mor-head h2 em{font-style:normal;color:var(--clip-ink)}
+.mor-head p{font-size:18px;line-height:1.45;font-weight:600;color:#dfe5ff;max-width:500px}
+.hw{font-family:Caveat,cursive;font-weight:700;line-height:.9}
+.tagm{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--ink);color:var(--clip-ink)}
+/* scheme */
+.scheme{background:var(--clip-ink);color:var(--ink);border-radius:28px;overflow:hidden}
+.scheme .tagm{margin:26px 0 0 26px}
+.sch{display:grid;grid-template-columns:1fr 170px auto 170px 1.35fr;align-items:center;padding:10px 40px 50px 70px;min-height:430px}
+.sch-doc{position:relative;justify-self:center}
+.sch-doc .paper{width:240px;background:#fff;border-radius:3px;padding:22px 22px 26px;rotate:-4deg;box-shadow:0 14px 28px rgba(58,47,18,.18)}
+.sch-doc .paper small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:#8a867c}
+.sch-doc .paper b{display:block;font-size:27px;font-weight:800;letter-spacing:-.045em;line-height:.95;margin:10px 0 18px}
+.sch-doc .paper i{display:block;height:5px;border-radius:3px;background:#ece8dd;margin:0 0 11px}
+.sch-doc .paper i:nth-of-type(3n){width:62%}
+.sch-doc .paper .sig{display:block;font-family:Caveat,cursive;font-weight:700;font-size:30px;color:var(--clip);margin-top:20px;rotate:-3deg;width:max-content;border-bottom:1.5px solid #b9b4a6;padding:0 14px 2px 0}
+.sch-doc .tape{position:absolute;left:50%;top:-14px;width:96px;height:28px;margin-left:-60px;background:rgba(255,255,255,.55);rotate:4deg}
+.sch-link{position:relative;height:250px}
+.sch-link svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sch-link path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sch-link .back path{stroke-dasharray:2 7}
+.sch-link .hw{position:absolute;font-size:25px;white-space:nowrap}
+.sch-link .t1{left:14px;top:0;rotate:-4deg}.sch-link .t2{left:14px;bottom:0;rotate:3deg}
+.sch-stamp{--hole:var(--clip-ink);width:264px;padding:9px;rotate:2deg;background:radial-gradient(circle at 6.5px 6.5px,var(--hole) 4.2px,var(--clip) 4.8px) -.5px -.5px/13px 13px;filter:drop-shadow(0 16px 26px rgba(11,27,110,.28))}
+.sch-stamp>div{background:var(--clip);box-shadow:inset 0 0 0 4px var(--clip),inset 0 0 0 7px var(--clip-ink);color:var(--clip-ink);text-align:center;padding:78px 14px 56px}
+.sch-stamp b{display:block;font-size:52px;font-weight:800;letter-spacing:-.06em;line-height:1}
+.sch-stamp small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em;margin:12px 0 18px}
+.sch-stamp hr{border:0;height:1.5px;width:120px;margin:0 auto 16px;background:rgba(255,245,154,.5)}
+.sch-stamp .hw{color:#fff;font-size:30px}
+.sch-crew{position:relative;height:360px;margin-left:10px}
+.mst{position:absolute;width:132px;padding:6px;rotate:var(--r);background:radial-gradient(circle at 6px 6px,var(--clip-ink) 3.4px,var(--bg) 4px) -1px -1px/12px 12px;filter:drop-shadow(0 8px 12px rgba(58,47,18,.16))}
+.mst>span{display:block;background:var(--bg);color:var(--fg);border:2px solid var(--fg);padding:8px 10px 9px}
+.mst b{display:block;font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.mst em{display:block;font-style:normal;font-size:15px;font-weight:700;letter-spacing:-.02em;margin:5px 0 14px}
+.mst small{display:block;font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sch-crew .more{position:absolute;right:0;bottom:24px;color:var(--clip);font-size:30px;rotate:-6deg}
+.sch-cap{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid rgba(22,21,19,.14)}
+.sch-cap>div{display:grid;grid-template-columns:30px 1fr;gap:4px 14px;padding:30px 28px 34px;border-left:1.5px solid rgba(22,21,19,.14)}
+.sch-cap>div:first-child{border-left:0}
+.sch-cap .n{width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.sch-cap h3{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:30px}
+.sch-cap p{grid-column:2;font-size:16px;line-height:1.4;color:#4a4740;max-width:360px}
+/* envelopes */
+.mail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:120px 0 46px}
+.mail-head h3{font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.mail-head .hw{font-size:34px;color:var(--clip-ink);rotate:-4deg}
+.mail{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 22px}
+.env-card h4{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:26px 0 8px}
+.env-card p{font-size:16px;line-height:1.4;color:#dfe5ff;max-width:400px}
+.env{position:relative;aspect-ratio:432/264;background:var(--c);border-radius:6px;overflow:hidden;rotate:var(--r);box-shadow:0 16px 30px rgba(5,14,70,.32);color:var(--ink)}
+.env>svg.flap{position:absolute;left:0;top:0;width:100%;height:53%}
+.env .from{position:absolute;left:6%;top:9%}
+.env .lbl{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.08em}
+.env .from b{font-size:14px;font-weight:700}
+.env .to{position:absolute;left:35%;right:7%;top:61%;border-bottom:1.5px solid rgba(22,21,19,.25);padding-bottom:4px}
+.env .to .hw{display:block;font-size:clamp(28px,2.6vw,38px);rotate:-2deg;margin-top:2px}
+.env .pm{position:absolute;right:27%;top:15%;width:35%;rotate:-6deg}
+.env .pm svg{width:100%;display:block}
+.env .pm span{position:absolute;left:0;top:0;width:44%;aspect-ratio:1;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.04em;text-align:center;line-height:1.1}
+.env .est{position:absolute;right:6%;top:8%;width:20%;padding:5px;background:radial-gradient(circle at 5.5px 5.5px,var(--c) 3px,var(--sc) 3.6px) -1px -1px/11px 11px}
+.env .est>span{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:70/88;border:2px solid var(--st);background:var(--sc);color:var(--st)}
+.env .est b{font-size:clamp(16px,1.6vw,24px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.env .est small{font-family:"JetBrains Mono",monospace;font-size:7px;font-weight:700;letter-spacing:.06em;margin-top:6px}
+/* legal */
+.legal{display:grid;grid-template-columns:1fr 1.3fr;gap:40px 70px;margin-top:130px;padding-top:80px;border-top:1.5px solid rgba(255,255,255,.2);align-items:start}
+.legal .label{background:var(--clip-ink);color:var(--clip);margin-bottom:20px}
+.legal h3{font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.legal ol{list-style:none;display:grid;gap:34px;margin:52px 0 46px}
+.legal li{display:grid;grid-template-columns:40px 1fr;gap:6px 20px}
+.legal li .n{width:40px;height:40px;border:2px solid var(--clip-ink);border-radius:50%;display:grid;place-items:center;color:var(--clip-ink);font-weight:700;font-size:17px}
+.legal li b{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.1;padding-top:7px}
+.legal li p{grid-column:2;font-size:16px;line-height:1.45;color:#dfe5ff;max-width:440px}
+.legal .ask{color:var(--clip-ink);font-weight:700;font-size:17px;text-decoration:none;border-bottom:2px solid rgba(255,245,154,.6);padding-bottom:3px}
+.folder{position:relative;background:#e9c98a;border-radius:12px;padding:28px 28px 22px;margin-top:34px}
+.folder::before{content:"youpifi legal";position:absolute;left:230px;top:-34px;height:46px;padding:12px 26px 0;border-radius:12px 12px 0 0;background:#e9c98a;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b4e17}
+.folder .clip{position:absolute;right:90px;top:-30px;width:34px;rotate:8deg;z-index:3}
+.docs{background:#fffdf6;border-radius:4px;rotate:-1.2deg;box-shadow:0 16px 30px rgba(58,42,8,.22);padding:8px 30px}
+.ldoc{display:grid;grid-template-columns:30px 1fr auto 40px;gap:0 20px;align-items:center;padding:20px 0;color:var(--ink);text-decoration:none;border-bottom:1.5px dashed #d8d2c2}
+.ldoc:last-child{border-bottom:0}
+.ldoc svg{width:30px;height:38px}
+.ldoc b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.ldoc small{display:block;font-size:14px;color:#6d6a62;margin-top:3px}
+.ldoc .meta{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6d6a62;text-align:right}
+.ldoc .go{width:40px;height:40px;border:1.8px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
+.ldoc:hover .go{background:var(--ink);color:#fff}
+.folder .hw{position:absolute;right:20px;bottom:-56px;font-size:32px;color:var(--clip-ink);rotate:-4deg}
+.mor-fine{margin-top:90px;font-size:13px;color:#aab6ff;max-width:760px}
+@media(max-width:1180px){
+  .sch{grid-template-columns:1fr 130px auto;padding:10px 30px 40px}
+  .sch-link.l2,.sch-crew{display:none}
 }
-@media(max-width:700px){
+@media(max-width:900px){
   .mor{padding:90px 0 100px}
-  .mor-head{grid-template-columns:1fr;margin-bottom:44px}
-  .papers{grid-template-columns:1fr}
-  .ycal{grid-template-columns:1fr}
-  .mpanel{padding:20px 18px 0}.tally{margin:0 -18px;padding:0 18px}.tally div{padding-left:10px}.tally span{font-size:12px}
+  .mor-head{grid-template-columns:1fr;margin-bottom:40px}
+  .sch{grid-template-columns:1fr;justify-items:center;padding:24px 16px 30px;gap:0}
+  .sch-link{height:180px;width:260px}
+  .sch-link.l2,.sch-crew{display:block}
+  .sch-link svg{rotate:90deg;inset:auto;width:110px;height:230px;left:calc(50% - 55px);top:calc(50% - 115px)}
+  .sch-link .t1{left:auto;right:-46px;top:58px}.sch-link .t2{left:-46px;bottom:auto;top:66px}
+  .sch-crew{width:100%;max-width:360px;height:330px;margin:0}
+  .sch-cap{grid-template-columns:1fr}
+  .sch-cap>div{border-left:0;border-top:1.5px solid rgba(22,21,19,.14);padding:22px 20px 24px}
+  .sch-cap>div:first-child{border-top:0}
+  .mail{grid-template-columns:1fr 1fr}
+  .legal{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .mail{grid-template-columns:1fr}
+  .sch-stamp{width:230px}
+  .ldoc{grid-template-columns:26px 1fr 34px;gap:0 14px}.ldoc .meta{display:none}.ldoc .go{width:34px;height:34px}
+  .docs{padding:4px 18px}.folder{padding:20px 14px 16px}.folder::before{left:auto;right:30px}
 }
 
 /* ---------- calm bento ---------- */
@@ -634,7 +684,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
 <section class="hero">
   <div class="hero-photo"><img src="img/hero3.jpg" alt="A relaxed marketer with an iced coffee and a creator smiling at a payout on her phone, standing on a sunny hill"></div>
   <div class="hero-side">
-    <div class="pay-stamps" aria-label="Eleven creators in eleven countries, each paid in their own currency"><span class="ps" style="--x:8%;--y:2%;--r:-8deg;--d:0.15s"><span class="stamp" style="--e:#c6f02b;--c:#ff5a00;--t:#c6f02b"><span><b>Priya<em>+$780</em></b><small><span class="dot"></span><i>UPI · IN<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:34%;--y:0%;--r:6deg;--d:0.22s"><span class="stamp" style="--e:#ff4fa3;--c:#82091c;--t:#ffb5d6"><span><b>Lucas<em>+R$3,100</em></b><small><span class="dot"></span><i>Pix · BR<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:60%;--y:4%;--r:-4deg;--d:0.29s"><span class="stamp" style="--e:#1a35b4;--c:#fff;--t:#1a35b4"><span><b>Olena<em>+zł3,200</em></b><small><span class="dot"></span><i>BLIK · PL<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:81%;--y:14%;--r:9deg;--d:0.36s"><span class="stamp" style="--e:#3fd6c3;--c:#1f3d36;--t:#3fd6c3"><span><b>Kenji<em>+¥88,000</em></b><small><span class="dot"></span><i>Zengin · JP<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:18%;--y:30%;--r:5deg;--d:0.43s"><span class="stamp" style="--e:#82091c;--c:#ffe9f2;--t:#82091c"><span><b>Mila<em>+€545</em></b><small><span class="dot"></span><i>SEPA · ES<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:44%;--y:27%;--r:-10deg;--d:0.50s"><span class="stamp" style="--e:#2f9a2f;--c:#c6f02b;--t:#1f6b1f"><span><b>Aisha<em>+KSh 52k</em></b><small><span class="dot"></span><i>M-Pesa · KE<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:70%;--y:38%;--r:4deg;--d:0.57s"><span class="stamp" style="--e:#7b2ff7;--c:#e9dcff;--t:#5a1fc0"><span><b>Noah<em>+$450</em></b><small><span class="dot"></span><i>ACH · US<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:4%;--y:58%;--r:7deg;--d:0.64s"><span class="stamp" style="--e:#ff5a00;--c:#fff59a;--t:#ff5a00"><span><b>Leo<em>+£380</em></b><small><span class="dot"></span><i>FPS · UK<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:30%;--y:60%;--r:-5deg;--d:0.71s"><span class="stamp" style="--e:#ff4fa3;--c:#ff4fa3;--t:#fff"><span><b>Mai<em>+฿14,000</em></b><small><span class="dot"></span><i>PromptPay · TH<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:56%;--y:64%;--r:8deg;--d:0.78s"><span class="stamp" style="--e:#161513;--c:#9ee35a;--t:#161513"><span><b>Sofia<em>+€1,120</em></b><small><span class="dot"></span><i>SEPA · IT<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:82%;--y:62%;--r:-7deg;--d:0.85s"><span class="stamp" style="--e:#3d8fe0;--c:#cfe6ff;--t:#1a35b4"><span><b>Jess<em>+A$700</em></b><small><span class="dot"></span><i>PayID · AU<br>paid Fri</i></small></span></span></span></div>
+    <div class="pay-stamps" aria-label="Eleven creators in eleven countries, each paid in their own currency"><span class="ps" style="--x:8%;--y:2%;--r:-8deg;--d:0.15s"><span class="stamp" style="--e:#c6f02b;--c:#ff5a00;--t:#c6f02b"><span><b>Priya<em>+$780</em></b><small><span class="dot"></span><i>UPI, IN<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:34%;--y:0%;--r:6deg;--d:0.22s"><span class="stamp" style="--e:#ff4fa3;--c:#82091c;--t:#ffb5d6"><span><b>Lucas<em>+R$3,100</em></b><small><span class="dot"></span><i>Pix, BR<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:60%;--y:4%;--r:-4deg;--d:0.29s"><span class="stamp" style="--e:#1a35b4;--c:#fff;--t:#1a35b4"><span><b>Olena<em>+zł3,200</em></b><small><span class="dot"></span><i>BLIK, PL<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:81%;--y:14%;--r:9deg;--d:0.36s"><span class="stamp" style="--e:#3fd6c3;--c:#1f3d36;--t:#3fd6c3"><span><b>Kenji<em>+¥88,000</em></b><small><span class="dot"></span><i>Zengin, JP<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:18%;--y:30%;--r:5deg;--d:0.43s"><span class="stamp" style="--e:#82091c;--c:#ffe9f2;--t:#82091c"><span><b>Mila<em>+€545</em></b><small><span class="dot"></span><i>SEPA, ES<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:44%;--y:27%;--r:-10deg;--d:0.50s"><span class="stamp" style="--e:#2f9a2f;--c:#c6f02b;--t:#1f6b1f"><span><b>Aisha<em>+KSh 52k</em></b><small><span class="dot"></span><i>M-Pesa, KE<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:70%;--y:38%;--r:4deg;--d:0.57s"><span class="stamp" style="--e:#7b2ff7;--c:#e9dcff;--t:#5a1fc0"><span><b>Noah<em>+$450</em></b><small><span class="dot"></span><i>ACH, US<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:4%;--y:58%;--r:7deg;--d:0.64s"><span class="stamp" style="--e:#ff5a00;--c:#fff59a;--t:#ff5a00"><span><b>Leo<em>+£380</em></b><small><span class="dot"></span><i>FPS, UK<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:30%;--y:60%;--r:-5deg;--d:0.71s"><span class="stamp" style="--e:#ff4fa3;--c:#ff4fa3;--t:#fff"><span><b>Mai<em>+฿14,000</em></b><small><span class="dot"></span><i>PromptPay, TH<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:56%;--y:64%;--r:8deg;--d:0.78s"><span class="stamp" style="--e:#161513;--c:#9ee35a;--t:#161513"><span><b>Sofia<em>+€1,120</em></b><small><span class="dot"></span><i>SEPA, IT<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:82%;--y:62%;--r:-7deg;--d:0.85s"><span class="stamp" style="--e:#3d8fe0;--c:#cfe6ff;--t:#1a35b4"><span><b>Jess<em>+A$700</em></b><small><span class="dot"></span><i>PayID, AU<br>paid Fri</i></small></span></span></span></div>
     <h1 class="display">Pay a thousand creators like one.</h1>
     <p class="lead">youpifi is the payout platform for creator programs. Write the deal in one sentence, we count every view and pay everyone in their own currency.</p>
     <div class="btns">
@@ -683,8 +733,8 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
       <img class="obj o-calc" src="img/chaos-1.png" alt="">
       <img class="mess-pigeon" src="img/pigeon-mess.png" alt="A pigeon tangled in calculator tape with a sticky note on its wing">
       <img class="obj o-crumple" src="img/chaos-0.png" alt="">
-      <div class="paper bounce"><b>↩ Payment returned</b><p>€1,205.00 to Mila S. · beneficiary account closed</p></div>
-      <div class="paper w8"><b>Form W-8BEN</b><br><span style="color:#888">Nina Petrova · not received</span><br><span class="stampy">MISSING</span></div>
+      <div class="paper bounce"><b>↩ Payment returned</b><p>€1,205.00 to Mila S., beneficiary account closed</p></div>
+      <div class="paper w8"><b>Form W-8BEN</b><br><span style="color:#888">Nina Petrova, not received</span><br><span class="stampy">MISSING</span></div>
       <img class="obj o-handset" src="img/obj-5.png" alt="">
       <div class="dms">
         <div class="dm"><img src="img/face-10.jpg" alt=""><p><small>Lucas</small>where’s my money for March?</p></div>
@@ -692,7 +742,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
         <div class="dm"><img src="img/face-12.jpg" alt=""><p><small>Mila</small>new IBAN, old one closed!!</p></div>
       </div>
       <img class="obj o-coffee" src="img/chaos-2.png" alt="">
-      <div class="paper inbox"><span class="count">2,184 unread</span><div>Re: Re: Re: bank details<span>Mila S. · 3 attachments</span></div><div>invoice for march (corrected)<span>Lucas M.</span></div></div>
+      <div class="paper inbox"><span class="count">2,184 unread</span><div>Re: Re: Re: bank details<span>Mila S., 3 attachments</span></div><div>invoice for march (corrected)<span>Lucas M.</span></div></div>
       <img class="obj o-pencil" src="img/chaos-3.png" alt="">
     </div>
   </div>
@@ -713,7 +763,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
           <article class="cap" data-i="0"><div class="in"><span class="big">01</span><span class="num">Step 1 of 4</span><h3>Describe the deal</h3><p>Write it in one sentence, the way you’d text a teammate. We turn it into rules, and if something is unclear, we ask before it goes live.</p><ul><li>$25 / 1k views</li><li>Cross-posts once</li><li>Cap $800</li><li>Fridays</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
           <article class="cap" data-i="1"><div class="in"><span class="big">02</span><span class="num">Step 2 of 4</span><h3>We count the views</h3><p>Connect TikTok, Instagram, YouTube or your own API, or just drop a file. Views sync on their own. Nobody exports a CSV again.</p><ul><li>1.24M views</li><li>Synced 2h ago</li><li>Duplicates matched</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
           <article class="cap" data-i="2"><div class="in"><span class="big">03</span><span class="num">Step 3 of 4</span><h3>We check every dollar</h3><p>Every payout shows its math. Caps, minimums and cross-posts are sorted before you ever see the total.</p><ul><li>31,200 ÷ 1,000 × $25</li><li>Cap hit: Olena</li><li>Under min: Diego</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
-          <article class="cap" data-i="3"><div class="in"><span class="big">04</span><span class="num">Step 4 of 4</span><h3>You press pay</h3><p>One button pays everyone in their own currency, tax forms included. You get one invoice and one fee.</p><ul><li>24 creators</li><li>9 countries</li><li>Fee $324 · 5%</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
+          <article class="cap" data-i="3"><div class="in"><span class="big">04</span><span class="num">Step 4 of 4</span><h3>You press pay</h3><p>One button pays everyone in their own currency, tax forms included. You get one invoice and one fee.</p><ul><li>24 creators</li><li>9 countries</li><li>Fee $324 (5%)</li></ul><span class="foot"><span class="dot"></span><span>youpifi<br>for creators</span></span></div></article>
         </div>
         <div class="stage">
           <img class="float f-perch" src="img/pigeon.png" alt="">
@@ -728,12 +778,12 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
             </aside>
             <div class="main">
               <p class="crumbs" data-k="title">Programs / Spring launch</p>
-              <div class="title" data-k="title"><h3>Spring launch</h3><span class="pill green">● Live</span><span class="when">Weekly run · Fri, 14 Mar</span></div>
+              <div class="title" data-k="title"><h3>Spring launch</h3><span class="pill green">● Live</span><span class="when">Weekly run, Fri 14 Mar</span></div>
               <div class="deal" data-k="deal">Pay creators <b>$25 per 1,000 views</b> on videos about our app. Count a cross-post once. Cap $800 each. Pay every Friday.
                 <div class="chips"><span>TikTok</span><span>Reels</span><span>$25 / 1k views</span><span>Cross-posts once</span><span>Cap $800</span><span>Fridays</span></div>
               </div>
               <div class="stats" data-k="stats">
-                <div data-k="views"><small>Views this run</small><b>1.24M</b><small class="src">TikTok + Instagram · synced 2h ago</small></div>
+                <div data-k="views"><small>Views this run</small><b>1.24M</b><small class="src">TikTok + Instagram, synced 2h ago</small></div>
                 <div><small>Creators</small><b>24</b></div>
                 <div><small>Countries</small><b>9</b></div>
                 <div data-k="topay"><small>To pay</small><b>$6,480.00</b></div>
@@ -741,14 +791,14 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
               <table class="tbl" data-k="tbl">
                 <thead><tr><th>Creator</th><th class="hide" data-k="cv">Posts</th><th class="r hide" data-k="cv">Views</th><th class="r" data-k="cm">Payout</th><th class="hide" data-k="cs">Status</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="who"><img src="img/face-00.jpg" alt=""><span>Priya N.<span>@priya.makes · India</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>TikTok</i><i>Reels</i></span></td><td class="r hide" data-k="cv">31,200</td><td data-k="cm" class="r money">$780.00</td><td class="hide" data-k="cs"><span class="pill green">Ready</span></td></tr>
+                  <tr><td><span class="who"><img src="img/face-00.jpg" alt=""><span>Priya N.<span>@priya.makes, India</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>TikTok</i><i>Reels</i></span></td><td class="r hide" data-k="cv">31,200</td><td data-k="cm" class="r money">$780.00</td><td class="hide" data-k="cs"><span class="pill green">Ready</span></td></tr>
                   <tr class="why" data-k="why"><td colspan="5"><div class="box"><span><b>Why $780.00?</b> 31,200 ÷ 1,000 × $25</span><span>✓ Reel of the same video counted once</span><span>✓ Under the $800 cap</span></div></td></tr>
-                  <tr><td><span class="who"><img src="img/face-10.jpg" alt=""><span>Lucas M.<span>@lucas.films · Brazil</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>TikTok</i></span></td><td class="r hide" data-k="cv">24,800</td><td data-k="cm" class="r money">$620.00</td><td class="hide" data-k="cs"><span class="pill green">Ready</span></td></tr>
-                  <tr><td><span class="who"><img src="img/face-02.jpg" alt=""><span>Olena K.<span>@olena.k · Poland</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>TikTok</i><i>Reels</i></span></td><td class="r hide" data-k="cv">41,000</td><td data-k="cm" class="r money">$800.00</td><td class="hide" data-k="cs"><span class="pill butter">Capped</span></td></tr>
-                  <tr><td><span class="who"><img src="img/face-11.jpg" alt=""><span>Diego R.<span>@diego.r · Mexico</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>Reels</i></span></td><td class="r hide" data-k="cv">3,100</td><td data-k="cm" class="r money" style="color:#bbb">—</td><td class="hide" data-k="cs"><span class="pill gray">Under minimum</span></td></tr>
+                  <tr><td><span class="who"><img src="img/face-10.jpg" alt=""><span>Lucas M.<span>@lucas.films, Brazil</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>TikTok</i></span></td><td class="r hide" data-k="cv">24,800</td><td data-k="cm" class="r money">$620.00</td><td class="hide" data-k="cs"><span class="pill green">Ready</span></td></tr>
+                  <tr><td><span class="who"><img src="img/face-02.jpg" alt=""><span>Olena K.<span>@olena.k, Poland</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>TikTok</i><i>Reels</i></span></td><td class="r hide" data-k="cv">41,000</td><td data-k="cm" class="r money">$800.00</td><td class="hide" data-k="cs"><span class="pill butter">Capped</span></td></tr>
+                  <tr><td><span class="who"><img src="img/face-11.jpg" alt=""><span>Diego R.<span>@diego.r, Mexico</span></span></span></td><td class="hide" data-k="cv"><span class="plat"><i>Reels</i></span></td><td class="r hide" data-k="cv">3,100</td><td data-k="cm" class="r money" style="color:#bbb">—</td><td class="hide" data-k="cs"><span class="pill gray">Under minimum</span></td></tr>
                 </tbody>
               </table>
-              <div class="paybar" data-k="pay"><span>24 creators · 9 countries · fee $324.00 · one invoice</span><button type="button">Approve &amp; pay $6,480.00</button></div>
+              <div class="paybar" data-k="pay"><span>24 creators, 9 countries, fee $324.00, one invoice</span><button type="button">Approve &amp; pay $6,480.00</button></div>
             </div>
           </div>
         </div>
@@ -770,7 +820,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
       <article class="prog t-ugc"><div class="ph"><div class="viz v-ugc" aria-hidden="true"><div class="tile"><b>▶ 12.4k</b><i>✓ $150</i></div><div class="tile up"><b>▶ 104k</b><i>✓ $150</i><em>+$100</em></div><div class="tile"><b>▶ 31.8k</b><i>✓ $150</i></div></div></div><div class="bar"><span class="name"><span class="dot"></span>UGC Drops</span><span class="tag">youpifi<br>program</span></div><div class="txt"><p>A fee per approved video, plus a bonus when one takes off.</p><div class="chips"><span>$150 per video</span><span>+$100 at 100k</span><span>max 4 / month</span></div></div></article>
       <article class="prog t-clip"><div class="ph"><div class="viz v-clip" aria-hidden="true"><span class="cap-l">cap $1,000</span><span class="min-l">10k min</span><div class="bars"><i style="--h:18%" class="lo"></i><i style="--h:46%"></i><i style="--h:30%"></i><i style="--h:12%" class="lo"></i><i style="--h:64%"></i><i style="--h:100%" class="hit"></i><i style="--h:38%"></i><i style="--h:55%"></i></div></div></div><div class="bar"><span class="name"><span class="dot"></span>Clip Farm</span><span class="tag">youpifi<br>program</span></div><div class="txt"><p>Per 1,000 views on every clip of your podcast or founder content.</p><div class="chips"><span>$1 / 1k views</span><span>from 10k</span><span>cap $1,000</span></div></div></article>
       <article class="prog t-infl"><div class="ph"><div class="viz v-reel" aria-hidden="true"><div class="split"><span class="paid">30% up front<b>$150 ✓</b></span><span class="due">on publish<b>$350</b></span></div><div class="steps-l"><span>views</span><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 52 H90 L200 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M90 0V60" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/></svg><em>+$10 / 1k after 50k</em></div></div></div><div class="bar"><span class="name"><span class="dot"></span>Reel Deal</span><span class="tag">youpifi<br>program</span></div><div class="txt"><p>A fee per post, part up front, and views on top past a threshold.</p><div class="chips"><span>$500 per post</span><span>30% up front</span><span>+$10 / 1k</span></div></div></article>
-      <article class="prog t-amb"><div class="ph"><div class="viz v-amb" aria-hidden="true"><span><small>Jan</small><b>$400</b><i>✓ 8 posts</i></span><span><small>Feb</small><b>$400</b><i>✓ 8 posts</i></span><span><small>Mar</small><b>$400</b><i>✓ 8 posts</i></span><span><small>Apr</small><b>$400</b><i>✓ 8 posts</i></span><span class=hot><small>May</small><b>$400</b><em>+$500 · 1M</em></span><span><small>Jun</small><b>$400</b><i>✓ 8 posts</i></span></div></div><div class="bar"><span class="name"><span class="dot"></span>Ambassador Era</span><span class="tag">youpifi<br>program</span></div><div class="txt"><p>A monthly retainer for long-term ambassadors, with bonuses.</p><div class="chips"><span>$400 / month</span><span>min 8 posts</span><span>+$500 at 1M</span></div></div></article>
+      <article class="prog t-amb"><div class="ph"><div class="viz v-amb" aria-hidden="true"><span><small>Jan</small><b>$400</b><i>✓ 8 posts</i></span><span><small>Feb</small><b>$400</b><i>✓ 8 posts</i></span><span><small>Mar</small><b>$400</b><i>✓ 8 posts</i></span><span><small>Apr</small><b>$400</b><i>✓ 8 posts</i></span><span class=hot><small>May</small><b>$400</b><em>+$500 at 1M</em></span><span><small>Jun</small><b>$400</b><i>✓ 8 posts</i></span></div></div><div class="bar"><span class="name"><span class="dot"></span>Ambassador Era</span><span class="tag">youpifi<br>program</span></div><div class="txt"><p>A monthly retainer for long-term ambassadors, with bonuses.</p><div class="chips"><span>$400 / month</span><span>min 8 posts</span><span>+$500 at 1M</span></div></div></article>
     </div>
   </div>
 </section>
@@ -789,13 +839,13 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
         <div class="phone-wrap"><span class="blob" aria-hidden="true"></span><p class="pnote" aria-hidden="true"><span>from you, not a stranger</span><span>about two minutes</span><span>no passport scans in your inbox</span><span>their money, their way</span></p><div class="phone">
           <div class="notch"></div>
           <div class="sbar"><b>9:41</b><span>▮▮▮ ◔</span></div>
-          <div class="toast"><span class="tic">₹</span><div><b>+₹65,120.00 received</b><small>Northbay Apps · Spring launch</small></div></div>
+          <div class="toast"><span class="tic">₹</span><div><b>+₹65,120.00 received</b><small>Northbay Apps, Spring launch</small></div></div>
           <div class="scr s0">
             <p class="mbox">‹ Inbox</p>
-            <div class="from"><span class="ava">y</span><div><b>youpifi for Northbay Apps</b><small>to priya@… · now</small></div></div>
+            <div class="from"><span class="ava">y</span><div><b>youpifi for Northbay Apps</b><small>to priya@…, now</small></div></div>
             <h4>You have $780.00 waiting</h4>
             <p class="mtext">Hi Priya, Northbay Apps pays creators in <b>Spring launch</b> through youpifi.</p>
-            <div class="amt"><small>Ready to pay</small><b>$780.00</b><span>31,200 views · 2 videos · TikTok + Reels</span></div>
+            <div class="amt"><small>Ready to pay</small><b>$780.00</b><span>31,200 views, 2 videos, TikTok + Reels</span></div>
             <div class="lines"><div><span>“Unboxing the app in 30s”</span><b>$460.00</b></div><div><span>“3 things I stopped doing”</span><b>$320.00</b></div></div>
             <span class="cta-b">Get my money →</span>
             <p class="fine">No account needed. Takes about 3 minutes.</p>
@@ -820,10 +870,10 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
           <div class="scr s3">
             <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
             <h4>How do you want to get paid?</h4>
-            <div class="opt on"><span class="r"></span><div><b>UPI</b><small>Instant · INR · popular in India</small></div></div>
-            <div class="opt"><span class="r"></span><div><b>Bank transfer (IMPS)</b><small>Same day · INR</small></div></div>
-            <div class="opt"><span class="r"></span><div><b>Debit card</b><small>Instant · Visa or Mastercard</small></div></div>
-            <div class="opt"><span class="r"></span><div><b>USD account abroad</b><small>1–2 days · SWIFT</small></div></div>
+            <div class="opt on"><span class="r"></span><div><b>UPI</b><small>Instant in INR, popular in India</small></div></div>
+            <div class="opt"><span class="r"></span><div><b>Bank transfer (IMPS)</b><small>Same day, INR</small></div></div>
+            <div class="opt"><span class="r"></span><div><b>Debit card</b><small>Instant, Visa or Mastercard</small></div></div>
+            <div class="opt"><span class="r"></span><div><b>USD account abroad</b><small>1–2 days, SWIFT</small></div></div>
             <span class="cta-b">Get $780.00 → ₹65,120</span>
           </div>
         </div></div>
@@ -840,61 +890,46 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
     <div class="mor-head">
       <div><span class="label">Merchant of record</span>
       <h2 class="display">Legally, <em>we</em> pay<br>your creators.</h2></div>
-      <p>As merchant of record, youpifi is the legal party that pays your creators. <b>You sign one agreement with us and pay one invoice per run.</b> We sign with each creator, check who they are, pay them and handle the tax paperwork that comes with it.</p>
+      <p>youpifi is the merchant of record: the company that signs with, checks and pays every creator. You sign one agreement with us and pay one invoice per run.</p>
     </div>
 
-    <div class="mcomp">
-      <figure class="mpanel off">
-        <figcaption><span>Without a merchant of record</span></figcaption>
-        <svg viewBox="0 0 560 470" class="mdia" role="img" aria-label="Without a merchant of record your brand has a separate contract, form and payout with every creator"><line x1="280" y1="240" x2="335.6" y2="66.1" class="wl"/><line x1="280" y1="240" x2="432.0" y2="112.7" class="wl"/><line x1="280" y1="240" x2="487.7" y2="193.4" class="wl"/><line x1="280" y1="240" x2="487.7" y2="286.6" class="wl"/><line x1="280" y1="240" x2="432.0" y2="367.3" class="wl"/><line x1="280" y1="240" x2="335.6" y2="413.9" class="wl"/><line x1="280" y1="240" x2="224.4" y2="413.9" class="wl"/><line x1="280" y1="240" x2="128.0" y2="367.3" class="wl"/><line x1="280" y1="240" x2="72.3" y2="286.6" class="wl"/><line x1="280" y1="240" x2="72.3" y2="193.4" class="wl"/><line x1="280" y1="240" x2="128.0" y2="112.7" class="wl"/><line x1="280" y1="240" x2="224.4" y2="66.1" class="wl"/><g transform="translate(311.2 142.6) rotate(-8)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">contract</text></g><g transform="translate(335.6 66.1)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#ffb5d6" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">PN</text></g><g transform="translate(365.1 168.7) rotate(6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">W-8BEN</text></g><g transform="translate(432.0 112.7)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#fff59a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">LS</text></g><g transform="translate(396.3 213.9) rotate(-4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">invoice</text></g><g transform="translate(487.7 193.4)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#9ee35a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">OK</text></g><g transform="translate(396.3 266.1) rotate(9)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">1099</text></g><g transform="translate(487.7 286.6)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#f6a6ec" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">KT</text></g><g transform="translate(365.1 311.3) rotate(-6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">IBAN?</text></g><g transform="translate(432.0 367.3)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#cfe0ff" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">MR</text></g><g transform="translate(311.2 337.4) rotate(4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">DAC7</text></g><g transform="translate(335.6 413.9)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#ffd8b8" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">AW</text></g><g transform="translate(248.8 337.4) rotate(-8)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">contract</text></g><g transform="translate(224.4 413.9)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#c9f2c0" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">NB</text></g><g transform="translate(194.9 311.3) rotate(6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">W-9</text></g><g transform="translate(128.0 367.3)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#fff" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#161513" class="ci">LF</text></g><g transform="translate(163.7 266.1) rotate(-4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">invoice</text></g><g transform="translate(72.3 286.6)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#ffb5d6" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">MS</text></g><g transform="translate(163.7 213.9) rotate(9)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">KYC</text></g><g transform="translate(72.3 193.4)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#fff59a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">SR</text></g><g transform="translate(194.9 168.7) rotate(-6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">1042-S</text></g><g transform="translate(128.0 112.7)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#9ee35a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">JP</text></g><g transform="translate(248.8 142.6) rotate(4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">receipt</text></g><g transform="translate(224.4 66.1)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#e8dcff" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">DO</text></g><circle cx="280" cy="240" r="44" fill="#161513"/><text x="280" y="247" text-anchor="middle" class="bn">You</text></svg>
-        <div class="tally"><div><b>140</b><span>contracts</span></div><div><b>140</b><span>tax forms</span></div><div><b>140</b><span>transfers</span></div><div><b>yours</b><span>the liability</span></div></div>
-      </figure>
-      <figure class="mpanel on">
-        <figcaption><span>With youpifi</span></figcaption>
-        <svg viewBox="0 0 560 470" class="mdia" role="img" aria-label="With youpifi your brand has one contract with youpifi, and youpifi pays every creator"><line x1="269.2" y1="181.0" x2="305.0" y2="70.7" class="yl"/><line x1="286.4" y1="189.8" x2="354.6" y2="96.0" class="yl"/><line x1="300.2" y1="203.6" x2="394.0" y2="135.4" class="yl"/><line x1="309.0" y1="220.8" x2="419.3" y2="185.0" class="yl"/><line x1="312.0" y1="240.0" x2="428.0" y2="240.0" class="yl"/><line x1="309.0" y1="259.2" x2="419.3" y2="295.0" class="yl"/><line x1="300.2" y1="276.4" x2="394.0" y2="344.6" class="yl"/><line x1="286.4" y1="290.2" x2="354.6" y2="384.0" class="yl"/><line x1="269.2" y1="299.0" x2="305.0" y2="409.3" class="yl"/><line x1="50" y1="240" x2="250" y2="240" class="ml"/><g transform="translate(150.0 204)"><rect x="-44" y="-13" width="88" height="26" rx="13" fill="#161513"/><text y="5" text-anchor="middle" class="mt">1 contract</text></g><g transform="translate(150.0 276)"><rect x="-40" y="-13" width="80" height="26" rx="13" fill="#161513"/><text y="5" text-anchor="middle" class="mt">1 invoice</text></g><g transform="translate(313.3 45.0)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#ffb5d6" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">PN</text></g><g transform="translate(370.5 74.2)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#fff" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">LS</text></g><g transform="translate(415.8 119.5)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#9ee35a" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">OK</text></g><g transform="translate(445.0 176.7)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#f6a6ec" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">KT</text></g><g transform="translate(455.0 240.0)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#cfe0ff" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">MR</text></g><g transform="translate(445.0 303.3)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#ffd8b8" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">AW</text></g><g transform="translate(415.8 360.5)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#c9f2c0" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">NB</text></g><g transform="translate(370.5 405.8)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#fff" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#161513" class="ci">LF</text></g><g transform="translate(313.3 435.0)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#ffb5d6" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">MS</text></g><g transform="translate(518 240)"><rect x="-30" y="-14" width="60" height="28" rx="14" fill="#161513"/><text y="5" text-anchor="middle" class="mt">+131</text></g><circle cx="50" cy="240" r="38" fill="#161513"/><text x="50" y="246" text-anchor="middle" class="bn s">You</text><circle cx="250" cy="240" r="58" fill="#1a35b4"/><circle cx="250" cy="240" r="58" fill="none" stroke="#fff59a" stroke-width="5" stroke-dasharray="0 9.1" stroke-linecap="round"/><text x="250" y="243" text-anchor="middle" class="yn">youpifi</text><text x="250" y="262" text-anchor="middle" class="ys">MERCHANT OF RECORD</text></svg>
-        <div class="tally"><div><b>1</b><span>contract</span></div><div><b>0</b><span>tax forms</span></div><div><b>1</b><span>transfer</span></div><div><b>ours</b><span>the liability</span></div></div>
-      </figure>
+    <div class="scheme">
+      <span class="tagm">How the money and the papers move</span>
+      <div class="sch">
+        <div class="sch-doc"><span class="tape"></span><div class="paper"><small>SERVICE AGREEMENT</small><b>Your brand<br>and youpifi</b><i></i><i></i><i></i><i></i><i></i><i></i><span class="sig">Hannah W.</span></div></div>
+        <div class="sch-link l1"><svg viewBox="0 0 150 250" preserveAspectRatio="none" aria-hidden="true"><path d="M8 92 C50 56 100 56 142 84 M128 82.8 L142 84 L135.5 71.6"/></svg><svg class="back" viewBox="0 0 150 250" preserveAspectRatio="none" aria-hidden="true"><path d="M142 176 C100 210 50 210 10 182"/><path d="M23.9 183.5 L10 182 L16.2 194.5" style="stroke-dasharray:none"/></svg><span class="hw t1">one transfer<br>per run</span><span class="hw t2">one invoice<br>+ reports</span></div>
+        <div class="sch-stamp"><div><b>youpifi</b><small>MERCHANT OF RECORD</small><hr><span class="hw">signs, checks,<br>pays and files</span></div></div>
+        <div class="sch-link l2"><svg viewBox="0 0 150 250" preserveAspectRatio="none" aria-hidden="true"><path d="M8 92 C50 56 100 56 142 84 M128 82.8 L142 84 L135.5 71.6"/></svg><svg class="back" viewBox="0 0 150 250" preserveAspectRatio="none" aria-hidden="true"><path d="M142 176 C100 210 50 210 10 182"/><path d="M23.9 183.5 L10 182 L16.2 194.5" style="stroke-dasharray:none"/></svg><span class="hw t1">paid their<br>way</span><span class="hw t2">tax forms,<br>receipts</span></div>
+        <div class="sch-crew"><span class="mst" style="--bg:#ffb5d6;--fg:#c8005a;left:0%;top:2%;--r:-6deg"><span><b>Priya</b><em>+₹65,120</em><small>India, UPI</small></span></span><span class="mst" style="--bg:#fff;--fg:#1a35b4;left:36%;top:-4%;--r:5deg"><span><b>Lucas</b><em>+R$3,100</em><small>Brazil, Pix</small></span></span><span class="mst" style="--bg:#9ee35a;--fg:#20382a;left:64%;top:16%;--r:-3deg"><span><b>Olena</b><em>+zł3,200</em><small>Poland, BLIK</small></span></span><span class="mst" style="--bg:#161513;--fg:#fff59a;left:8%;top:40%;--r:4deg"><span><b>Kenji</b><em>+¥88,000</em><small>Japan, Zengin</small></span></span><span class="mst" style="--bg:#f6a6ec;--fg:#82091c;left:46%;top:42%;--r:-5deg"><span><b>Aisha</b><em>+KSh 52k</em><small>Kenya, M-Pesa</small></span></span><span class="mst" style="--bg:#ffd8b8;--fg:#c8005a;left:24%;top:72%;--r:-2deg"><span><b>Noah</b><em>+$450</em><small>US, ACH</small></span></span><span class="hw more">+134 more</span></div>
+      </div>
+      <div class="sch-cap">
+        <div><span class="n">1</span><h3>You</h3><p>Sign one agreement with youpifi and pay one invoice per run. That’s your whole stack.</p></div>
+        <div><span class="n">2</span><h3>youpifi</h3><p>Signs with every creator, checks who they are, pays them and files the tax forms. Legally, the payer is us.</p></div>
+        <div><span class="n">3</span><h3>Your creators</h3><p>Get paid in their own currency, on the rail they already use, with a receipt every time.</p></div>
+      </div>
     </div>
 
-    <div class="paper-head">
-      <h3>The paperwork, and who files it now.</h3>
-      <p>none of it lands on your desk ↓</p>
-    </div>
-    <div class="papers">
-      <article class="pdoc pd1"><div class="form"><span>EU · Directive 2021/514</span><span>yearly</span></div><span class="pok">FILED<small>BY YOUPIFI</small></span>
-        <h4><mark>DAC7</mark> report</h4>
-        <p>EU rule for platforms that pay people for services. When it applies to a creator, we report their yearly income and payouts to the tax office as the platform operator and send them their copy.</p>
-        <dl><dt>who files</dt><dd>youpifi</dd><dt>creator gets</dt><dd>copy of their data</dd><dt>you</dt><dd>nothing to do</dd></dl></article>
-      <article class="pdoc pd2"><div class="form"><span>US · IRS</span><span>onboarding</span></div><span class="pok">COLLECTED<small>BY YOUPIFI</small></span>
-        <h4>W-8BEN / W-9</h4>
-        <p>Every creator fills in the right tax form when they sign up. We check it and remind them when it expires after three years.</p>
-        <dl><dt>who collects</dt><dd>youpifi</dd><dt>you</dt><dd>never chase a form</dd></dl></article>
-      <article class="pdoc pd3"><div class="form"><span>US · IRS</span><span>year-end</span></div><span class="pok">FILED<small>BY YOUPIFI</small></span>
-        <h4>1099-NEC / 1042-S</h4>
-        <p>US year-end forms for the creators who need them. We file them and send each creator a copy.</p>
-        <dl><dt>who files</dt><dd>youpifi</dd><dt>creator gets</dt><dd>their form by mail or email</dd></dl></article>
-      <article class="pdoc pd4"><div class="form"><span>VAT · invoices</span><span>every run</span></div><span class="pok" style="--sc:#1a35b4">ISSUED<small>BY YOUPIFI</small></span>
-        <h4>Invoices &amp; VAT</h4>
-        <p>You get one invoice per run with VAT set up correctly for your country. Each creator gets a self-billed invoice or receipt for every payout.</p>
-        <dl><dt>you get</dt><dd>1 invoice per run</dd><dt>creator gets</dt><dd>a receipt per payout</dd></dl></article>
-      <article class="pdoc pd5"><div class="form"><span>contracts</span><span>once</span></div><span class="pok" style="--sc:#1a35b4">SIGNED<small>WITH YOUPIFI</small></span>
-        <h4>Creator agreements</h4>
-        <p>Creators sign youpifi's terms once, in their own language. Your brief, rates and caps live in the program, not in 140 separate contracts.</p>
-        <dl><dt>you sign</dt><dd>1 agreement with us</dd><dt>creator signs</dt><dd>1 agreement with us</dd></dl></article>
-      <article class="pdoc pd6"><div class="form"><span>KYC · AML</span><span>before 1st payout</span></div><span class="pok" style="--sc:#c8005a">CHECKED<small>BY YOUPIFI</small></span>
-        <h4>ID &amp; sanctions</h4>
-        <p>We check every creator's identity and screen them against sanctions lists before the first payout, then again on every run.</p>
-        <dl><dt>who checks</dt><dd>youpifi</dd><dt>you see</dt><dd>a green tick</dd></dl></article>
-    </div>
+    <div class="mail-head"><h3>The paperwork,<br>sent for you.</h3><span class="hw">by pigeon, on time ↓</span></div>
+    <div class="mail"><article class="env-card"><div class="env" style="--c:#fff59a;--r:-1.6deg;--sc:#ffb5d6;--st:#c8005a"><svg class="flap" viewBox="0 0 432 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L216 128 L432 0" fill="#000" fill-opacity=".045" stroke="#161513" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="from"><span class="lbl">FROM</span><b>youpifi</b></div><div class="pm"><svg viewBox="0 0 150 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#161513" stroke-opacity=".55" stroke-width="2"/><circle cx="38" cy="38" r="27" fill="none" stroke="#161513" stroke-opacity=".35" stroke-width="1"/><path d="M76 24q9-6 18 0t18 0t18 0t18 0M76 38q9-6 18 0t18 0t18 0t18 0M76 52q9-6 18 0t18 0t18 0t18 0" fill="none" stroke="#161513" stroke-opacity=".45" stroke-width="2"/></svg><span>JAN 31</span></div><span class="est"><span><b>DAC7</b><small>youpifi</small></span></span><div class="to"><span class="lbl">TO</span><span class="hw">EU tax office</span></div></div><h4>DAC7 report</h4><p>Where DAC7 applies, we report each creator’s yearly income as the platform operator and send them a copy.</p></article><article class="env-card"><div class="env" style="--c:#ffffff;--r:1.2deg;--sc:#9ee35a;--st:#20382a"><svg class="flap" viewBox="0 0 432 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L216 128 L432 0" fill="#000" fill-opacity=".045" stroke="#161513" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="from"><span class="lbl">FROM</span><b>each creator</b></div><div class="pm"><svg viewBox="0 0 150 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#161513" stroke-opacity=".55" stroke-width="2"/><circle cx="38" cy="38" r="27" fill="none" stroke="#161513" stroke-opacity=".35" stroke-width="1"/><path d="M76 24q9-6 18 0t18 0t18 0t18 0M76 38q9-6 18 0t18 0t18 0t18 0M76 52q9-6 18 0t18 0t18 0t18 0" fill="none" stroke="#161513" stroke-opacity=".45" stroke-width="2"/></svg><span>SIGN UP</span></div><span class="est"><span><b>W-8</b><small>youpifi</small></span></span><div class="to"><span class="lbl">TO</span><span class="hw">youpifi</span></div></div><h4>W-8BEN and W-9</h4><p>Creators fill in the right form when they join. We check it and renew it before it expires.</p></article><article class="env-card"><div class="env" style="--c:#ffb5d6;--r:-.8deg;--sc:#1a35b4;--st:#fff59a"><svg class="flap" viewBox="0 0 432 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L216 128 L432 0" fill="#000" fill-opacity=".045" stroke="#161513" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="from"><span class="lbl">FROM</span><b>youpifi</b></div><div class="pm"><svg viewBox="0 0 150 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#161513" stroke-opacity=".55" stroke-width="2"/><circle cx="38" cy="38" r="27" fill="none" stroke="#161513" stroke-opacity=".35" stroke-width="1"/><path d="M76 24q9-6 18 0t18 0t18 0t18 0M76 38q9-6 18 0t18 0t18 0t18 0M76 52q9-6 18 0t18 0t18 0t18 0" fill="none" stroke="#161513" stroke-opacity=".45" stroke-width="2"/></svg><span>JAN 31</span></div><span class="est"><span><b>1099</b><small>youpifi</small></span></span><div class="to"><span class="lbl">TO</span><span class="hw">IRS + creator</span></div></div><h4>1099-NEC and 1042-S</h4><p>US year-end forms for the creators who need them, filed by us, copies sent to them.</p></article><article class="env-card"><div class="env" style="--c:#9ee35a;--r:1deg;--sc:#161513;--st:#9ee35a"><svg class="flap" viewBox="0 0 432 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L216 128 L432 0" fill="#000" fill-opacity=".045" stroke="#161513" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="from"><span class="lbl">FROM</span><b>youpifi</b></div><div class="pm"><svg viewBox="0 0 150 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#161513" stroke-opacity=".55" stroke-width="2"/><circle cx="38" cy="38" r="27" fill="none" stroke="#161513" stroke-opacity=".35" stroke-width="1"/><path d="M76 24q9-6 18 0t18 0t18 0t18 0M76 38q9-6 18 0t18 0t18 0t18 0M76 52q9-6 18 0t18 0t18 0t18 0" fill="none" stroke="#161513" stroke-opacity=".45" stroke-width="2"/></svg><span>EVERY RUN</span></div><span class="est"><span><b>INV</b><small>youpifi</small></span></span><div class="to"><span class="lbl">TO</span><span class="hw">your finance team</span></div></div><h4>One invoice per run</h4><p>VAT set up for your country. Creators get a receipt for every payout.</p></article><article class="env-card"><div class="env" style="--c:#e8dcff;--r:-1.3deg;--sc:#82091c;--st:#f6a6ec"><svg class="flap" viewBox="0 0 432 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L216 128 L432 0" fill="#000" fill-opacity=".045" stroke="#161513" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="from"><span class="lbl">FROM</span><b>youpifi</b></div><div class="pm"><svg viewBox="0 0 150 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#161513" stroke-opacity=".55" stroke-width="2"/><circle cx="38" cy="38" r="27" fill="none" stroke="#161513" stroke-opacity=".35" stroke-width="1"/><path d="M76 24q9-6 18 0t18 0t18 0t18 0M76 38q9-6 18 0t18 0t18 0t18 0M76 52q9-6 18 0t18 0t18 0t18 0" fill="none" stroke="#161513" stroke-opacity=".45" stroke-width="2"/></svg><span>ONCE</span></div><span class="est"><span><b>SIGN</b><small>youpifi</small></span></span><div class="to"><span class="lbl">TO</span><span class="hw">each creator</span></div></div><h4>Creator agreements</h4><p>Signed once with youpifi, in the creator’s language. No 140 contracts on your side.</p></article><article class="env-card"><div class="env" style="--c:#ffd8b8;--r:.7deg;--sc:#20382a;--st:#9ee35a"><svg class="flap" viewBox="0 0 432 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L216 128 L432 0" fill="#000" fill-opacity=".045" stroke="#161513" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="from"><span class="lbl">FROM</span><b>youpifi</b></div><div class="pm"><svg viewBox="0 0 150 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#161513" stroke-opacity=".55" stroke-width="2"/><circle cx="38" cy="38" r="27" fill="none" stroke="#161513" stroke-opacity=".35" stroke-width="1"/><path d="M76 24q9-6 18 0t18 0t18 0t18 0M76 38q9-6 18 0t18 0t18 0t18 0M76 52q9-6 18 0t18 0t18 0t18 0" fill="none" stroke="#161513" stroke-opacity=".45" stroke-width="2"/></svg><span>PAYOUT 1</span></div><span class="est"><span><b>KYC</b><small>youpifi</small></span></span><div class="to"><span class="lbl">TO</span><span class="hw">compliance desk</span></div></div><h4>ID and sanctions</h4><p>Identity checked and sanctions lists screened before the first payout, then on every run.</p></article></div>
 
-    <div class="ycal">
-      <span class="t">Year-end,<br>handled</span>
-      <div class="ev"><b>Dec 31</b><span>Year closes. Statements ready for every creator.</span></div>
-      <div class="ev"><b>Jan 31</b><span>DAC7 reports filed. 1099-NEC sent to US creators.</span></div>
-      <div class="ev"><b>Mar 15</b><span>1042-S filed for non-US creators with US-source income.</span></div>
-      <div class="ev"><b>Any day</b><span>You download the year's report in one click.</span></div>
+    <div class="legal">
+      <div>
+        <span class="label">Transparency</span>
+        <h3>Read the legal side.<br>It’s short.</h3>
+        <ol>
+          <li><span class="n">1</span><b>You buy a service from youpifi.</b><p>One B2B agreement. We invoice you per run, with VAT set up for your country.</p></li>
+          <li><span class="n">2</span><b>We engage every creator.</b><p>Creators sign youpifi’s terms as independent contractors. We pay them, so we are the payer of record.</p></li>
+          <li><span class="n">3</span><b>We report it.</b><p>As the payer, we file DAC7, 1099 and 1042-S where they apply, and keep the records for audits.</p></li>
+        </ol>
+        <a class="ask" href="#book">Questions about the model? Talk to our legal team →</a>
+      </div>
+      <div class="folder">
+        <svg class="clip" viewBox="0 0 34 96" aria-hidden="true"><path d="M10 30V76Q10 90 22 90Q32 90 32 76V18Q32 4 18 4Q4 4 4 18V70" fill="none" stroke="#9aa0a8" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="docs"><a class="ldoc" href="#book"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2H20L28 10V36H2Z" fill="#fff" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M20 2V10H28" fill="none" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M8 18H22M8 24H22M8 30H16" stroke="#1a35b4" stroke-width="2" stroke-linecap="round"/></svg><span><b>Merchant of record agreement</b><small>What youpifi does for your brand</small></span><span class="meta">PDF, 9 pages</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4H12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ldoc" href="#book"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2H20L28 10V36H2Z" fill="#fff" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M20 2V10H28" fill="none" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M8 18H22M8 24H22M8 30H16" stroke="#1a35b4" stroke-width="2" stroke-linecap="round"/></svg><span><b>Creator terms</b><small>What every creator signs with us</small></span><span class="meta">PDF, 7 pages</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4H12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ldoc" href="#book"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2H20L28 10V36H2Z" fill="#fff" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M20 2V10H28" fill="none" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M8 18H22M8 24H22M8 30H16" stroke="#1a35b4" stroke-width="2" stroke-linecap="round"/></svg><span><b>How we handle DAC7</b><small>A plain-English explainer</small></span><span class="meta">Article, 4 min</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4H12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ldoc" href="#book"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2H20L28 10V36H2Z" fill="#fff" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M20 2V10H28" fill="none" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M8 18H22M8 24H22M8 30H16" stroke="#1a35b4" stroke-width="2" stroke-linecap="round"/></svg><span><b>Data processing agreement</b><small>GDPR and our sub-processors</small></span><span class="meta">PDF, 11 pages</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4H12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ldoc" href="#book"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2H20L28 10V36H2Z" fill="#fff" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M20 2V10H28" fill="none" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M8 18H22M8 24H22M8 30H16" stroke="#1a35b4" stroke-width="2" stroke-linecap="round"/></svg><span><b>KYC and sanctions policy</b><small>Who we check, and how</small></span><span class="meta">PDF, 5 pages</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4H12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="ldoc" href="#book"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2H20L28 10V36H2Z" fill="#fff" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M20 2V10H28" fill="none" stroke="#161513" stroke-width="2" stroke-linejoin="round"/><path d="M8 18H22M8 24H22M8 30H16" stroke="#1a35b4" stroke-width="2" stroke-linecap="round"/></svg><span><b>Sample invoice and payout report</b><small>Exactly what you get after a run</small></span><span class="meta">PDF, 2 pages</span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4H12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+        <span class="hw">read before you sign ✓</span>
+      </div>
     </div>
-    <p class="mor-fine">Which forms apply depends on where a creator lives and how they work. We work that out for each one, so you don't have to.</p>
+    <p class="mor-fine">Which forms apply depends on where a creator lives and how they work. We work that out for each one.</p>
   </div>
 </section>
 
@@ -909,10 +944,10 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
     <div class="bento">
       <article class="bx b1"><div class="vis"><div class="forms"><div class="f2"></div><div class="f1"><b>Form W-8BEN</b><i></i><i></i><i></i><i></i></div><span class="filed">FILED<small>BY YOUPIFI</small></span></div></div><span class="who-tag">For you</span><h3>No tax homework</h3><p>We collect W-8BEN and W-9 forms, check identities and file the reports. You never chase a form.</p></article>
       <article class="bx b2"><div class="vis"><span class="price-big">5%<sup>max</sup></span></div><span class="who-tag">For you</span><h3>A fee you can explain</h3><p>Up to 5% of each payout, lower as your volume grows. No setup fee, no seats.</p></article>
-      <article class="bx b3"><div class="vis"><div class="inv"><p class="h">Invoice · Run #18</p><div><span>24 creators</span><span>$6,480.00</span></div><div><span>youpifi fee</span><span>$324.00</span></div><div class="t"><span>Total</span><span>$6,804.00</span></div><div class="pdf"><span>PDF ready</span><span>↓</span></div></div></div><span class="who-tag">For you</span><h3>One invoice per run</h3><p>Twenty-four creators, nine currencies, one line in your books.</p></article>
+      <article class="bx b3"><div class="vis"><div class="inv"><p class="h">Invoice for run #18</p><div><span>24 creators</span><span>$6,480.00</span></div><div><span>youpifi fee</span><span>$324.00</span></div><div class="t"><span>Total</span><span>$6,804.00</span></div><div class="pdf"><span>PDF ready</span><span>↓</span></div></div></div><span class="who-tag">For you</span><h3>One invoice per run</h3><p>Twenty-four creators, nine currencies, one line in your books.</p></article>
       <article class="bx b4"><div class="vis"><div class="rails-mini"><span>SEPA <em>Europe</em></span><span>UPI <em>India</em></span><span>Pix <em>Brazil</em></span></div></div><span class="who-tag">For your creators</span><h3>Paid their way</h3><p>Bank, card or the local app they already use, in their own currency.</p></article>
       <article class="bx b5"><div class="vis"><div class="chat"><p class="in"><small>Priya</small>Hi! When does the March payout land?</p><p class="out"><small>youpifi</small>Friday, Priya. Your March statement is in your inbox.</p></div></div><span class="who-tag">For your creators</span><h3>Real people answer</h3><p>Creators ask us, not your team. Usually within a few hours.</p></article>
-      <article class="bx b6"><div class="vis"><div class="stmt"><small>Earnings 2026 · Priya N.</small><b>$9,360.00</b><span>12 payouts · 3 brands</span><i>for my accountant ✓</i></div></div><span class="who-tag">For your creators</span><h3>Papers in order</h3><p>Every payout comes with a receipt, and a yearly statement they can hand to their accountant.</p></article>
+      <article class="bx b6"><div class="vis"><div class="stmt"><small>Priya N., earnings 2026</small><b>$9,360.00</b><span>12 payouts from 3 brands</span><i>for my accountant ✓</i></div></div><span class="who-tag">For your creators</span><h3>Papers in order</h3><p>Every payout comes with a receipt, and a yearly statement they can hand to their accountant.</p></article>
     </div>
   </div>
 </section>
@@ -971,7 +1006,7 @@ const cards=[...tour.querySelectorAll('.cap')],bars=[...tour.querySelectorAll('.
 const call=tour.querySelector('.callout'),callTxt=call.querySelector('span'),btn=app.querySelector('.paybar button'),btnTxt=btn.textContent;
 const MAP=[['title','deal'],['stats','views','tbl','cv'],['tbl','why','cs','cm'],['stats','topay','tbl','cm','pay']];
 const NOTE=[['deal','just type it like a DM','above'],['views','synced on its own','right'],['why','the math for every dollar','above'],['pay','one click, 24 people paid','aboveR']];
-const mq=matchMedia('(max-width:900px)');let cur=-1,t;
+const mq=matchMedia('(max-width:900px)');let cur=-1,t;const col=document.createElement('div');col.className='colhl';app.querySelector('.main').prepend(col);
 function off(el){let x=0,y=0;while(el&&el!==stage){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}}
 function place(i){const [k,txt,where]=NOTE[i];const el=app.querySelector('[data-k="'+k+'"]');const target=k==='pay'?btn:el;
   callTxt.textContent=txt;call.classList.remove('show','flip');const o=off(target),w=target.offsetWidth,h=target.offsetHeight,cw=call.offsetWidth;
@@ -982,8 +1017,11 @@ function set(i){if(i===cur)return;cur=i;tour.dataset.step=i;
   cards.forEach((c,j)=>{c.classList.toggle('now',j===i);c.classList.toggle('past',j<i);c.classList.toggle('old',j<i-1)});
   bars.forEach((b,j)=>b.classList.toggle('on',j<=i));count.textContent='0'+(i+1)+' / 04';
   clearTimeout(t);btn.classList.remove('paid');btn.textContent=btnTxt;
-  if(i===3)t=setTimeout(()=>{btn.classList.add('paid');btn.textContent='✓ Paid · 24 creators'},1400);
-  if(mq.matches)caps.style.setProperty('--caph',cards[i].offsetHeight+'px');else place(i)}
+  if(i===3)t=setTimeout(()=>{btn.classList.add('paid');btn.textContent='✓ 24 creators paid'},1400);
+  hl();if(mq.matches)caps.style.setProperty('--caph',cards[i].offsetHeight+'px');else place(i)}
+function hl(){const m=app.querySelector('.main'),cells=[...app.querySelectorAll('.tbl td.on,.tbl th.on')].filter(c=>c.offsetParent&&c.offsetWidth);if(!cells.length){col.classList.remove('show');return}
+  const om=off(m);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;cells.forEach(c=>{const o=off(c);x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+c.offsetWidth);y1=Math.max(y1,o.y+c.offsetHeight)});
+  Object.assign(col.style,{left:(x0-om.x)+'px',top:(y0-om.y)+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});col.classList.add('show')}
 function fit(){stage.style.zoom='';if(mq.matches)return;const h=stage.offsetHeight,avail=innerHeight-70;stage.style.zoom=h>avail?(avail/h).toFixed(3):''}
 function onScroll(){if(mq.matches){const line=innerHeight*.5;let best=0;
     ['deal','stats','why','pay'].forEach((k,i)=>{if(app.querySelector('[data-k="'+k+'"]').getBoundingClientRect().top<line)best=i});set(best);return}

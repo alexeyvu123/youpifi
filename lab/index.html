@@ -32,54 +32,51 @@ a{color:inherit}
 .mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:-.06em;color:#fff;text-decoration:none}
 .mark img{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px}
 .top nav{display:flex;gap:6px;align-items:center}
-.top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
-.top nav a:hover{background:rgba(255,255,255,.18)}
-.top nav a.pill{background:#fff;color:var(--ink)}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
+.top nav a:hover{background:rgba(0,0,0,.07)}
+.top nav a.pill{background:var(--ink);color:#fff}
 .top nav a.pill:hover{background:var(--yellow)}
 @media(max-width:760px){.top nav a:not(.pill){display:none}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;z-index:3;min-height:max(760px,100svh);background:#8fb6e0;overflow-x:clip;color:#fff}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hx,85%) 100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,45,105,.5),rgba(12,45,105,.18) 42%,transparent 62%),linear-gradient(180deg,rgba(12,45,105,.25),transparent 30%);pointer-events:none;z-index:1}
-.receipt{position:absolute;z-index:6;left:calc(50% + 160px);bottom:-80px;width:310px;rotate:-3deg;filter:drop-shadow(0 26px 30px rgba(20,30,20,.28))}
-.receipt .paper{background:#fbfaf6;color:#1c1b18;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.5;padding:20px 22px 30px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x}
-.receipt .hd{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
-.receipt .sub{color:#8a877e;font-size:11px;margin-bottom:10px}
-.receipt .row{display:grid;grid-template-columns:1fr 34px 46px 76px;gap:4px;padding:5px 0;border-top:1px dashed #d4d1c8}
-.receipt .row span:nth-child(2),.receipt .row span:nth-child(3){color:#8a877e}
-.receipt .row span:last-child{text-align:right;font-weight:600}
-.receipt .tot{display:flex;justify-content:space-between;border-top:2px solid #1c1b18;margin-top:6px;padding-top:8px;font-weight:700;font-size:14px}
-.receipt .mark{position:absolute;right:14px;top:34px;font-size:24px!important;border:3px solid #d61f37;color:#d61f37;font-family:"Inter Tight";font-weight:800;font-size:30px;letter-spacing:.08em;padding:2px 12px;border-radius:6px;rotate:-14deg;opacity:.88;mix-blend-mode:multiply}
-.receipt .mark small{display:block;font-size:9px;letter-spacing:.12em;text-align:center;margin-top:-2px}
-@media(max-width:900px){.receipt{left:auto;right:12px;bottom:-110px;width:280px;rotate:-3deg}.receipt .row{grid-template-columns:1fr 30px 42px 70px}}
-.hero h1{text-shadow:0 2px 30px rgba(8,30,80,.25)}
-.hero-copy{position:relative;z-index:5;padding-top:clamp(110px,14vh,150px)}
-.hero h1{font-size:clamp(60px,8.4vw,124px)}
-.hero .lead{margin-top:28px;max-width:470px;font-size:clamp(18px,1.5vw,21px);line-height:1.35;font-weight:600;text-shadow:0 1px 12px rgba(10,40,90,.25)}
+/* ---------- hero (Pinterest-style spread) ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:max(780px,100svh);background:var(--yellow);color:var(--ink)}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:84% 100%}
+.hero-photo::after{content:"";position:absolute;inset:0 0 auto;height:160px;background:linear-gradient(rgba(10,40,100,.35),transparent)}
+.hero-side{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(20px,3.2vw,48px) clamp(36px,5vh,56px)}
+.pay-stamps{position:absolute;inset:96px 0 auto -90px;height:min(52vh,480px);pointer-events:none}
+.ps{position:absolute;left:calc(var(--x) * var(--sx,1));top:var(--y);rotate:var(--r);animation:drop .7s cubic-bezier(.2,1.3,.35,1) both;animation-delay:var(--d);pointer-events:auto}
+.ps .stamp{--hole:var(--yellow)}
+.ps .stamp>span{min-width:0;padding:9px 12px 8px;gap:7px}
+.ps .stamp b{font-size:clamp(17px,1.55vw,24px);line-height:.9;letter-spacing:-.045em}
+.ps .stamp b em{font-style:normal;display:block;opacity:.9}
+.ps .stamp small{font-size:8px;gap:10px}
+.ps .stamp small .dot{width:15px;height:15px}.ps .stamp small .dot::after{width:6px;height:6px}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(1.15) rotate(8deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ps{animation:none}}
+.hero-pigeon{position:absolute;z-index:3;width:clamp(110px,10vw,150px);left:-70px;top:calc(96px + min(52vh,480px) * .5);filter:drop-shadow(0 14px 18px rgba(0,0,0,.25));pointer-events:none}
+.hero h1{font-size:clamp(52px,5.6vw,92px);position:relative;z-index:2}
+.hero .lead{margin-top:20px;max-width:520px;font-size:clamp(18px,1.4vw,21px);line-height:1.35;font-weight:700;position:relative;z-index:2}
+.hero .btns{position:relative;z-index:2}
+.hero .count{position:absolute;right:clamp(20px,3.2vw,48px);top:110px;text-align:right;font-weight:800;font-size:13px;line-height:1.3;z-index:2}
+.hero .count b{display:block;font-size:30px;letter-spacing:-.04em}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-photo{height:420px}
+  .hero-photo img{object-position:92% 100%}
+  .hero-side{padding:340px 16px 40px}
+  .pay-stamps{inset:-60px 0 auto 0;height:400px;--sx:.74}
+  .ps .stamp b{font-size:15px}
+  .ps .stamp small{font-size:7px}
+  .ps .stamp>span{padding:7px 9px 6px}
+  .ps:nth-child(4),.ps:nth-child(11){display:none}
+}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.dark{background:var(--ink);color:#fff}
 .btn.light{background:#fff;color:var(--ink)}
 .btn.yellow{background:var(--yellow);color:var(--ink)}
-
-.float{position:absolute;z-index:4;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22))}
-@media(prefers-reduced-motion:reduce){.float{animation:none}}
-.hero .f-pigeon{width:clamp(150px,15vw,230px);right:8%;top:13%;animation-delay:-1s}
-.hero .f-phone{width:clamp(110px,10vw,160px);right:27%;top:16%;rotate:-9deg;animation-delay:-3s}
-.hero .f-receipt{width:clamp(120px,11vw,180px);right:3%;top:44%;rotate:12deg;animation-delay:-5s}
-.hero .f-coin{width:clamp(64px,6vw,96px);right:41%;top:24%;rotate:-12deg;animation-delay:-2s}
-.hero .f-star{width:clamp(70px,7vw,110px);right:2%;top:27%;rotate:14deg;animation-delay:-4s}
-.hero .stamp-badge{position:absolute;left:clamp(16px,3vw,40px);bottom:28px;z-index:5}
-@media(max-width:900px){
-  .hero{min-height:1040px;--hx:93%;background:#6f99bf}
-  .hero-bg{top:auto;height:50%;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
-  .hero::after{background:linear-gradient(180deg,rgba(12,45,105,.6),rgba(12,45,105,.4) 55%,transparent 75%)}
-  .hero .f-phone,.hero .f-star,.hero .f-coin,.hero .f-receipt{display:none}
-  .hero .f-pigeon{top:auto;bottom:4%;right:2%;width:110px}
-}
-
 /* ---------- stamps ---------- */
 .stamp{--e:#e8ff3c;--c:#111;--t:#fff;--hole:var(--yellow);display:inline-block;padding:7px;background:radial-gradient(circle at 6px 6px,var(--hole) 3.4px,var(--e) 4px) -1px -1px/12px 12px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.14));transition:scale .25s}
 .stamp:hover{scale:1.05}
@@ -577,25 +574,16 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero">
-  <div class="wrap hero-copy">
-    <h1 class="display">Pay a<br>thousand<br>creators<br>like one.</h1>
-    <p class="lead">youpifi is the payout platform for creator programs. Write the deal in one sentence, we count every view and pay everyone in one click.</p>
+  <div class="hero-photo"><img src="img/hero3.jpg" alt="A relaxed marketer with an iced coffee and a creator smiling at a payout on her phone, standing on a sunny hill"></div>
+  <div class="hero-side">
+    <div class="pay-stamps" aria-label="Eleven creators in eleven countries, each paid in their own currency"><span class="ps" style="--x:8%;--y:2%;--r:-8deg;--d:0.15s"><span class="stamp" style="--e:#c6f02b;--c:#ff5a00;--t:#c6f02b"><span><b>Priya<em>+$780</em></b><small><span class="dot"></span><i>UPI · IN<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:34%;--y:0%;--r:6deg;--d:0.22s"><span class="stamp" style="--e:#ff4fa3;--c:#82091c;--t:#ffb5d6"><span><b>Lucas<em>+R$3,100</em></b><small><span class="dot"></span><i>Pix · BR<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:60%;--y:4%;--r:-4deg;--d:0.29s"><span class="stamp" style="--e:#1a35b4;--c:#fff;--t:#1a35b4"><span><b>Olena<em>+zł3,200</em></b><small><span class="dot"></span><i>BLIK · PL<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:81%;--y:14%;--r:9deg;--d:0.36s"><span class="stamp" style="--e:#3fd6c3;--c:#1f3d36;--t:#3fd6c3"><span><b>Kenji<em>+¥88,000</em></b><small><span class="dot"></span><i>Zengin · JP<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:18%;--y:30%;--r:5deg;--d:0.43s"><span class="stamp" style="--e:#82091c;--c:#ffe9f2;--t:#82091c"><span><b>Mila<em>+€545</em></b><small><span class="dot"></span><i>SEPA · ES<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:44%;--y:27%;--r:-10deg;--d:0.50s"><span class="stamp" style="--e:#2f9a2f;--c:#c6f02b;--t:#1f6b1f"><span><b>Aisha<em>+KSh 52k</em></b><small><span class="dot"></span><i>M-Pesa · KE<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:70%;--y:38%;--r:4deg;--d:0.57s"><span class="stamp" style="--e:#7b2ff7;--c:#e9dcff;--t:#5a1fc0"><span><b>Noah<em>+$450</em></b><small><span class="dot"></span><i>ACH · US<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:4%;--y:58%;--r:7deg;--d:0.64s"><span class="stamp" style="--e:#ff5a00;--c:#fff59a;--t:#ff5a00"><span><b>Leo<em>+£380</em></b><small><span class="dot"></span><i>FPS · UK<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:30%;--y:60%;--r:-5deg;--d:0.71s"><span class="stamp" style="--e:#ff4fa3;--c:#ff4fa3;--t:#fff"><span><b>Mai<em>+฿14,000</em></b><small><span class="dot"></span><i>PromptPay · TH<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:56%;--y:64%;--r:8deg;--d:0.78s"><span class="stamp" style="--e:#161513;--c:#9ee35a;--t:#161513"><span><b>Sofia<em>+€1,120</em></b><small><span class="dot"></span><i>SEPA · IT<br>paid Fri</i></small></span></span></span><span class="ps" style="--x:82%;--y:62%;--r:-7deg;--d:0.85s"><span class="stamp" style="--e:#3d8fe0;--c:#cfe6ff;--t:#1a35b4"><span><b>Jess<em>+A$700</em></b><small><span class="dot"></span><i>PayID · AU<br>paid Fri</i></small></span></span></span></div>
+    <h1 class="display">Pay a thousand creators like one.</h1>
+    <p class="lead">youpifi is the payout platform for creator programs. Write the deal in one sentence, we count every view and pay everyone in their own currency.</p>
     <div class="btns">
-      <a class="btn light" href="#book">Book a demo</a>
-      <a class="btn dark" href="#platform">See the platform</a>
+      <a class="btn dark" href="#book">Book a demo</a>
+      <a class="btn light" href="#platform">See the platform</a>
     </div>
   </div>
-  <img class="hero-bg" src="img/hero3.jpg" alt="A relaxed marketer with an iced coffee and a creator smiling at a payout on her phone, standing on a sunny hill">
-  <div class="receipt" aria-label="Payout receipt: 24 creators paid $6,480.00"><div class="paper">
-    <div class="hd"><span>Payout run #18</span><span>Fri 14 Mar</span></div>
-    <div class="sub">Spring launch · Northbay Apps</div>
-    <div class="row"><span>Priya N.</span><span>IN</span><span>UPI</span><span>$780.00</span></div>
-    <div class="row"><span>Lucas M.</span><span>BR</span><span>Pix</span><span>$620.00</span></div>
-    <div class="row"><span>Olena K.</span><span>PL</span><span>BLIK</span><span>$800.00</span></div>
-    <div class="row"><span>Mila S.</span><span>ES</span><span>SEPA</span><span>$545.00</span></div>
-    <div class="row"><span>+ 20 more</span><span></span><span></span><span>$3,735.00</span></div>
-    <div class="tot"><span>24 creators</span><span>$6,480.00</span></div>
-  </div><span class="mark">PAID<small>ALL 24</small></span></div>
 </section>
 
 <!-- ===================== CHAOS ===================== -->

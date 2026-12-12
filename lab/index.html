@@ -438,31 +438,33 @@ a{color:inherit}
 .mor-head{display:grid;grid-template-columns:1.2fr 1fr;gap:30px 60px;align-items:end;margin-bottom:64px}
 .mor-head .label{background:var(--clip-ink);color:var(--clip);margin-bottom:20px}
 .mor-head h2{font-size:clamp(44px,5.4vw,84px)}
-.mor-head h2 em{font-style:normal;color:var(--clip-ink)}
+.mor-head h2 em{font-style:normal;background:var(--clip-ink);color:var(--clip);padding:0 .08em;border-radius:.08em}
 .mor-head p{font-size:18px;line-height:1.45;font-weight:600;color:#dfe5ff;max-width:470px}
 .mor-head p b{color:#fff}
-/* flow */
-.mflow{display:grid;grid-template-columns:1fr 1.3fr 1.05fr 1.3fr 1fr;align-items:center;gap:0}
-.mnode{background:#fff;color:var(--ink);border-radius:24px;padding:22px 22px 20px;position:relative;min-height:236px;display:flex;flex-direction:column}
-.mnode .who{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.mnode h3{font-size:28px;font-weight:800;letter-spacing:-.045em;line-height:.95;margin:10px 0 12px}
-.mnode ul{list-style:none;display:grid;gap:6px;font-size:14px;line-height:1.3;font-weight:600;margin-top:auto}
-.mnode li{display:flex;gap:8px}.mnode li::before{content:"✓";font-weight:800;color:var(--green)}
-.mnode.yo{background:var(--clip-ink);box-shadow:0 0 0 6px var(--clip),0 0 0 9px var(--clip-ink);rotate:-1.5deg}
-.mnode.yo .who{color:var(--clip)}
-.mnode.yo li::before{content:"●";color:var(--clip);font-size:9px;line-height:18px}
-.mnode .seal{position:absolute;right:-14px;top:-18px;rotate:10deg;--hole:var(--clip)}
-.mnode .seal>span{min-width:0;padding:7px 10px}
-.mnode .seal b{font-size:13px;letter-spacing:-.02em}
-.cr-stack{display:flex;margin:2px 0 14px}
-.cr-stack span{width:38px;height:38px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-right:-10px;background:var(--c);color:var(--t)}
-.mlink{position:relative;padding:0 10px;text-align:center}
-.mlink .ln{height:3px;background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 16px);position:relative;margin:14px 0}
-.mlink .ln::after{content:"";position:absolute;right:-2px;top:50%;width:12px;height:12px;border-top:3px solid #fff;border-right:3px solid #fff;transform:translateY(-50%) rotate(45deg)}
-.mlink .tags{display:flex;flex-direction:column;align-items:center;gap:6px}
-.mlink .tags span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;white-space:nowrap}
-.mlink .tags.back span{background:transparent;border:1.5px solid rgba(255,255,255,.35)}
-.mlink .lb{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#aab6ff}
+/* comparison */
+.mcomp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mpanel{border-radius:28px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+.mpanel.off{background:#f6f4ee;color:var(--ink)}
+.mpanel.on{background:var(--clip-ink);color:var(--ink)}
+.mpanel figcaption span{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1.5px solid currentColor}
+.mpanel.on figcaption span{background:var(--ink);color:var(--clip-ink);border-color:var(--ink)}
+.mdia{width:100%;height:auto;display:block;margin:8px 0 10px;font-family:"Inter Tight",sans-serif}
+.mdia .wl{stroke:#c9c4b6;stroke-width:1.6;stroke-dasharray:4 5}
+.mdia .wd{fill:#fff;stroke:#d61f37;stroke-width:1.4}
+.mdia .wt{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;fill:#d61f37}
+.mdia .yl{fill:none;stroke:#161513;stroke-width:1.6}
+.mdia .ml{stroke:#161513;stroke-width:5;stroke-linecap:round}
+.mdia .mt{font-size:11.5px;font-weight:800;fill:#fff59a}
+.mdia .ci{font-size:13px;font-weight:800;letter-spacing:-.03em}
+.mdia .bn{font-size:20px;font-weight:800;fill:#fff;letter-spacing:-.04em}.mdia .bn.s{font-size:18px}
+.mdia .yn{font-size:21px;font-weight:800;fill:#fff59a;letter-spacing:-.05em}
+.mdia .ys{font-family:"JetBrains Mono",monospace;font-size:6.6px;font-weight:700;fill:#fff59a;letter-spacing:.06em}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid rgba(22,21,19,.14);margin:0 -26px;padding:0 26px}
+.tally div{padding:16px 0 20px;border-right:1.5px solid rgba(22,21,19,.14);padding-left:14px}
+.tally div:first-child{padding-left:0}.tally div:last-child{border-right:0}
+.tally b{display:block;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.off .tally b{color:#d61f37}
+.tally span{font-size:13px;font-weight:600;color:var(--muted)}
 /* paper trail */
 .paper-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:110px 0 34px}
 .paper-head h3{font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.05em;line-height:.95}
@@ -489,12 +491,7 @@ a{color:inherit}
 .ycal .ev span{font-size:14px;font-weight:600;color:#dfe5ff;line-height:1.35}
 .mor-fine{margin-top:22px;font-size:13px;color:#aab6ff;max-width:760px}
 @media(max-width:1100px){
-  .mflow{grid-template-columns:1fr;gap:0;max-width:520px}
-  .mlink{padding:14px 0;display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px 10px;text-align:left}
-  .mlink .ln{grid-row:1/3;grid-column:1;width:3px;height:70px;margin:0 0 0 26px;background:repeating-linear-gradient(180deg,#fff 0 10px,transparent 10px 16px)}
-  .mlink .ln::after{right:auto;left:50%;top:auto;bottom:-2px;transform:translateX(-50%) rotate(135deg)}
-  .mlink .tags{grid-column:2;align-items:center;flex-direction:row;flex-wrap:wrap}
-  .mlink .tags .lb{background:none;padding:0 4px 0 0}
+  .mcomp{grid-template-columns:1fr}
   .papers{grid-template-columns:1fr 1fr}
   .ycal{grid-template-columns:1fr 1fr}.ycal .t{grid-column:1/-1}
 }
@@ -503,7 +500,7 @@ a{color:inherit}
   .mor-head{grid-template-columns:1fr;margin-bottom:44px}
   .papers{grid-template-columns:1fr}
   .ycal{grid-template-columns:1fr}
-  .mnode{min-height:0}
+  .mpanel{padding:20px 18px 0}.tally{margin:0 -18px;padding:0 18px}.tally div{padding-left:10px}.tally span{font-size:12px}
 }
 
 /* ---------- calm bento ---------- */
@@ -842,38 +839,21 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
   <div class="wrap">
     <div class="mor-head">
       <div><span class="label">Merchant of record</span>
-      <h2 class="display">One company<br>pays them all.<br><em>That’s us.</em></h2></div>
+      <h2 class="display">Legally, <em>we</em> pay<br>your creators.</h2></div>
       <p>As merchant of record, youpifi is the legal party that pays your creators. <b>You sign one agreement with us and pay one invoice per run.</b> We sign with each creator, check who they are, pay them and handle the tax paperwork that comes with it.</p>
     </div>
 
-    <div class="mflow">
-      <div class="mnode">
-        <span class="who">Your brand</span>
-        <h3>You</h3>
-        <ul><li>One agreement</li><li>One invoice per run</li><li>One transfer, in EUR or USD</li></ul>
-      </div>
-      <div class="mlink">
-        <div class="tags"><span class="lb">you send</span><span>€6,804 · Run #18</span></div>
-        <div class="ln"></div>
-        <div class="tags back"><span>invoice + VAT</span><span>report per creator</span></div>
-      </div>
-      <div class="mnode yo">
-        <span class="stamp seal" style="--e:#161513;--c:#fff;--t:#161513"><span><b>MoR</b></span></span>
-        <span class="who">Merchant of record</span>
-        <h3>youpifi</h3>
-        <ul><li>Contracts with every creator</li><li>ID checks and sanctions screening</li><li>Pays out in 40+ currencies</li><li>Files DAC7 and US tax forms</li></ul>
-      </div>
-      <div class="mlink">
-        <div class="tags"><span class="lb">we send</span><span>payout on their rail</span></div>
-        <div class="ln"></div>
-        <div class="tags back"><span>signed terms</span><span>W-8BEN / W-9</span></div>
-      </div>
-      <div class="mnode">
-        <span class="who">Your creators</span>
-        <div class="cr-stack"><span style="--c:#ffb5d6;--t:#c8005a">PN</span><span style="--c:#fff59a;--t:#1a35b4">LS</span><span style="--c:#9ee35a;--t:#20382a">OK</span><span style="--c:#161513;--t:#fff">+137</span></div>
-        <h3>140 creators</h3>
-        <ul><li>Sign once with youpifi</li><li>Paid locally, in their currency</li><li>A copy of every paper</li></ul>
-      </div>
+    <div class="mcomp">
+      <figure class="mpanel off">
+        <figcaption><span>Without a merchant of record</span></figcaption>
+        <svg viewBox="0 0 560 470" class="mdia" role="img" aria-label="Without a merchant of record your brand has a separate contract, form and payout with every creator"><line x1="280" y1="240" x2="335.6" y2="66.1" class="wl"/><line x1="280" y1="240" x2="432.0" y2="112.7" class="wl"/><line x1="280" y1="240" x2="487.7" y2="193.4" class="wl"/><line x1="280" y1="240" x2="487.7" y2="286.6" class="wl"/><line x1="280" y1="240" x2="432.0" y2="367.3" class="wl"/><line x1="280" y1="240" x2="335.6" y2="413.9" class="wl"/><line x1="280" y1="240" x2="224.4" y2="413.9" class="wl"/><line x1="280" y1="240" x2="128.0" y2="367.3" class="wl"/><line x1="280" y1="240" x2="72.3" y2="286.6" class="wl"/><line x1="280" y1="240" x2="72.3" y2="193.4" class="wl"/><line x1="280" y1="240" x2="128.0" y2="112.7" class="wl"/><line x1="280" y1="240" x2="224.4" y2="66.1" class="wl"/><g transform="translate(311.2 142.6) rotate(-8)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">contract</text></g><g transform="translate(335.6 66.1)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#ffb5d6" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">PN</text></g><g transform="translate(365.1 168.7) rotate(6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">W-8BEN</text></g><g transform="translate(432.0 112.7)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#fff59a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">LS</text></g><g transform="translate(396.3 213.9) rotate(-4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">invoice</text></g><g transform="translate(487.7 193.4)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#9ee35a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">OK</text></g><g transform="translate(396.3 266.1) rotate(9)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">1099</text></g><g transform="translate(487.7 286.6)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#f6a6ec" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">KT</text></g><g transform="translate(365.1 311.3) rotate(-6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">IBAN?</text></g><g transform="translate(432.0 367.3)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#cfe0ff" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">MR</text></g><g transform="translate(311.2 337.4) rotate(4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">DAC7</text></g><g transform="translate(335.6 413.9)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#ffd8b8" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">AW</text></g><g transform="translate(248.8 337.4) rotate(-8)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">contract</text></g><g transform="translate(224.4 413.9)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#c9f2c0" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">NB</text></g><g transform="translate(194.9 311.3) rotate(6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">W-9</text></g><g transform="translate(128.0 367.3)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#fff" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#161513" class="ci">LF</text></g><g transform="translate(163.7 266.1) rotate(-4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">invoice</text></g><g transform="translate(72.3 286.6)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#ffb5d6" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">MS</text></g><g transform="translate(163.7 213.9) rotate(9)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">KYC</text></g><g transform="translate(72.3 193.4)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#fff59a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">SR</text></g><g transform="translate(194.9 168.7) rotate(-6)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">1042-S</text></g><g transform="translate(128.0 112.7)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#9ee35a" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">JP</text></g><g transform="translate(248.8 142.6) rotate(4)"><rect x="-27" y="-11" width="54" height="22" rx="4" class="wd"/><text y="4" text-anchor="middle" class="wt">receipt</text></g><g transform="translate(224.4 66.1)"><circle r="25" fill="#f6f4ee"/><circle r="21" fill="#e8dcff" stroke="#f6f4ee" stroke-width="0"/><circle r="25.5" fill="none" stroke="#f6f4ee" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">DO</text></g><circle cx="280" cy="240" r="44" fill="#161513"/><text x="280" y="247" text-anchor="middle" class="bn">You</text></svg>
+        <div class="tally"><div><b>140</b><span>contracts</span></div><div><b>140</b><span>tax forms</span></div><div><b>140</b><span>transfers</span></div><div><b>yours</b><span>the liability</span></div></div>
+      </figure>
+      <figure class="mpanel on">
+        <figcaption><span>With youpifi</span></figcaption>
+        <svg viewBox="0 0 560 470" class="mdia" role="img" aria-label="With youpifi your brand has one contract with youpifi, and youpifi pays every creator"><line x1="269.2" y1="181.0" x2="305.0" y2="70.7" class="yl"/><line x1="286.4" y1="189.8" x2="354.6" y2="96.0" class="yl"/><line x1="300.2" y1="203.6" x2="394.0" y2="135.4" class="yl"/><line x1="309.0" y1="220.8" x2="419.3" y2="185.0" class="yl"/><line x1="312.0" y1="240.0" x2="428.0" y2="240.0" class="yl"/><line x1="309.0" y1="259.2" x2="419.3" y2="295.0" class="yl"/><line x1="300.2" y1="276.4" x2="394.0" y2="344.6" class="yl"/><line x1="286.4" y1="290.2" x2="354.6" y2="384.0" class="yl"/><line x1="269.2" y1="299.0" x2="305.0" y2="409.3" class="yl"/><line x1="50" y1="240" x2="250" y2="240" class="ml"/><g transform="translate(150.0 204)"><rect x="-44" y="-13" width="88" height="26" rx="13" fill="#161513"/><text y="5" text-anchor="middle" class="mt">1 contract</text></g><g transform="translate(150.0 276)"><rect x="-40" y="-13" width="80" height="26" rx="13" fill="#161513"/><text y="5" text-anchor="middle" class="mt">1 invoice</text></g><g transform="translate(313.3 45.0)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#ffb5d6" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">PN</text></g><g transform="translate(370.5 74.2)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#fff" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">LS</text></g><g transform="translate(415.8 119.5)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#9ee35a" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">OK</text></g><g transform="translate(445.0 176.7)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#f6a6ec" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">KT</text></g><g transform="translate(455.0 240.0)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#cfe0ff" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#1a35b4" class="ci">MR</text></g><g transform="translate(445.0 303.3)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#ffd8b8" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#c8005a" class="ci">AW</text></g><g transform="translate(415.8 360.5)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#c9f2c0" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#20382a" class="ci">NB</text></g><g transform="translate(370.5 405.8)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#fff" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#161513" class="ci">LF</text></g><g transform="translate(313.3 435.0)"><circle r="25" fill="#fff59a"/><circle r="21" fill="#ffb5d6" stroke="#fff59a" stroke-width="0"/><circle r="25.5" fill="none" stroke="#fff59a" stroke-width="3.5" stroke-dasharray="0 6.68" stroke-linecap="round"/><text y="5" text-anchor="middle" fill="#82091c" class="ci">MS</text></g><g transform="translate(518 240)"><rect x="-30" y="-14" width="60" height="28" rx="14" fill="#161513"/><text y="5" text-anchor="middle" class="mt">+131</text></g><circle cx="50" cy="240" r="38" fill="#161513"/><text x="50" y="246" text-anchor="middle" class="bn s">You</text><circle cx="250" cy="240" r="58" fill="#1a35b4"/><circle cx="250" cy="240" r="58" fill="none" stroke="#fff59a" stroke-width="5" stroke-dasharray="0 9.1" stroke-linecap="round"/><text x="250" y="243" text-anchor="middle" class="yn">youpifi</text><text x="250" y="262" text-anchor="middle" class="ys">MERCHANT OF RECORD</text></svg>
+        <div class="tally"><div><b>1</b><span>contract</span></div><div><b>0</b><span>tax forms</span></div><div><b>1</b><span>transfer</span></div><div><b>ours</b><span>the liability</span></div></div>
+      </figure>
     </div>
 
     <div class="paper-head">

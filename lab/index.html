@@ -411,9 +411,16 @@ a{color:inherit}
 .pnote span{position:absolute;right:0;top:0;opacity:0;translate:-12px 0;transition:opacity .4s,translate .5s}
 .ctour[data-step="0"] .pnote span:nth-child(1),.ctour[data-step="1"] .pnote span:nth-child(2),.ctour[data-step="2"] .pnote span:nth-child(3),.ctour[data-step="3"] .pnote span:nth-child(4){opacity:1;translate:0 0}
 .rails-t{margin-top:30px;font-weight:800;font-size:14px;color:#82091c}
-.rail-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.rail-cloud .chip{font-size:clamp(15px,1.3vw,19px);padding:10px 18px;background:var(--c,#f1f0ec);color:var(--ink)}
-.rail-cloud .chip em{font-style:normal;opacity:.6;font-weight:600}
+.rail-run{margin:16px calc(50% - 50vw) 0;display:flex;flex-direction:column;gap:12px}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;width:max-content;animation:run 60s linear infinite}
+.marquee.rev .track{animation-direction:reverse;animation-duration:70s}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .grp{display:flex;gap:10px;padding-right:10px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+.rail-run .chip{white-space:nowrap;border-radius:999px;font-weight:800;letter-spacing:-.02em;display:inline-flex;gap:8px;align-items:baseline;font-size:clamp(18px,1.8vw,26px);padding:12px 22px;background:var(--c,#f1f0ec);color:var(--ink)}
+.rail-run .chip em{font-style:normal;opacity:.6;font-weight:600}
 @media(max-width:900px){
   .cflow-head{grid-template-columns:1fr}
   .ctour{height:300vh}
@@ -679,18 +686,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
       </div>
     </div>
     <p class="rails-t">Paid out over the rails creators already use</p>
-    <div class="rail-cloud">
-      <span class="chip" style="--c:#fff59a">SEPA <em>Europe</em></span>
-      <span class="chip" style="--c:#fff">ACH <em>US</em></span>
-      <span class="chip" style="--c:#c9f2c0">Pix <em>Brazil</em></span>
-      <span class="chip" style="--c:#cfe0ff">UPI <em>India</em></span>
-      <span class="chip" style="--c:#ffd8b8">SPEI <em>Mexico</em></span>
-      <span class="chip" style="--c:#e8dcff">GCash <em>Philippines</em></span>
-      <span class="chip" style="--c:#c7f3ee">M-Pesa <em>Kenya</em></span>
-      <span class="chip" style="--c:#fff59a">Faster Payments <em>UK</em></span>
-      <span class="chip" style="--c:#fff">Visa &amp; Mastercard <em>cards</em></span>
-      <span class="chip" style="--c:#c9f2c0">SWIFT <em>everywhere else</em></span>
-    </div>
+    <div class="rail-run"><div class="marquee"><div class="track"><div class="grp"><span class="chip" style="--c:#fff59a">SEPA Instant <em>Europe</em></span><span class="chip" style="--c:#fff">ACH &amp; RTP <em>US</em></span><span class="chip" style="--c:#c9f2c0">Pix <em>Brazil</em></span><span class="chip" style="--c:#cfe0ff">UPI <em>India</em></span><span class="chip" style="--c:#ffd8b8">SPEI <em>Mexico</em></span><span class="chip" style="--c:#e8dcff">Interac e-Transfer <em>Canada</em></span><span class="chip" style="--c:#c7f3ee">Faster Payments <em>UK</em></span><span class="chip" style="--c:#fff59a">PayID <em>Australia</em></span><span class="chip" style="--c:#fff">PayNow <em>Singapore</em></span><span class="chip" style="--c:#c9f2c0">PromptPay <em>Thailand</em></span><span class="chip" style="--c:#cfe0ff">GCash &amp; InstaPay <em>Philippines</em></span><span class="chip" style="--c:#ffd8b8">M-Pesa <em>Kenya</em></span></div><div class="grp" aria-hidden="true"><span class="chip" style="--c:#fff59a">SEPA Instant <em>Europe</em></span><span class="chip" style="--c:#fff">ACH &amp; RTP <em>US</em></span><span class="chip" style="--c:#c9f2c0">Pix <em>Brazil</em></span><span class="chip" style="--c:#cfe0ff">UPI <em>India</em></span><span class="chip" style="--c:#ffd8b8">SPEI <em>Mexico</em></span><span class="chip" style="--c:#e8dcff">Interac e-Transfer <em>Canada</em></span><span class="chip" style="--c:#c7f3ee">Faster Payments <em>UK</em></span><span class="chip" style="--c:#fff59a">PayID <em>Australia</em></span><span class="chip" style="--c:#fff">PayNow <em>Singapore</em></span><span class="chip" style="--c:#c9f2c0">PromptPay <em>Thailand</em></span><span class="chip" style="--c:#cfe0ff">GCash &amp; InstaPay <em>Philippines</em></span><span class="chip" style="--c:#ffd8b8">M-Pesa <em>Kenya</em></span></div></div></div><div class="marquee rev"><div class="track"><div class="grp"><span class="chip" style="--c:#cfe0ff">Visa &amp; Mastercard <em>debit cards</em></span><span class="chip" style="--c:#ffd8b8">BLIK &amp; Elixir <em>Poland</em></span><span class="chip" style="--c:#e8dcff">FAST <em>Türkiye</em></span><span class="chip" style="--c:#c7f3ee">BI-FAST <em>Indonesia</em></span><span class="chip" style="--c:#fff59a">DuitNow <em>Malaysia</em></span><span class="chip" style="--c:#fff">Zengin <em>Japan</em></span><span class="chip" style="--c:#c9f2c0">NIP <em>Nigeria</em></span><span class="chip" style="--c:#cfe0ff">MTN MoMo <em>Ghana</em></span><span class="chip" style="--c:#ffd8b8">EFT <em>South Africa</em></span><span class="chip" style="--c:#e8dcff">Bre-B <em>Colombia</em></span><span class="chip" style="--c:#c7f3ee">IMPS &amp; NEFT <em>India</em></span><span class="chip" style="--c:#fff59a">SWIFT <em>everywhere else</em></span></div><div class="grp" aria-hidden="true"><span class="chip" style="--c:#cfe0ff">Visa &amp; Mastercard <em>debit cards</em></span><span class="chip" style="--c:#ffd8b8">BLIK &amp; Elixir <em>Poland</em></span><span class="chip" style="--c:#e8dcff">FAST <em>Türkiye</em></span><span class="chip" style="--c:#c7f3ee">BI-FAST <em>Indonesia</em></span><span class="chip" style="--c:#fff59a">DuitNow <em>Malaysia</em></span><span class="chip" style="--c:#fff">Zengin <em>Japan</em></span><span class="chip" style="--c:#c9f2c0">NIP <em>Nigeria</em></span><span class="chip" style="--c:#cfe0ff">MTN MoMo <em>Ghana</em></span><span class="chip" style="--c:#ffd8b8">EFT <em>South Africa</em></span><span class="chip" style="--c:#e8dcff">Bre-B <em>Colombia</em></span><span class="chip" style="--c:#c7f3ee">IMPS &amp; NEFT <em>India</em></span><span class="chip" style="--c:#fff59a">SWIFT <em>everywhere else</em></span></div></div></div></div>
   </div>
 </section>
 

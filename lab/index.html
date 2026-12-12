@@ -446,6 +446,85 @@ a{color:inherit}
   .clist li.on h3{font-size:28px}.clist li.on p{font-size:15px;margin-top:6px}
 }
 
+/* ---------- calm bento ---------- */
+.calm{background:#f6f4ee;padding:120px 0 110px}
+.calm h2{font-size:clamp(52px,6.6vw,108px)}
+.calm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.calm-head p{max-width:380px;font-size:18px;line-height:1.4;font-weight:600;color:var(--muted)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bx{position:relative;border-radius:26px;padding:26px;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--c);color:var(--t)}
+.bx .vis{flex:1;display:flex;align-items:center;justify-content:center;min-height:180px;margin-bottom:20px}
+.bx .who-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.bx h3{font-size:clamp(26px,2.3vw,34px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.bx>p{margin-top:10px;font-size:16px;line-height:1.42;font-weight:500;opacity:.82;max-width:340px}
+.b1{--c:#fff59a;--t:#1a35b4}.b2{--c:#1a35b4;--t:#fff59a}.b3{--c:#fbfaf6;--t:#161513;box-shadow:inset 0 0 0 1.5px #e4e1d8}
+.b4{--c:#ffb5d6;--t:#82091c}.b5{--c:#20382a;--t:#9ee35a}.b6{--c:#82091c;--t:#ffc6f0}
+/* b1 forms */
+.forms{position:relative;width:230px;height:170px}
+.forms .f1,.forms .f2{position:absolute;inset:0;background:#fff;border-radius:6px;box-shadow:0 14px 26px rgba(26,53,180,.16);padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:11px;color:#161513}
+.forms .f2{rotate:-7deg;translate:-14px 8px;opacity:.75}
+.forms .f1{rotate:3deg}
+.forms .f1 b{display:block;font-size:13px;margin-bottom:10px}
+.forms .f1 i{display:block;height:6px;background:#ece9df;border-radius:3px;margin:7px 0}.forms .f1 i:nth-of-type(2){width:70%}.forms .f1 i:nth-of-type(3){width:85%}
+.forms .filed{position:absolute;right:-18px;bottom:14px;border:3px solid #1faa59;color:#1faa59;font-family:"Inter Tight";font-weight:800;font-size:16px;letter-spacing:.06em;padding:3px 10px;border-radius:6px;rotate:-12deg;background:rgba(255,255,255,.7);line-height:1.05;text-align:center}
+.forms .filed small{display:block;font-size:8px;letter-spacing:.1em}
+/* b2 price */
+.price-big{font-size:clamp(110px,11vw,170px);font-weight:800;letter-spacing:-.08em;line-height:.8;position:relative}
+.price-big sup{position:absolute;top:-6px;right:-58px;font-size:15px;letter-spacing:0;background:#fff59a;color:#1a35b4;padding:6px 11px;border-radius:999px;rotate:10deg;line-height:1}
+/* b3 invoice */
+.inv{width:250px;background:#fff;box-shadow:0 16px 30px rgba(0,0,0,.1);rotate:-3deg;padding:16px 18px 22px;font-family:"JetBrains Mono",monospace;font-size:12px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x}
+.inv .h{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.04em;margin-bottom:8px}
+.inv div{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed #ddd}
+.inv .t{border-top:2px solid #161513;font-weight:700;margin-top:4px;padding-top:6px}
+.inv .pdf{border:0;margin-top:10px;font-family:"Inter Tight";font-weight:800;color:#c8005a}
+/* b4 rails */
+.rails-mini{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.rails-mini span{background:#fff;color:#161513;border-radius:999px;padding:10px 16px;font-weight:800;font-size:17px;box-shadow:0 8px 18px rgba(130,9,28,.12);display:flex;gap:8px;align-items:center}
+.rails-mini span em{font-style:normal;font-weight:600;color:#999;font-size:13px}
+.rails-mini span:nth-child(2){margin-left:46px;outline:2.5px solid #82091c}
+.rails-mini span:nth-child(2)::after{content:"✓";width:20px;height:20px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;font-size:11px}
+.rails-mini span:nth-child(3){margin-left:16px}
+/* b5 chat */
+.chat{display:flex;flex-direction:column;gap:10px;width:100%;max-width:310px}
+.chat p{border-radius:18px;padding:11px 14px;font-size:14.5px;line-height:1.35;font-weight:600;max-width:84%}
+.chat .in{background:#fff;color:#161513;border-bottom-left-radius:5px}
+.chat .out{background:#9ee35a;color:#20382a;align-self:flex-end;border-bottom-right-radius:5px}
+.chat small{display:block;font-size:11px;opacity:.6;font-weight:700;margin-bottom:2px}
+/* b6 statement */
+.stmt{position:relative;width:230px;background:#ffc6f0;color:#82091c;border-radius:4px;padding:18px;rotate:4deg;box-shadow:0 16px 30px rgba(0,0,0,.25)}
+.stmt small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.stmt b{display:block;font-size:34px;letter-spacing:-.05em;margin:6px 0 2px}
+.stmt span{font-size:12px;font-weight:600}
+.stmt i{position:absolute;left:-8px;bottom:-40px;font-style:normal;font-family:Caveat,cursive;font-weight:700;font-size:26px;color:#fff;rotate:-8deg;white-space:nowrap}
+@media(max-width:1000px){.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.bx{min-height:380px}}
+
+/* ---------- reviews ---------- */
+.reviews{background:#f6f4ee;padding:10px 0 130px}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px;padding-top:70px;border-top:2px solid #161513}
+.rev-head h2{font-size:clamp(48px,5.8vw,92px)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{border-radius:26px;padding:28px;background:var(--c);color:var(--t);display:flex;flex-direction:column;gap:24px;justify-content:space-between}
+.rv blockquote{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.025em}
+.rv mark{background:linear-gradient(transparent 58%,var(--m) 58%);color:inherit}
+.rv.big{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding:44px 52px}
+.rv.big blockquote{font-size:clamp(28px,3.1vw,44px);line-height:1.12;letter-spacing:-.04em;font-weight:800}
+.by{display:flex;align-items:center;gap:14px}
+.by b{display:block;font-size:16px}.by div>span{font-size:14px;opacity:.75;font-weight:600}
+.by .cc{display:inline-block;font-size:10px;font-weight:800;border:1.5px solid currentColor;border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.av .stamp>span{min-width:0;width:64px;height:76px;padding:6px;align-items:center;justify-content:center;gap:0}
+.av .stamp b{font-size:28px}
+.av .stamp small{font-size:7px;justify-content:center}
+.rv.big .av .stamp>span{width:150px;height:180px}
+.rv.big .av .stamp b{font-size:72px}
+.rv.big .av .stamp small{font-size:10px}
+.rv.big .av{rotate:-5deg}
+.r1{--c:#fff;--t:#161513;--m:#fff200;box-shadow:inset 0 0 0 1.5px #e4e1d8}
+.r2{--c:#1a35b4;--t:#fff;--m:rgba(255,245,154,.45)}
+.r3{--c:#ffb5d6;--t:#4a0410;--m:#fff}
+.r4{--c:#20382a;--t:#fff;--m:rgba(158,227,90,.45)}
+@media(max-width:1000px){.rev-grid{grid-template-columns:1fr}.rv.big{grid-template-columns:1fr;gap:24px;padding:30px}.rv.big .av .stamp>span{width:96px;height:116px}.rv.big .av .stamp b{font-size:44px}}
+
 /* ---------- postcard ---------- */
 .finale{position:relative;background:url(img/meadow.jpg) center/cover;padding:120px 0 160px;overflow:hidden}
 .postcard{position:relative;z-index:3;margin:0 auto;width:min(860px,94%);aspect-ratio:1.55;background:#fdfbe8;rotate:-6deg;box-shadow:0 30px 70px rgba(0,0,0,.28);padding:clamp(22px,4vw,52px);display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
@@ -709,6 +788,40 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
   </div>
 </section>
 
+<!-- ===================== CALM BENTO ===================== -->
+<section class="calm" id="why">
+  <div class="wrap">
+    <div class="calm-head">
+      <h2 class="display">Calm for you.<br>Calm for them.</h2>
+      <p>We sit between your brand and every creator as the merchant of record, so neither side has to deal with the boring parts.</p>
+    </div>
+    <div class="bento">
+      <article class="bx b1"><div class="vis"><div class="forms"><div class="f2"></div><div class="f1"><b>Form W-8BEN</b><i></i><i></i><i></i><i></i></div><span class="filed">FILED<small>BY YOUPIFI</small></span></div></div><span class="who-tag">For you</span><h3>No tax homework</h3><p>We collect W-8BEN and W-9 forms, check identities and file the reports. You never chase a form.</p></article>
+      <article class="bx b2"><div class="vis"><span class="price-big">5%<sup>max</sup></span></div><span class="who-tag">For you</span><h3>A fee you can explain</h3><p>Up to 5% of each payout, lower as your volume grows. No setup fee, no seats.</p></article>
+      <article class="bx b3"><div class="vis"><div class="inv"><p class="h">Invoice · Run #18</p><div><span>24 creators</span><span>$6,480.00</span></div><div><span>youpifi fee</span><span>$324.00</span></div><div class="t"><span>Total</span><span>$6,804.00</span></div><div class="pdf"><span>PDF ready</span><span>↓</span></div></div></div><span class="who-tag">For you</span><h3>One invoice per run</h3><p>Twenty-four creators, nine currencies, one line in your books.</p></article>
+      <article class="bx b4"><div class="vis"><div class="rails-mini"><span>SEPA <em>Europe</em></span><span>UPI <em>India</em></span><span>Pix <em>Brazil</em></span></div></div><span class="who-tag">For your creators</span><h3>Paid their way</h3><p>Bank, card or the local app they already use, in their own currency.</p></article>
+      <article class="bx b5"><div class="vis"><div class="chat"><p class="in"><small>Priya</small>Hi! When does the March payout land?</p><p class="out"><small>youpifi</small>Friday, Priya. Your March statement is in your inbox.</p></div></div><span class="who-tag">For your creators</span><h3>Real people answer</h3><p>Creators ask us, not your team. Usually within a few hours.</p></article>
+      <article class="bx b6"><div class="vis"><div class="stmt"><small>Earnings 2026 · Priya N.</small><b>$9,360.00</b><span>12 payouts · 3 brands</span><i>for my accountant ✓</i></div></div><span class="who-tag">For your creators</span><h3>Papers in order</h3><p>Every payout comes with a receipt, and a yearly statement they can hand to their accountant.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <h2 class="display">Teams that stopped<br>chasing payouts.</h2>
+      <a class="btn dark" href="#book">Book a demo →</a>
+    </div>
+    <div class="rev-grid">
+      <article class="rv big r1"><span class="av"><span class="stamp" style="--e:#ff5a00;--c:#fff59a;--t:#c8005a;--hole:#fff"><span><b>HW</b><small><i>youpifi</i></small></span></span></span><div><blockquote>“We pay 140 creators every Friday. It used to take two people and a weekend. <mark>Now it’s one button and a coffee.</mark>”</blockquote><div class="by" style="margin-top:22px"><div><b>Hannah Weiss</b><span>Head of creators, skincare brand, Berlin<span class="cc">DE</span></span></div></div></div></article>
+      <article class="rv r2"><blockquote>“Cross-posts used to get paid twice. <mark>youpifi caught it in the first run</mark> and saved us more than the fee.”</blockquote><div class="by"><span class="av"><span class="stamp" style="--e:#fff;--c:#fff59a;--t:#1a35b4;--hole:#1a35b4"><span><b>MR</b><small><i>youpifi</i></small></span></span></span><div><b>Marco Ruiz</b><span>Growth lead, mobile app, Madrid<span class="cc">ES</span></span></div></div></article>
+      <article class="rv r3"><blockquote>“Our creators in Brazil and India get paid on Pix and UPI now. <mark>Nobody DMs me about money anymore.</mark>”</blockquote><div class="by"><span class="av"><span class="stamp" style="--e:#fff;--c:#82091c;--t:#ffc6f0;--hole:#ffb5d6"><span><b>JP</b><small><i>youpifi</i></small></span></span></span><div><b>Jess Park</b><span>Creator partnerships, fintech, Austin<span class="cc">US</span></span></div></div></article>
+      <article class="rv r4"><blockquote>“I got an email, filled in two minutes of stuff, <mark>and the money was on UPI that evening.</mark>”</blockquote><div class="by"><span class="av"><span class="stamp" style="--e:#fff;--c:#9ee35a;--t:#20382a;--hole:#20382a"><span><b>PN</b><small><i>youpifi</i></small></span></span></span><div><b>Priya Nair</b><span>UGC creator, Bengaluru<span class="cc">IN</span></span></div></div></article>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== POSTCARD / PRICING ===================== -->
 <section class="finale" id="pricing">
   <div class="postcard" id="book">
@@ -738,7 +851,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
 <footer>
   <div class="wrap">
     <div class="big-word">youpifi</div>
-    <p>Creator payouts as the merchant of record. Experimental page. Images are AI-generated illustrations; programs and amounts are examples.</p>
+    <p>Creator payouts as the merchant of record. Experimental page. Images are AI-generated illustrations; programs, amounts and quotes are examples.</p>
   </div>
 </footer>
 

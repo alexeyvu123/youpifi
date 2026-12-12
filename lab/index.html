@@ -40,9 +40,9 @@ a{color:inherit}
 
 /* ---------- hero ---------- */
 .hero{position:relative;z-index:3;min-height:max(760px,100svh);background:#8fb6e0;overflow-x:clip;color:#fff}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hx,58%) 100%}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hx,85%) 100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,45,105,.5),rgba(12,45,105,.18) 42%,transparent 62%),linear-gradient(180deg,rgba(12,45,105,.25),transparent 30%);pointer-events:none;z-index:1}
-.receipt{position:absolute;z-index:6;right:clamp(16px,6vw,110px);bottom:-70px;width:340px;rotate:-3deg;filter:drop-shadow(0 26px 30px rgba(20,30,20,.28))}
+.receipt{position:absolute;z-index:6;left:calc(50% + 160px);bottom:-80px;width:310px;rotate:-3deg;filter:drop-shadow(0 26px 30px rgba(20,30,20,.28))}
 .receipt .paper{background:#fbfaf6;color:#1c1b18;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.5;padding:20px 22px 30px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x}
 .receipt .hd{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
 .receipt .sub{color:#8a877e;font-size:11px;margin-bottom:10px}
@@ -52,7 +52,7 @@ a{color:inherit}
 .receipt .tot{display:flex;justify-content:space-between;border-top:2px solid #1c1b18;margin-top:6px;padding-top:8px;font-weight:700;font-size:14px}
 .receipt .mark{position:absolute;right:14px;top:34px;font-size:24px!important;border:3px solid #d61f37;color:#d61f37;font-family:"Inter Tight";font-weight:800;font-size:30px;letter-spacing:.08em;padding:2px 12px;border-radius:6px;rotate:-14deg;opacity:.88;mix-blend-mode:multiply}
 .receipt .mark small{display:block;font-size:9px;letter-spacing:.12em;text-align:center;margin-top:-2px}
-@media(max-width:900px){.receipt{position:relative;right:auto;bottom:auto;margin:30px 16px -90px auto;width:300px;rotate:-2deg}.receipt .row{grid-template-columns:1fr 30px 42px 70px}}
+@media(max-width:900px){.receipt{left:auto;right:12px;bottom:-110px;width:280px;rotate:-3deg}.receipt .row{grid-template-columns:1fr 30px 42px 70px}}
 .hero h1{text-shadow:0 2px 30px rgba(8,30,80,.25)}
 .hero-copy{position:relative;z-index:5;padding-top:clamp(110px,14vh,150px)}
 .hero h1{font-size:clamp(60px,8.4vw,124px)}
@@ -73,7 +73,8 @@ a{color:inherit}
 .hero .f-star{width:clamp(70px,7vw,110px);right:2%;top:27%;rotate:14deg;animation-delay:-4s}
 .hero .stamp-badge{position:absolute;left:clamp(16px,3vw,40px);bottom:28px;z-index:5}
 @media(max-width:900px){
-  .hero{min-height:880px;--hx:80%}
+  .hero{min-height:1040px;--hx:93%;background:#6f99bf}
+  .hero-bg{top:auto;height:50%;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
   .hero::after{background:linear-gradient(180deg,rgba(12,45,105,.6),rgba(12,45,105,.4) 55%,transparent 75%)}
   .hero .f-phone,.hero .f-star,.hero .f-coin,.hero .f-receipt{display:none}
   .hero .f-pigeon{top:auto;bottom:4%;right:2%;width:110px}
@@ -584,7 +585,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
       <a class="btn dark" href="#platform">See the platform</a>
     </div>
   </div>
-  <img class="hero-bg" src="img/hero2.jpg" alt="A relaxed marketing team lounging on a hill while two creators smile at payouts on their phones">
+  <img class="hero-bg" src="img/hero3.jpg" alt="A relaxed marketer with an iced coffee and a creator smiling at a payout on her phone, standing on a sunny hill">
   <div class="receipt" aria-label="Payout receipt: 24 creators paid $6,480.00"><div class="paper">
     <div class="hd"><span>Payout run #18</span><span>Fri 14 Mar</span></div>
     <div class="sub">Spring launch · Northbay Apps</div>

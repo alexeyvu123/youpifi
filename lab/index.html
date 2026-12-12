@@ -39,10 +39,19 @@ a{color:inherit}
 @media(max-width:760px){.top nav a:not(.pill){display:none}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:max(760px,100svh);background:url(img/hero.jpg) center 62%/cover;overflow:hidden;color:#fff}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,60,120,.18),transparent 40%)}
+.hero{position:relative;min-height:max(760px,100svh);background:#8fb6e0;overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hx,58%) 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,45,105,.5),rgba(12,45,105,.18) 42%,transparent 62%),linear-gradient(180deg,rgba(12,45,105,.25),transparent 30%);pointer-events:none;z-index:1}
+.hero h1{text-shadow:0 2px 30px rgba(8,30,80,.25)}
+.hn{position:absolute;z-index:4;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#161513;border-radius:18px;padding:10px 14px 10px 10px;box-shadow:0 14px 34px rgba(10,40,90,.2);width:max-content;max-width:280px;font-size:13px;line-height:1.25}
+.hn .ic{width:34px;height:34px;border-radius:9px;background:#fff200;display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.hn small{display:block;color:#777;font-size:11px;font-weight:600}
+.hn b{font-size:15px;letter-spacing:-.02em}
+.hn em{font-style:normal;color:#137a3e;font-weight:800}
+.hn.done .ic{background:#1faa59;color:#fff;font-size:16px}
+.hand-note{position:absolute;z-index:4;font-family:Caveat,cursive;font-weight:700;font-size:30px;color:#fff;rotate:-5deg;text-shadow:0 2px 12px rgba(0,0,0,.35);white-space:nowrap}
 .hero-copy{position:relative;z-index:5;padding-top:clamp(110px,14vh,150px)}
-.hero h1{font-size:clamp(64px,10.2vw,164px)}
+.hero h1{font-size:clamp(60px,8.4vw,124px)}
 .hero .lead{margin-top:28px;max-width:470px;font-size:clamp(18px,1.5vw,21px);line-height:1.35;font-weight:600;text-shadow:0 1px 12px rgba(10,40,90,.25)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;transition:transform .15s}
@@ -60,8 +69,10 @@ a{color:inherit}
 .hero .f-star{width:clamp(70px,7vw,110px);right:2%;top:27%;rotate:14deg;animation-delay:-4s}
 .hero .stamp-badge{position:absolute;left:clamp(16px,3vw,40px);bottom:28px;z-index:5}
 @media(max-width:900px){
-  .hero{background-position:58% 100%;min-height:860px}
-  .hero::after{background:linear-gradient(180deg,rgba(20,60,120,.35),rgba(20,60,120,.1) 55%,transparent 70%)}
+  .hero{min-height:880px;--hx:80%}
+  .hero::after{background:linear-gradient(180deg,rgba(12,45,105,.6),rgba(12,45,105,.4) 55%,transparent 75%)}
+  .hn{max-width:230px;font-size:12px}.hn b{font-size:13px}.hn-b,.hn-c,.hand-note{display:none}
+  .hero .hn-a{left:auto!important;right:16px;top:auto!important;bottom:28px;visibility:visible!important}
   .hero .f-phone,.hero .f-star,.hero .f-coin,.hero .f-receipt{display:none}
   .hero .f-pigeon{top:auto;bottom:4%;right:2%;width:110px}
 }
@@ -492,11 +503,11 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
       <a class="btn dark" href="#platform">See the platform</a>
     </div>
   </div>
-  <img class="float f-star" src="img/obj-3.png" alt="">
-  <img class="float f-phone" src="img/obj-0.png" alt="">
-  <img class="float f-pigeon" src="img/pigeon.png" alt="A pigeon carrying a rolled-up payout note">
-  <img class="float f-coin" src="img/obj-4.png" alt="">
-  <img class="float f-receipt" src="img/obj-2.png" alt="A receipt reading Paid +$780.00">
+  <img class="hero-bg" src="img/hero2.jpg" alt="A relaxed marketing team lounging on a hill while two creators smile at payouts on their phones">
+  <div class="hn hn-a" data-x="1075" data-y="175" data-ax="1" style="--tail:calc(100% - 30px)"><span class="ic">y</span><div><small>youpifi · now</small><b>You got paid <em>+$780.00</em></b><small>Spring launch · Northbay Apps</small></div></div>
+  <div class="hn hn-b" data-x="1075" data-y="265" data-ax="1" style="--tail:calc(100% - 30px)"><span class="ic">y</span><div><small>youpifi · now</small><b>You got paid <em>+€620.00</em></b><small>Spring launch · Northbay Apps</small></div></div>
+  <div class="hn done hn-c" data-x="520" data-y="790" data-ax="0"><span class="ic">✓</span><div><small>Friday payout run</small><b>24 creators paid · $6,480</b></div></div>
+  <p class="hand-note" data-x="600" data-y="330" data-ax="0">payouts? already done.</p>
 </section>
 
 <!-- ===================== CHAOS ===================== -->
@@ -762,6 +773,15 @@ function set(i){if(i===cur)return;cur=i;t.dataset.step=i;
   clearTimeout(tm);t.classList.remove('paid');if(i===3)tm=setTimeout(()=>t.classList.add('paid'),1100)}
 function onScroll(){const r=t.getBoundingClientRect();const p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));set(Math.floor(p*4))}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{fit();onScroll()});fit();onScroll();})();
+</script>
+<script>
+(()=>{const hero=document.querySelector('.hero'),img=hero.querySelector('.hero-bg'),W=1536,H=864;
+function pos(){const r=hero.getBoundingClientRect(),cs=getComputedStyle(img),px=parseFloat(cs.objectPosition)/100;
+  const sc=Math.max(r.width/W,r.height/H),ox=(r.width-W*sc)*px,oy=r.height-H*sc;
+  hero.querySelectorAll('[data-x]').forEach(el=>{const x=ox+el.dataset.x*sc,y=oy+el.dataset.y*sc;
+    el.style.left=(el.dataset.ax==='1'?x-el.offsetWidth:x)+'px';el.style.top=(y-el.offsetHeight)+'px';
+    el.style.visibility=(x<0||x>r.width+40)?'hidden':''})}
+addEventListener('resize',pos);img.complete?pos():img.addEventListener('load',pos);document.fonts&&document.fonts.ready.then(pos);pos()})();
 </script>
 </body>
 </html>

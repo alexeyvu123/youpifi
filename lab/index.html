@@ -433,6 +433,79 @@ a{color:inherit}
   .clist li.on h3{font-size:28px}.clist li.on p{font-size:15px;margin-top:6px}
 }
 
+/* ---------- merchant of record ---------- */
+.mor{background:var(--clip);color:#fff;padding:120px 0 130px;position:relative;overflow:clip}
+.mor-head{display:grid;grid-template-columns:1.2fr 1fr;gap:30px 60px;align-items:end;margin-bottom:64px}
+.mor-head .label{background:var(--clip-ink);color:var(--clip);margin-bottom:20px}
+.mor-head h2{font-size:clamp(44px,5.4vw,84px)}
+.mor-head h2 em{font-style:normal;color:var(--clip-ink)}
+.mor-head p{font-size:18px;line-height:1.45;font-weight:600;color:#dfe5ff;max-width:470px}
+.mor-head p b{color:#fff}
+/* flow */
+.mflow{display:grid;grid-template-columns:1fr 1.3fr 1.05fr 1.3fr 1fr;align-items:center;gap:0}
+.mnode{background:#fff;color:var(--ink);border-radius:24px;padding:22px 22px 20px;position:relative;min-height:236px;display:flex;flex-direction:column}
+.mnode .who{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mnode h3{font-size:28px;font-weight:800;letter-spacing:-.045em;line-height:.95;margin:10px 0 12px}
+.mnode ul{list-style:none;display:grid;gap:6px;font-size:14px;line-height:1.3;font-weight:600;margin-top:auto}
+.mnode li{display:flex;gap:8px}.mnode li::before{content:"✓";font-weight:800;color:var(--green)}
+.mnode.yo{background:var(--clip-ink);box-shadow:0 0 0 6px var(--clip),0 0 0 9px var(--clip-ink);rotate:-1.5deg}
+.mnode.yo .who{color:var(--clip)}
+.mnode.yo li::before{content:"●";color:var(--clip);font-size:9px;line-height:18px}
+.mnode .seal{position:absolute;right:-14px;top:-18px;rotate:10deg;--hole:var(--clip)}
+.mnode .seal>span{min-width:0;padding:7px 10px}
+.mnode .seal b{font-size:13px;letter-spacing:-.02em}
+.cr-stack{display:flex;margin:2px 0 14px}
+.cr-stack span{width:38px;height:38px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-right:-10px;background:var(--c);color:var(--t)}
+.mlink{position:relative;padding:0 10px;text-align:center}
+.mlink .ln{height:3px;background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 16px);position:relative;margin:14px 0}
+.mlink .ln::after{content:"";position:absolute;right:-2px;top:50%;width:12px;height:12px;border-top:3px solid #fff;border-right:3px solid #fff;transform:translateY(-50%) rotate(45deg)}
+.mlink .tags{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mlink .tags span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.mlink .tags.back span{background:transparent;border:1.5px solid rgba(255,255,255,.35)}
+.mlink .lb{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#aab6ff}
+/* paper trail */
+.paper-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:110px 0 34px}
+.paper-head h3{font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.paper-head p{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:var(--clip-ink);rotate:-3deg}
+.papers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px}
+.pdoc{background:#fff;color:var(--ink);padding:22px 22px 72px;font-family:inherit;width:auto;left:auto;top:auto;position:relative;rotate:var(--r,0deg);box-shadow:0 18px 34px rgba(5,14,70,.35);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x;
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x}
+.pdoc .form{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;display:flex;justify-content:space-between;color:var(--muted);border-bottom:1.5px dashed #d8d5cc;padding-bottom:10px}
+.pdoc h4{font-size:30px;font-weight:800;letter-spacing:-.05em;line-height:.95;margin:16px 0 8px}
+.pdoc p{font-size:15px;line-height:1.4;color:#3d3b37;max-width:330px}
+.pdoc dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.pdoc dt{color:var(--muted)}.pdoc dd{font-weight:700}
+.pdoc .pok{position:absolute;right:18px;bottom:24px;rotate:-10deg;background:#fff;border:2.5px solid var(--sc,#1faa59);color:var(--sc,#1faa59);border-radius:8px;padding:4px 8px 3px;font-weight:800;font-size:15px;letter-spacing:.04em;line-height:1;text-align:center;opacity:.92}
+.pdoc .pok small{display:block;font-size:7.5px;letter-spacing:.12em;margin-top:2px}
+.pdoc.pd1{--r:-1.2deg;background:#fffdf0}
+.pdoc.pd1 h4 mark{background:var(--yellow);padding:0 4px}
+.pd2{--r:1deg}.pd3{--r:-.6deg}.pd4{--r:.8deg}.pd5{--r:-1deg}.pd6{--r:.5deg}
+/* calendar */
+.ycal{margin-top:56px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:180px repeat(4,1fr);gap:18px;align-items:center}
+.ycal .t{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#aab6ff;line-height:1.5}
+.ycal .ev{border-left:2px solid var(--clip-ink);padding-left:14px}
+.ycal .ev b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--clip-ink)}
+.ycal .ev span{font-size:14px;font-weight:600;color:#dfe5ff;line-height:1.35}
+.mor-fine{margin-top:22px;font-size:13px;color:#aab6ff;max-width:760px}
+@media(max-width:1100px){
+  .mflow{grid-template-columns:1fr;gap:0;max-width:520px}
+  .mlink{padding:14px 0;display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px 10px;text-align:left}
+  .mlink .ln{grid-row:1/3;grid-column:1;width:3px;height:70px;margin:0 0 0 26px;background:repeating-linear-gradient(180deg,#fff 0 10px,transparent 10px 16px)}
+  .mlink .ln::after{right:auto;left:50%;top:auto;bottom:-2px;transform:translateX(-50%) rotate(135deg)}
+  .mlink .tags{grid-column:2;align-items:center;flex-direction:row;flex-wrap:wrap}
+  .mlink .tags .lb{background:none;padding:0 4px 0 0}
+  .papers{grid-template-columns:1fr 1fr}
+  .ycal{grid-template-columns:1fr 1fr}.ycal .t{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .mor{padding:90px 0 100px}
+  .mor-head{grid-template-columns:1fr;margin-bottom:44px}
+  .papers{grid-template-columns:1fr}
+  .ycal{grid-template-columns:1fr}
+  .mnode{min-height:0}
+}
+
 /* ---------- calm bento ---------- */
 .prog-head .label{background:var(--ink);color:var(--yellow);margin-bottom:20px}
 .calm-head .label,.rev-head .label{background:var(--ink);color:#fff;margin-bottom:20px}
@@ -554,6 +627,7 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
     <a href="#platform">Platform</a>
     <a href="#programs">Programs</a>
     <a href="#creators">Creators</a>
+    <a href="#mor">MoR</a>
     <a href="#pricing">Pricing</a>
     <a class="pill" href="#book">Book a demo</a>
   </nav>
@@ -763,13 +837,94 @@ footer p{font-size:13px;color:#aaa;max-width:360px;line-height:1.5}
   </div>
 </section>
 
+<!-- ===================== MERCHANT OF RECORD ===================== -->
+<section class="mor" id="mor">
+  <div class="wrap">
+    <div class="mor-head">
+      <div><span class="label">Merchant of record</span>
+      <h2 class="display">One company<br>pays them all.<br><em>That’s us.</em></h2></div>
+      <p>As merchant of record, youpifi is the legal party that pays your creators. <b>You sign one agreement with us and pay one invoice per run.</b> We sign with each creator, check who they are, pay them and handle the tax paperwork that comes with it.</p>
+    </div>
+
+    <div class="mflow">
+      <div class="mnode">
+        <span class="who">Your brand</span>
+        <h3>You</h3>
+        <ul><li>One agreement</li><li>One invoice per run</li><li>One transfer, in EUR or USD</li></ul>
+      </div>
+      <div class="mlink">
+        <div class="tags"><span class="lb">you send</span><span>€6,804 · Run #18</span></div>
+        <div class="ln"></div>
+        <div class="tags back"><span>invoice + VAT</span><span>report per creator</span></div>
+      </div>
+      <div class="mnode yo">
+        <span class="stamp seal" style="--e:#161513;--c:#fff;--t:#161513"><span><b>MoR</b></span></span>
+        <span class="who">Merchant of record</span>
+        <h3>youpifi</h3>
+        <ul><li>Contracts with every creator</li><li>ID checks and sanctions screening</li><li>Pays out in 40+ currencies</li><li>Files DAC7 and US tax forms</li></ul>
+      </div>
+      <div class="mlink">
+        <div class="tags"><span class="lb">we send</span><span>payout on their rail</span></div>
+        <div class="ln"></div>
+        <div class="tags back"><span>signed terms</span><span>W-8BEN / W-9</span></div>
+      </div>
+      <div class="mnode">
+        <span class="who">Your creators</span>
+        <div class="cr-stack"><span style="--c:#ffb5d6;--t:#c8005a">PN</span><span style="--c:#fff59a;--t:#1a35b4">LS</span><span style="--c:#9ee35a;--t:#20382a">OK</span><span style="--c:#161513;--t:#fff">+137</span></div>
+        <h3>140 creators</h3>
+        <ul><li>Sign once with youpifi</li><li>Paid locally, in their currency</li><li>A copy of every paper</li></ul>
+      </div>
+    </div>
+
+    <div class="paper-head">
+      <h3>The paperwork, and who files it now.</h3>
+      <p>none of it lands on your desk ↓</p>
+    </div>
+    <div class="papers">
+      <article class="pdoc pd1"><div class="form"><span>EU · Directive 2021/514</span><span>yearly</span></div><span class="pok">FILED<small>BY YOUPIFI</small></span>
+        <h4><mark>DAC7</mark> report</h4>
+        <p>EU rule for platforms that pay people for services. When it applies to a creator, we report their yearly income and payouts to the tax office as the platform operator and send them their copy.</p>
+        <dl><dt>who files</dt><dd>youpifi</dd><dt>creator gets</dt><dd>copy of their data</dd><dt>you</dt><dd>nothing to do</dd></dl></article>
+      <article class="pdoc pd2"><div class="form"><span>US · IRS</span><span>onboarding</span></div><span class="pok">COLLECTED<small>BY YOUPIFI</small></span>
+        <h4>W-8BEN / W-9</h4>
+        <p>Every creator fills in the right tax form when they sign up. We check it and remind them when it expires after three years.</p>
+        <dl><dt>who collects</dt><dd>youpifi</dd><dt>you</dt><dd>never chase a form</dd></dl></article>
+      <article class="pdoc pd3"><div class="form"><span>US · IRS</span><span>year-end</span></div><span class="pok">FILED<small>BY YOUPIFI</small></span>
+        <h4>1099-NEC / 1042-S</h4>
+        <p>US year-end forms for the creators who need them. We file them and send each creator a copy.</p>
+        <dl><dt>who files</dt><dd>youpifi</dd><dt>creator gets</dt><dd>their form by mail or email</dd></dl></article>
+      <article class="pdoc pd4"><div class="form"><span>VAT · invoices</span><span>every run</span></div><span class="pok" style="--sc:#1a35b4">ISSUED<small>BY YOUPIFI</small></span>
+        <h4>Invoices &amp; VAT</h4>
+        <p>You get one invoice per run with VAT set up correctly for your country. Each creator gets a self-billed invoice or receipt for every payout.</p>
+        <dl><dt>you get</dt><dd>1 invoice per run</dd><dt>creator gets</dt><dd>a receipt per payout</dd></dl></article>
+      <article class="pdoc pd5"><div class="form"><span>contracts</span><span>once</span></div><span class="pok" style="--sc:#1a35b4">SIGNED<small>WITH YOUPIFI</small></span>
+        <h4>Creator agreements</h4>
+        <p>Creators sign youpifi's terms once, in their own language. Your brief, rates and caps live in the program, not in 140 separate contracts.</p>
+        <dl><dt>you sign</dt><dd>1 agreement with us</dd><dt>creator signs</dt><dd>1 agreement with us</dd></dl></article>
+      <article class="pdoc pd6"><div class="form"><span>KYC · AML</span><span>before 1st payout</span></div><span class="pok" style="--sc:#c8005a">CHECKED<small>BY YOUPIFI</small></span>
+        <h4>ID &amp; sanctions</h4>
+        <p>We check every creator's identity and screen them against sanctions lists before the first payout, then again on every run.</p>
+        <dl><dt>who checks</dt><dd>youpifi</dd><dt>you see</dt><dd>a green tick</dd></dl></article>
+    </div>
+
+    <div class="ycal">
+      <span class="t">Year-end,<br>handled</span>
+      <div class="ev"><b>Dec 31</b><span>Year closes. Statements ready for every creator.</span></div>
+      <div class="ev"><b>Jan 31</b><span>DAC7 reports filed. 1099-NEC sent to US creators.</span></div>
+      <div class="ev"><b>Mar 15</b><span>1042-S filed for non-US creators with US-source income.</span></div>
+      <div class="ev"><b>Any day</b><span>You download the year's report in one click.</span></div>
+    </div>
+    <p class="mor-fine">Which forms apply depends on where a creator lives and how they work. We work that out for each one, so you don't have to.</p>
+  </div>
+</section>
+
 <!-- ===================== CALM BENTO ===================== -->
 <section class="calm" id="why">
   <div class="wrap">
     <div class="calm-head">
       <div><span class="label">Why youpifi</span>
       <h2 class="display">Calm for you.<br>Calm for them.</h2></div>
-      <p>We sit between your brand and every creator as the merchant of record, so neither side has to deal with the boring parts.</p>
+      <p>What that means day to day, for your team and for every creator you pay.</p>
     </div>
     <div class="bento">
       <article class="bx b1"><div class="vis"><div class="forms"><div class="f2"></div><div class="f1"><b>Form W-8BEN</b><i></i><i></i><i></i><i></i></div><span class="filed">FILED<small>BY YOUPIFI</small></span></div></div><span class="who-tag">For you</span><h3>No tax homework</h3><p>We collect W-8BEN and W-9 forms, check identities and file the reports. You never chase a form.</p></article>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday launch analytics · youpifi</title>
+<meta name="description" content="Views, videos and cost per view for every creator in a campaign.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" data-page="campaigns" data-sub="holiday"></aside><script src="platform-nav.js"></script>
+
+  <main class="page">
+    <header class="head">
+      <div>
+        <h1>Holiday launch <span class="pill pill-live">Live</span></h1>
+        <p class="deal"><mark>$25 per 1,000 views</mark> on videos about our app. A cross-post <mark>counts once</mark>. Up to <mark>$800</mark> per creator a week. Videos earn for <mark>30 days</mark>.</p>
+        <nav class="tabs" aria-label="Campaign">
+          <a href="campaign.html">Payouts</a>
+          <a href="analytics.html" aria-current="page">Analytics</a>
+        </nav>
+      </div>
+      <div class="head-actions">
+        <div class="seg" role="group" aria-label="Period">
+          <button aria-pressed="false" data-range="7">7 days</button>
+          <button aria-pressed="true" data-range="30">30 days</button>
+          <button aria-pressed="false" data-range="0">All</button>
+        </div>
+        <button class="btn btn-line" data-toast="Report link copied: youpifi.com/r/holiday-launch">Share report</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Totals"></section>
+
+    <section class="card chart-card" aria-labelledby="chart-title">
+      <div class="list-head">
+        <div>
+          <h2 id="chart-title" class="section-title">Views per day</h2>
+          <p class="section-sub" id="chart-sub"></p>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="tip" id="tip" role="status" hidden></div>
+      <details class="table-view">
+        <summary>Show as table</summary>
+        <div id="chart-table"></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="needs-title" style="display:flex;flex-direction:column;gap:14px">
+      <div class="list-head">
+        <div>
+          <h2 id="needs-title">Needs you</h2>
+          <p>Nothing here stops a payout on its own. You decide, we remember why.</p>
+        </div>
+      </div>
+      <div class="flags" id="flags"></div>
+    </section>
+
+    <section aria-labelledby="top-title" style="display:flex;flex-direction:column;gap:14px">
+      <div class="list-head">
+        <div>
+          <h2 id="top-title">Videos</h2>
+          <p>Sorted by views in the period. A cross-post shows as one video.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Platform">
+          <button aria-pressed="true" data-plat="all">All</button>
+          <button aria-pressed="false" data-plat="TikTok">TikTok</button>
+          <button aria-pressed="false" data-plat="Reels">Instagram</button>
+          <button aria-pressed="false" data-plat="Shorts">YouTube</button>
+        </div>
+      </div>
+      <div class="rows" id="videos"></div>
+    </section>
+
+    <section aria-labelledby="cpm-title" style="display:flex;flex-direction:column;gap:14px">
+      <div class="list-head">
+        <div>
+          <h2 id="cpm-title">Creators by cost per 1,000 views</h2>
+          <p>Capped creators cost less per view. Use it to pick people for the next campaign.</p>
+        </div>
+      </div>
+      <div class="rows" id="cpm"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div class="demo-badge"><span></span>Demo preview, nothing is saved</div>
+
+<script src="analytics-data.js"></script>
+<script>
+{
+  const { creators, videos, days, PLAT, RATE, CAP } = window.ypData;
+  const { money, short, esc, face, flag } = window.yp;
+  const $ = s => document.querySelector(s);
+  let range = 30, plat = 'all';
+
+  const daysIn = () => range ? days.slice(-range) : days;
+  const sumViews = list => list.reduce((s, d) => s + d.TikTok + d.Reels + d.Shorts, 0);
+
+  function kpis() {
+    const d = daysIn(), prev = range ? days.slice(-range * 2, -range) : [];
+    const v = sumViews(d), pv = sumViews(prev);
+    const spent = creators.reduce((t, c) => t + c.earned, 0), allViews = videos.reduce((t, x) => t + x.views, 0);
+    const eng = videos.reduce((s, x) => s + x.likes + x.comments, 0) / videos.reduce((s, x) => s + x.views, 0);
+    const delta = pv ? Math.round((v / pv - 1) * 100) : null;
+    const tiles = [
+      ['Views', short(v), delta !== null ? `${delta >= 0 ? '↑' : '↓'} ${Math.abs(delta)}% vs previous ${range} days` : 'since Nov 2'],
+      ['Videos', String(videos.length), `${videos.filter(x => x.plats.length > 1).length} cross-posted, counted once`],
+      ['Creators', String(creators.length), `${creators.filter(c => c.posts).length} posted in the period`],
+      ['Cost per 1k views', money(spent / allViews * 1000), `${money(spent, false)} earned since Nov 2, caps included`],
+      ['Engagement', (eng * 100).toFixed(1) + '%', 'likes and comments ÷ views'],
+    ];
+    $('#kpis').innerHTML = tiles.map(([l, n, s]) => `<div class="kpi"><p class="kpi-l">${l}</p><p class="kpi-n mono">${n}</p><p class="kpi-s">${s}</p></div>`).join('');
+  }
+
+  function chart() {
+    const d = daysIn();
+    const W = 920, H = 260, L = 44, B = 26, T = 10;
+    const max = Math.max(...d.map(x => x.TikTok + x.Reels + x.Shorts));
+    const step = Math.pow(10, Math.floor(Math.log10(max)));
+    const top = Math.ceil(max / step) * step;
+    const y = v => T + (H - T - B) * (1 - v / top);
+    const bw = (W - L) / d.length, gap = Math.max(2, bw * 0.28);
+    let g = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = top / 4 * i, yy = y(v);
+      g += `<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 8}" y="${yy + 4}" class="ax" text-anchor="end">${short(v)}</text>`;
+    }
+    d.forEach((x, i) => {
+      const x0 = L + i * bw + gap / 2, w = bw - gap;
+      let acc = 0;
+      ['TikTok', 'Reels', 'Shorts'].forEach((p, j) => {
+        const h = y(acc) - y(acc + x[p]);
+        if (h > 0) {
+          const y0 = y(acc + x[p]);
+          // 2px surface gap between stacked segments; only the top segment gets the rounded end
+          const isTop = j === 2 || ['Reels', 'Shorts'].slice(j).every(q => !x[q]);
+          g += isTop
+            ? `<path d="M${x0},${y0 + h - (j ? 1 : 0)} V${y0 + 3} q0,-3 3,-3 h${w - 6} q3,0 3,3 V${y0 + h - (j ? 1 : 0)} Z" fill="${PLAT[p].color}"/>`
+            : `<rect x="${x0}" y="${y0 + 1}" width="${w}" height="${Math.max(0, h - (j ? 2 : 1))}" fill="${PLAT[p].color}"/>`;
+        }
+        acc += x[p];
+      });
+      const every = Math.ceil(d.length / 8);
+      if (i % every === 0 || (i === d.length - 1 && i % every > every / 2)) g += `<text x="${x0 + w / 2}" y="${H - 6}" class="ax" text-anchor="middle">${x.label}</text>`;
+      g += `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" data-i="${i}"/>`;
+    });
+    $('#chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Views per day by platform">${g}</svg>`;
+    $('#chart-sub').textContent = `${d[0].label} – ${d[d.length - 1].label}. Last snapshot 12 min ago.`;
+    $('#legend').innerHTML = ['TikTok', 'Reels', 'Shorts'].map(p => {
+      const total = d.reduce((s, x) => s + x[p], 0);
+      return `<span><i style="background:${PLAT[p].color}"></i>${PLAT[p].name} <b class="mono">${short(total)}</b></span>`;
+    }).join('');
+    $('#chart-table').innerHTML = `<table><thead><tr><th>Day</th><th>TikTok</th><th>Instagram</th><th>YouTube</th><th>Total</th></tr></thead><tbody>${
+      d.map(x => `<tr><td>${x.label}</td><td>${x.TikTok.toLocaleString('en-US')}</td><td>${x.Reels.toLocaleString('en-US')}</td><td>${x.Shorts.toLocaleString('en-US')}</td><td>${(x.TikTok + x.Reels + x.Shorts).toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>`;
+
+    const tip = $('#tip'), svg = $('#chart svg');
+    svg.onmousemove = e => {
+      const r = e.target.closest('.hit');
+      svg.querySelectorAll('.hit').forEach(h => h.classList.toggle('on', h === r));
+      if (!r) { tip.hidden = true; return; }
+      const x = d[r.dataset.i];
+      tip.innerHTML = `<b>${x.label}</b>${['TikTok', 'Reels', 'Shorts'].map(p => `<span><i style="background:${PLAT[p].color}"></i>${PLAT[p].name}<b class="mono">${x[p].toLocaleString('en-US')}</b></span>`).join('')}<span class="tip-total">Total<b class="mono">${(x.TikTok + x.Reels + x.Shorts).toLocaleString('en-US')}</b></span>`;
+      tip.hidden = false;
+      const box = $('.chart-card').getBoundingClientRect();
+      let left = e.clientX - box.left + 16;
+      if (left + 200 > box.width) left = e.clientX - box.left - 216;
+      tip.style.left = left + 'px';
+      tip.style.top = (e.clientY - box.top - 20) + 'px';
+    };
+    svg.onmouseleave = () => { tip.hidden = true; svg.querySelectorAll('.hit').forEach(h => h.classList.remove('on')); };
+  }
+
+  const FLAGS = [
+    { kind: 'Spike', img: 'pifi-detective.png', who: 'olena.k', text: '“Packing for a trip” went from 4k to 31k views in 6 hours. Likes and comments grew with it, so it looks real.', act: ['Looks fine', 'Hold for a week'] },
+    { kind: 'Low engagement', img: 'pifi-detective.png', who: 'grace.l', text: '“First look” has 18k views but only 9 likes. That is 0.05%, the campaign median is 4.1%.', act: ['Include', 'Exclude from payout'] },
+    { kind: 'No #ad', img: 'pifi-support.png', who: 'ana.s', text: '“Shared shopping list hack” on YouTube has no #ad and no paid promotion label.', act: ['Remind Ana', 'Dismiss'] },
+    { kind: 'Not connected', img: 'pifi-support.png', who: 'mateo.makes', text: 'Mateo disconnected TikTok on Dec 4. We froze his views at 12,400 and paused new snapshots.', act: ['Ask to reconnect', 'Pay frozen views'] },
+  ];
+  function flags() {
+    $('#flags').innerHTML = FLAGS.map((f, i) => {
+      const c = creators.find(x => x.h === f.who);
+      return `<article class="flag-card" data-i="${i}">
+        <img class="flag-pifi" src="${f.img}" alt="">
+        <div>
+          <p class="flag-top"><span class="tag-warn">${f.kind}</span><a class="link" href="creator.html?h=${c.h}">${esc(c.n)}</a></p>
+          <p class="flag-text">${f.text}</p>
+          <div class="actions"><button class="btn btn-line btn-sm" data-done="${i}">${f.act[0]}</button><button class="btn btn-sm" data-done="${i}">${f.act[1]}</button></div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-done]');
+    if (!b) return;
+    const card = b.closest('.flag-card');
+    card.classList.add('done');
+    card.querySelector('.actions').innerHTML = `<span class="note-hand" style="font-size:22px">Noted: ${esc(b.textContent.toLowerCase())}</span>`;
+  });
+
+  const icon = p => `<span class="plat" title="${PLAT[p].name}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PLAT[p].icon}</svg></span>`;
+
+  function spark(series) {
+    const w = 84, h = 26, m = Math.max(...series);
+    const pts = series.map((v, i) => `${(i / (series.length - 1) * w).toFixed(1)},${(h - 2 - v / m * (h - 4)).toFixed(1)}`).join(' ');
+    return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}"/></svg>`;
+  }
+
+  function videoRows() {
+    const list = videos.filter(v => plat === 'all' || v.plats.includes(plat)).sort((a, b) => b.views - a.views).slice(0, 10);
+    $('#videos').innerHTML = `<div class="th vcols"><span>Video</span><span class="r">Platforms</span><span class="r">Last 7 days</span><span class="r">Views</span><span class="r">Engagement</span><span class="r">Earned</span></div>` +
+      list.map(v => {
+        const c = creators.find(x => x.h === v.h);
+        return `<a class="row vcols vrow" href="creator.html?h=${c.h}&v=${v.id}">
+          <span class="who"><span class="thumb" style="background:linear-gradient(160deg, ${v.cover[0]}, ${v.cover[1]})"></span><span><b>${esc(v.title)}</b><small>${esc(c.n)} · ${v.age}</small></span></span>
+          <span class="c-plat">${v.plats.map(icon).join('')}</span>
+          <span class="c-spark">${spark(v.curve)}</span>
+          <span class="r mono">${short(v.views)}</span>
+          <span class="r mono c-eng">${(v.eng * 100).toFixed(1)}%</span>
+          <span class="r mono">${money(v.earned)}</span>
+        </a>`;
+      }).join('');
+  }
+
+  function cpmRows() {
+    const list = creators.filter(c => c.views).map(c => ({ ...c, cpm: c.earned / c.views * 1000 })).sort((a, b) => a.cpm - b.cpm).slice(0, 8);
+    const max = Math.max(...list.map(c => c.cpm));
+    $('#cpm').innerHTML = list.map(c => `
+      <a class="row ccols" href="creator.html?h=${c.h}">
+        <span class="who"><span class="ava">${face(c.h)}<img class="flag" src="${flag(c.f)}" alt=""></span><span><b>${esc(c.n)}</b><small>${short(c.views)} views · ${c.posts} video${c.posts === 1 ? '' : 's'}</small></span></span>
+        <span class="bar"><i style="width:${(c.cpm / max * 100).toFixed(1)}%"></i></span>
+        <span class="r mono">${money(c.cpm)}</span>
+      </a>`).join('');
+  }
+
+  document.querySelectorAll('[data-range]').forEach(b => b.onclick = () => {
+    range = +b.dataset.range;
+    document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    kpis(); chart();
+  });
+  document.querySelectorAll('[data-plat]').forEach(b => b.onclick = () => {
+    plat = b.dataset.plat;
+    document.querySelectorAll('[data-plat]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    videoRows();
+  });
+
+  kpis(); chart(); flags(); videoRows(); cpmRows();
+}
+</script>
+</body>
+</html>

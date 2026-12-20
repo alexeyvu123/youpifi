@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator · Holiday launch · youpifi</title>
+<meta name="description" content="Every video of a creator in a campaign, with the snapshots behind each number.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" data-page="campaigns" data-sub="holiday"></aside><script src="platform-nav.js"></script>
+
+  <main class="page">
+    <p class="crumbs"><a href="analytics.html">Holiday launch</a> / Creators</p>
+    <header class="head">
+      <div class="creator-head" id="who"></div>
+      <div class="head-actions">
+        <button class="btn btn-line" data-toast="Message sent through youpifi">Message</button>
+      </div>
+    </header>
+
+    <section class="card cap" id="cap" aria-label="Earned this week"></section>
+
+    <section class="split">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <h2 class="section-title" style="font-size:18px">Videos in this campaign</h2>
+        <div class="vlist" id="vlist"></div>
+        <p class="muted" style="font-size:13px">Only videos added to Holiday launch are tracked. The rest of the account stays private.</p>
+      </div>
+      <article class="card vdetail" id="detail" aria-live="polite"></article>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div class="demo-badge"><span></span>Demo preview, nothing is saved</div>
+
+<script src="analytics-data.js"></script>
+<script>
+{
+  const { creators, videos, PLAT, RATE, CAP } = window.ypData;
+  const { money, short, esc, face, flag } = window.yp;
+  const $ = s => document.querySelector(s);
+  const q = new URLSearchParams(location.search);
+  const c = creators.find(x => x.h === q.get('h')) || creators.find(x => x.h === 'olena.k');
+  const mine = videos.filter(v => v.h === c.h).sort((a, b) => b.views - a.views);
+  let current = mine.find(v => v.id === q.get('v')) || mine[0];
+
+  const icon = p => `<span class="plat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PLAT[p].icon}</svg></span>`;
+  const LINK = { connected: 'connected', public: 'public link', declared: 'not connected', revoked: 'disconnected Dec 4' };
+  const SRC = { TikTok: 'TikTok, creator’s account', Reels: 'Instagram public API', Shorts: 'YouTube public API' };
+
+  $('#who').innerHTML = `
+    <span class="ava">${face(c.h)}<img class="flag" src="${flag(c.f)}" alt="${esc(c.c)}"></span>
+    <div>
+      <h1>${esc(c.n)}</h1>
+      <div class="accounts">${c.acc.map(([p, l]) => `<span class="acc ${l}">${icon(p)}@${c.h} <em>${LINK[l]}</em></span>`).join('')}</div>
+    </div>`;
+
+  // This payout week: Dec 14 – Dec 20
+  const week = Math.round(c.views * 0.62);
+  const earnedWeek = Math.min(week / 1000 * RATE, CAP);
+  const pct = Math.min(100, earnedWeek / CAP * 100);
+  $('#cap').innerHTML = `
+    <div class="cap-row"><b>Earned this week, Dec 14 – 20</b><span class="mono">${money(earnedWeek)} of ${money(CAP, false)}</span></div>
+    <div class="cap-bar" role="img" aria-label="${Math.round(pct)}% of the weekly cap"><i class="${pct >= 90 ? 'warn' : ''}" style="width:${pct}%"></i></div>
+    <div class="cap-row muted"><span class="mono">${week.toLocaleString('en-US')} views ÷ 1,000 × $${RATE}</span><span>${pct >= 90 ? 'Close to the cap. New views this week won’t add to the payout.' : `${money(CAP - earnedWeek)} left before the cap`}</span></div>`;
+
+  function vlist() {
+    $('#vlist').innerHTML = mine.length ? mine.map(v => `
+      <button class="vitem" data-v="${v.id}" aria-current="${v === current}">
+        <span class="thumb" style="background:linear-gradient(160deg, ${v.cover[0]}, ${v.cover[1]})"></span>
+        <span><b>${esc(v.title)}</b><small>${v.plats.map(p => PLAT[p].name).join(' + ')} · ${v.age}</small></span>
+        <span class="mono">${short(v.views)}</span>
+      </button>`).join('') : '<p class="empty">No videos yet.</p>';
+  }
+
+  // Snapshot schedule: hourly for 48 h, every 6 h until day 7, then daily.
+  function snapshots(v) {
+    const hours = [];
+    const life = v.ageDays * 24;
+    for (let t = 1; t <= Math.min(48, life); t++) hours.push(t);
+    for (let t = 54; t <= Math.min(168, life); t += 6) hours.push(t);
+    for (let t = 192; t <= life; t += 24) hours.push(t);
+    const spike = v.id === 'olena.k-0';
+    // A jump switches the video back to hourly snapshots
+    if (spike) { for (let t = life - 6; t <= life; t++) if (!hours.includes(t)) hours.push(t); hours.sort((a, b) => a - b); }
+    const at = t => {
+      if (spike) { // flat at ~4k for days, then a jump 6 hours ago
+        const base = 4200 * (1 - Math.exp(-t / 20));
+        const jumpStart = life - 7;
+        return Math.round(t < jumpStart ? base : base + (v.views - 4200) * Math.min(1, (t - jumpStart) / 6));
+      }
+      return Math.round(v.views * (1 - Math.exp(-t / 40)) / (1 - Math.exp(-life / 40)));
+    };
+    return hours.map(t => ({ t, views: at(t) }));
+  }
+
+  function lineChart(snaps, v) {
+    const W = 640, H = 220, L = 44, B = 24, T = 14;
+    const life = v.ageDays * 24;
+    const max = Math.max(...snaps.map(s => s.views));
+    const step = Math.pow(10, Math.floor(Math.log10(max)));
+    const top = Math.ceil(max / step) * step;
+    const x = t => L + (W - L) * t / life, y = val => T + (H - T - B) * (1 - val / top);
+    let g = '';
+    for (let i = 0; i <= 4; i++) { const yy = y(top / 4 * i); g += `<line class="grid" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/><text class="ax" x="${L - 8}" y="${yy + 4}" text-anchor="end">${short(top / 4 * i)}</text>`; }
+    for (let d = 0; d <= v.ageDays; d += Math.max(1, Math.ceil(v.ageDays / 6))) g += `<text class="ax" x="${x(d * 24)}" y="${H - 4}" text-anchor="middle">day ${d}</text>`;
+    const pts = snaps.map(s => `${x(s.t).toFixed(1)},${y(s.views).toFixed(1)}`);
+    g += `<path class="area" d="M${x(snaps[0].t)},${y(0)} L${pts.join(' L')} L${x(snaps[snaps.length - 1].t)},${y(0)} Z"/>`;
+    g += `<polyline class="ln" points="${pts.join(' ')}"/>`;
+    // last payout cut-off: Monday Dec 14, 00:00, which is 6 days before "now"
+    const cutT = life - 6 * 24;
+    if (cutT > 0) {
+      const cut = snaps.filter(s => s.t <= cutT).pop();
+      if (cut) g += `<line class="cut" x1="${x(cutT)}" x2="${x(cutT)}" y1="${T}" y2="${H - B}"/><text class="cut-l" x="${x(cutT) + 6}" y="${T + 14}">paid Dec 14 at ${short(cut.views)}</text>`;
+    }
+    const last = snaps[snaps.length - 1];
+    g += `<circle class="dot" cx="${x(last.t)}" cy="${y(last.views)}" r="4.5"/>`;
+    return `<div class="line-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Views over time, last ${short(last.views)}">${g}</svg></div>`;
+  }
+
+  function detail() {
+    const v = current;
+    if (!v) { $('#detail').innerHTML = `<div class="empty"><img src="pifi-rest.png" alt=""><p>${esc(c.first)} hasn’t added videos yet.</p></div>`; return; }
+    const snaps = snapshots(v);
+    const recent = snaps.slice(-8).reverse();
+    const spike = v.id === 'olena.k-0', lowEng = v.eng < 0.002;
+    const revoked = c.acc.some(([p, l]) => l === 'revoked' && v.plats.includes(p));
+    $('#detail').innerHTML = `
+      <div>
+        <p class="muted" style="font-size:13px">${v.age} · ${v.plats.length > 1 ? 'cross-post, counted once' : 'one platform'}</p>
+        <h2>${esc(v.title)}</h2>
+      </div>
+      <div class="posts-in-group">${v.plats.map(p => `<a class="pg" href="#" onclick="return false">${icon(p)}${PLAT[p].name}<span class="muted">${p === 'TikTok' ? 'video/7391…' : p === 'Reels' ? 'reel/C8kQ2…' : 'shorts/q9Xn…'}</span></a>`).join('')}
+        <span class="pill ${/#ad/.test(v.title) || v.h !== 'ana.s' ? 'pill-ok' : 'pill-warn'}">${v.h !== 'ana.s' ? '#ad found' : 'No #ad on YouTube'}</span></div>
+      <div class="mini-kpis">
+        <div><p>Views</p><b class="mono">${v.views.toLocaleString('en-US')}</b></div>
+        <div><p>Likes</p><b class="mono">${short(v.likes)}</b></div>
+        <div><p>Comments</p><b class="mono">${short(v.comments)}</b></div>
+        <div><p>Earned so far</p><b class="mono">${money(v.earned)}</b></div>
+      </div>
+      ${spike ? `<div class="advice"><img src="pifi-detective.png" alt=""><div><p>Jumped from 4.2k to 31k views in the last 6 hours. Likes and comments grew at the same pace and views come from 40+ countries, so it looks like a real hit.</p><div class="actions"><button class="btn btn-line btn-sm" data-toast="Included in Monday’s payout">Looks fine, include</button><button class="btn btn-sm" data-toast="Held for a week">Hold for a week</button></div></div></div>` : ''}
+      ${lowEng ? `<div class="advice"><img src="pifi-detective.png" alt=""><div><p>18k views and only 9 likes. That is 0.05%, the campaign median is 4.1%. Views like this are often bought.</p><div class="actions"><button class="btn btn-line btn-sm" data-toast="Included">Include</button><button class="btn btn-sm" data-toast="Excluded from payout">Exclude from payout</button></div></div></div>` : ''}
+      ${revoked ? `<div class="advice"><img src="pifi-support.png" alt=""><div><p>${esc(c.first)} disconnected TikTok on Dec 4. We froze the TikTok views at the last snapshot and keep counting Instagram from the public link.</p><div class="actions"><button class="btn btn-line btn-sm" data-toast="Reconnect request sent">Ask to reconnect</button></div></div></div>` : ''}
+      ${lineChart(snaps, v)}
+      <div>
+        <div class="list-head" style="margin-bottom:6px"><h3 style="font-size:16px;font-weight:700">Snapshots</h3><p>${v.id === 'olena.k-0' ? 'Back to hourly after the jump.' : 'Hourly for 2 days, every 6 hours for a week, then daily.'}</p></div>
+        <table class="snaps">
+          <thead><tr><th>When</th><th class="num">Views</th><th class="num">Change</th><th>Source</th></tr></thead>
+          <tbody>${recent.map((s, i) => {
+            const prev = recent[i + 1];
+            const ago = v.ageDays * 24 - s.t;
+            const when = ago < 1 ? '12 min ago' : ago < 24 ? `${ago} h ago` : `${Math.round(ago / 24)} d ago`;
+            const plat = revoked ? 'Reels' : v.plats[0];
+            return `<tr><td>${when}</td><td class="num">${s.views.toLocaleString('en-US')}</td><td class="num">${prev ? '+' + (s.views - prev.views).toLocaleString('en-US') : ''}</td><td><span class="src"><i></i>${SRC[plat]}</span></td></tr>`;
+          }).join('')}</tbody>
+        </table>
+        <p class="muted" style="font-size:13px;margin-top:8px">Green dot: counts for payouts. Each payout keeps the exact snapshot it used, so the math never changes later.</p>
+      </div>`;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    current = mine.find(v => v.id === b.dataset.v);
+    history.replaceState(null, '', `?h=${c.h}&v=${current.id}`);
+    vlist(); detail();
+  });
+  document.title = `${c.n} · Holiday launch · youpifi`;
+  vlist(); detail();
+}
+</script>
+</body>
+</html>

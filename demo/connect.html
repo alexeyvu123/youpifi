@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add your videos · Holiday launch · youpifi</title>
+<meta name="description" content="Connect your accounts and pick the videos that count for the campaign.">
+<link rel="icon" href="pifi-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="platform.css">
+<link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+<div class="solo">
+  <a href="#" class="logo" style="align-self:flex-start">youpifi</a>
+  <main>
+    <section class="hero-card">
+      <p class="eyebrow">Holiday launch · Calm Studio GmbH</p>
+      <h1>Hi Priya, add the videos you made for this campaign</h1>
+      <p>You earn <b class="mono">$25</b> per 1,000 views, up to <b class="mono">$800</b> a week. We count the views for you every day.</p>
+      <img src="pifi-fly.png" alt="">
+    </section>
+
+    <div class="steps-n" id="steps"><span aria-current="step">1. Connect</span><span>2. Pick videos</span><span>3. Done</span></div>
+
+    <section id="step-connect" style="display:flex;flex-direction:column;gap:14px">
+      <div class="rows" id="conns"></div>
+      <div class="promise">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+        <p><b>Calm Studio only sees the videos you add here.</b> We read view counts, not your messages, followers or other posts. Disconnect any time in Settings.</p>
+      </div>
+      <button class="btn btn-ink" id="to-pick" disabled>Pick videos</button>
+      <p class="muted" style="font-size:13px;text-align:center">YouTube and Instagram Business or Creator accounts work with a link too. TikTok needs a connection, there’s no other way to read views.</p>
+    </section>
+
+    <section id="step-pick" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div class="seg" role="group" aria-label="Account" id="pick-tabs"></div>
+      <div class="feed" id="feed"></div>
+      <details>
+        <summary class="link" style="cursor:pointer;font-size:14px">Paste a link instead</summary>
+        <input class="input" placeholder="youtube.com/shorts/… or instagram.com/reel/…">
+      </details>
+      <div class="sticky-bar"><span id="picked">Pick the videos for this campaign</span><button class="btn btn-green btn-sm" id="add" disabled>Add videos</button></div>
+    </section>
+
+    <section id="step-done" hidden>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:36px 24px">
+        <img src="pifi-rest.png" alt="" style="width:130px">
+        <h2 class="section-title" id="done-title"></h2>
+        <p class="muted" style="max-width:380px">We’ll take the first count within the hour. Views update hourly for two days, then daily. You’ll see what you earned before each Monday payout.</p>
+        <button class="btn btn-line" onclick="location.reload()">Add more later</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"><img src="pifi-icon.png" alt=""><span></span></div>
+<div class="demo-badge"><span></span>Demo preview, nothing is saved</div>
+
+<script src="analytics-data.js"></script>
+<script>
+{
+  const { PLAT } = window.ypData;
+  const $ = s => document.querySelector(s);
+  const icon = p => `<span class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PLAT[p].icon}</svg></span>`;
+  function toast(text) {
+    const t = $('#toast');
+    t.querySelector('span').textContent = text;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  const state = { TikTok: false, Reels: false, Shorts: false };
+  const SUB = {
+    TikTok: ['@priya.n', 'Needed for TikTok. Read-only.'],
+    Reels: ['@priya.n · Creator account', 'Optional, a link also works for Creator accounts.'],
+    Shorts: ['Priya Plans', 'Optional, a link works for YouTube.'],
+  };
+  function conns() {
+    $('#conns').innerHTML = Object.keys(state).map(p => `
+      <div class="conn">${icon(p)}<span><b>${PLAT[p].name}</b><small>${state[p] ? `Connected as ${SUB[p][0]}` : SUB[p][1]}</small></span>
+        ${state[p] ? '<span class="pill pill-ok">Connected</span>' : `<button class="btn btn-line btn-sm" data-connect="${p}">Connect</button>`}
+      </div>`).join('');
+    $('#to-pick').disabled = !Object.values(state).some(Boolean);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-connect]');
+    if (!b) return;
+    b.textContent = 'Opening…';
+    setTimeout(() => { state[b.dataset.connect] = true; conns(); toast(`${PLAT[b.dataset.connect].name} connected`); }, 600);
+  });
+
+  // The creator's own feed, loaded live from the platform and not stored.
+  const FEED = {
+    TikTok: [['I tried planning a week in 5 minutes', '18.4k', 'Dec 2'], ['Day 2 of using the app', '8.1k', 'Dec 4'], ['What I eat in a day', '42k', 'Dec 5', 'other'],
+             ['My desk tour 2026', '11k', 'Nov 28', 'other'], ['App walkthrough for my mum', '2.3k', 'Dec 9'], ['Get ready with me', '67k', 'Nov 25', 'other']],
+    Reels: [['I tried planning a week in 5 minutes', '6.2k', 'Dec 2'], ['Sunday reset', '3.4k', 'Nov 30', 'other'], ['Chai recipe', '12k', 'Nov 22', 'other']],
+    Shorts: [['Quick tip: shared lists', '4.7k', 'Dec 6'], ['Study with me', '9k', 'Nov 20', 'other']],
+  };
+  const COVERS = [['#F6B99A', '#E2725B'], ['#9EC5FE', '#5B7FE2'], ['#B9E4C6', '#3E9C6B'], ['#FFE08A', '#D99A00'], ['#D7C2F5', '#8C6BD6'], ['#F5C2D7', '#D6608F']];
+  const picked = new Set(['TikTok-0']); // already in the campaign
+  let tab;
+  function pick() {
+    const conn = Object.keys(state).filter(p => state[p]);
+    tab = tab && state[tab] ? tab : conn[0];
+    $('#pick-tabs').innerHTML = conn.map(p => `<button aria-pressed="${p === tab}" data-tab="${p}">${PLAT[p].name}</button>`).join('');
+    $('#feed').innerHTML = FEED[tab].map(([t, v, d], i) => {
+      const id = `${tab}-${i}`, inUse = id === 'TikTok-0';
+      const [a, b] = COVERS[(i + tab.length) % COVERS.length];
+      return `<button class="pick" data-pick="${id}" aria-pressed="${picked.has(id)}" ${inUse ? 'disabled' : ''}>
+        <div class="clip" style="background:linear-gradient(160deg, ${a}, ${b})">
+          ${inUse ? '<span class="in-use">Added</span>' : ''}
+          <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="v mono">${v}</span>
+        </div>
+        <p>${t}</p><p class="muted" style="margin-top:0">${d}</p>
+      </button>`;
+    }).join('');
+    const n = [...picked].filter(id => id !== 'TikTok-0').length;
+    $('#picked').textContent = n ? `${n} video${n > 1 ? 's' : ''} selected` : 'Pick the videos for this campaign';
+    $('#add').disabled = !n;
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) { tab = t.dataset.tab; pick(); return; }
+    const p = e.target.closest('[data-pick]');
+    if (p && !p.disabled) { picked.has(p.dataset.pick) ? picked.delete(p.dataset.pick) : picked.add(p.dataset.pick); pick(); }
+  });
+  function go(step) {
+    ['connect', 'pick', 'done'].forEach((s, i) => {
+      $('#step-' + s).hidden = s !== step;
+      $('#steps').children[i].toggleAttribute('aria-current', s === step);
+      if (s === step) $('#steps').children[i].setAttribute('aria-current', 'step');
+    });
+  }
+  $('#to-pick').onclick = () => { go('pick'); pick(); };
+  $('#add').onclick = () => {
+    const n = [...picked].filter(id => id !== 'TikTok-0').length;
+    $('#done-title').textContent = `${n} video${n > 1 ? 's' : ''} added to Holiday launch`;
+    go('done');
+  };
+  conns();
+}
+</script>
+</body>
+</html>

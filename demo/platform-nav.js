@@ -24,6 +24,7 @@
     if (k === 'campaigns') html += `
       <div class="subnav">
         <a href="campaign.html"${cur(sub === 'holiday')}><span class="dot-live" aria-hidden="true"></span>Holiday launch</a>
+        <a href="analytics.html"${cur(sub === 'analytics')} style="padding-left:27px">Analytics</a>
         <a href="campaign-new.html"${cur(sub === 'new')}>+ New campaign</a>
       </div>`;
     return html;
